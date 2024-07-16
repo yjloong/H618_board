@@ -1,0 +1,173 @@
+Potential paths :
+Show variables in function: aggregate_content [configuration.sh:265]
+
+
+potential_paths =:
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//debootstrap/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/debootstrap/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//debootstrap/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//debootstrap/config_/packages
+
+Potential paths :
+Show variables in function: aggregate_content [configuration.sh:265]
+
+
+potential_paths =:
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//debootstrap/config_/components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/debootstrap/config_/components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//debootstrap/./components
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//debootstrap/config_/components
+
+Potential paths :
+Show variables in function: aggregate_content [configuration.sh:265]
+
+
+potential_paths =:
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/main/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//main/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/main/config_/packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//main/./packages
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//main/config_/packages
+
+Potential paths :
+Show variables in function: aggregate_content [configuration.sh:265]
+
+
+potential_paths =:
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/main/config_/packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//main/config_/packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/main/config_/packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//main/./packages.additional
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//main/config_/packages.additional
+
+Potential paths :
+Show variables in function: aggregate_content [configuration.sh:265]
+
+
+potential_paths =:
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/desktop/_all_distributions/environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/desktop/_all_distributions/environments///./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/desktop//environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/desktop//environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/desktop//environments///./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments///./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/desktop//environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/desktop//environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/desktop//environments///./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments///./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments///./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments///./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments///./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/desktop/_all_distributions/environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/desktop/_all_distributions/environments///./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/desktop//environments/_all_environments/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/desktop//environments//./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/desktop//environments///./packages.uninstall
+
+Potential paths :
+Show variables in function: aggregate_content [configuration.sh:265]
+
+
+potential_paths =:
+                                                                                                                           
+
+Potential paths :
+Show variables in function: aggregate_content [configuration.sh:265]
+
+
+potential_paths =:
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server/_all_distributions/main/config_/packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/server//main/config_/packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server/_all_distributions/main/config_/packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//main/./packages.uninstall
+/home/tzh/first/home/tzh/work/h618-linux/luban/test6/aw-image-build/external/config/optional/boards/lubancat-a1/_config/server//main/config_/packages.uninstall
+
