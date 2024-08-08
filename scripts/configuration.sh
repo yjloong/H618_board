@@ -8,15 +8,15 @@
 
 [[ -z $DEST_LANG ]] && DEST_LANG="en_US.UTF-8"			# sl_SI.UTF-8, en_US.UTF-8
 [[ -z $ROOTPWD ]] && ROOTPWD="root" # Must be changed @first login
-[[ -z $USERNAME ]] && USERNAME="cat"
-[[ -z $PASSWORD ]] && PASSWORD="temppwd"
+[[ -z $USERNAME ]] && USERNAME="kickpi"
+[[ -z $PASSWORD ]] && PASSWORD="kickpi"
 USER_ID=$(stat --format %u build.sh) #chown source and output files
 TZDATA=$(cat /etc/timezone) # Timezone for target is taken from host or defined here.
 # CTHREADS="-j$(nproc)" # Use all CPU cores for compiling
 CTHREADS="-j$(($(nproc)-1))" # Use all CPU cores for compiling
 HOST_RELEASE=$(cat /etc/os-release | grep VERSION_CODENAME | cut -d"=" -f2)
 [[ -z $HOST_RELEASE ]] && HOST_RELEASE=$(cut -d'/' -f1 /etc/debian_version)
-[[ -z $HOST_NAME ]] && HOST_NAME="lubancat" # set hostname to the board
+[[ -z $HOST_NAME ]] && HOST_NAME="kickpi" # set hostname to the board
 [[ -z "${ROOTFSCACHE_VERSION}" ]] && ROOTFSCACHE_VERSION=11
 [[ -z $DOWNLOAD_MIRROR ]] && DOWNLOAD_MIRROR=china
 
