@@ -247,12 +247,12 @@ static int sunxi_internal_codec_dai_trigger(struct snd_pcm_substream *substream,
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-			regmap_update_bits(regmap, SUNXI_DAC_FIFO_CTL,
-					   1 << DAC_DRQ_EN, 0 << DAC_DRQ_EN);
-		} else {
-			SND_LOG_WARN(HLOG, "unsupport capture\n");
-		}
+		// if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+		// 	regmap_update_bits(regmap, SUNXI_DAC_FIFO_CTL,
+		// 			   1 << DAC_DRQ_EN, 0 << DAC_DRQ_EN);
+		// } else {
+		// 	SND_LOG_WARN(HLOG, "unsupport capture\n");
+		// }
 	break;
 	default:
 		SND_LOG_ERR(HLOG, "unsupport cmd\n");
@@ -358,8 +358,8 @@ static int sunxi_codec_playback_event(struct snd_soc_dapm_widget *w,
 		break;
 
 	case SND_SOC_DAPM_POST_PMD:
-		regmap_update_bits(regmap, SUNXI_DAC_DPC,
-				   0x1 << EN_DA, 0x0 << EN_DA);
+		// regmap_update_bits(regmap, SUNXI_DAC_DPC,
+		// 		   0x1 << EN_DA, 0x0 << EN_DA);
 		break;
 
 	default:
@@ -379,6 +379,10 @@ static int sunxi_lineout_event(struct snd_soc_dapm_widget *w,
 	struct pa_config *pa_cfg = codec_info->pa_cfg;
 
 	SND_LOG_DEBUG(HLOG, "\n");
+	if (SND_SOC_DAPM_PRE_PMD == event) {
+		SND_LOG_DEBUG(HLOG, "kickpi: always open lineout , return !\n");
+		return 0;
+	}
 
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMU:

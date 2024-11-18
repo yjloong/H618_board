@@ -879,12 +879,12 @@ static int sunxi_ahub_dai_trigger(struct snd_pcm_substream *substream,
 	case	SNDRV_PCM_TRIGGER_STOP:
 	case	SNDRV_PCM_TRIGGER_SUSPEND:
 	case	SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-			sunxi_ahub_dai_tx_route(ahub_info, false);
-		} else {
-			sunxi_ahub_dai_rx_route(ahub_info, false);
-		}
-		break;
+		// if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+		// 	sunxi_ahub_dai_tx_route(ahub_info, false);
+		// } else {
+		// 	sunxi_ahub_dai_rx_route(ahub_info, false);
+		// }
+		// break;
 	default:
 		return -EINVAL;
 	}
@@ -954,6 +954,11 @@ static void sunxi_ahub_dai_shutdown(struct snd_pcm_substream *substream,
 		return;
 	}
 
+	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+		SND_LOG_ERR(HLOG, "kickpi: always open lineout , return !\n");
+		return;
+	}
+	
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
 		regmap_update_bits(regmap, SUNXI_AHUB_RST,
 				   0x1 << (APBIF_TXDIF0_RST - apb_num),
