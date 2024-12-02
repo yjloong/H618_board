@@ -622,6 +622,13 @@
 	pinctrl-names = "default", "sleep";
 	twi_drv_used = <1>;
 	status = "okay";
+	
+	rtc8563:rtc8563@51 {
+        compatible = "haoyu,hym8563";
+        reg = <0x51>;  /* I2C 地址 */
+
+        status = "okay";  /* 表示设备可用 */
+    };
 };
 
 &twi4 {
