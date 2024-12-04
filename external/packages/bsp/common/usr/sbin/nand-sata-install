@@ -458,11 +458,18 @@ format_emmc()
 	FilesystemTargets="1 ext4 2 f2fs"
 	[[ -n $BTRFS && ! `uname -r | grep '^3.' ` ]] && FilesystemTargets=$FilesystemTargets" 3 $BTRFS"
 	FilesystemOptions=($FilesystemTargets)
+	
 
 	FilesystemCmd=(dialog --title "Select filesystem type for eMMC $1" --backtitle "$backtitle" --menu "\n$infos" 10 60 16)
-	FilesystemChoices=$("${FilesystemCmd[@]}" "${FilesystemOptions[@]}" 2>&1 >/dev/tty)
-
-	[[ $? -ne 0 ]] && exit 9
+	if [ ! $2 ]; then
+		FilesystemChoices=$("${FilesystemCmd[@]}" "${FilesystemOptions[@]}" 2>&1 >/dev/tty)
+		[[ $? -ne 0 ]] && exit 9
+	else
+		echo $2
+		FilesystemChoices=$2
+	fi
+	echo $FilesystemChoices
+	
 	eMMCFilesystemChoosen=${FilesystemOptions[(2*$FilesystemChoices)-1]}
 
 	# deletes all partitions on eMMC drive
@@ -716,9 +723,14 @@ main()
 	[[ ${#options[@]} -eq 0 || "$root_uuid" == "$emmcuuid" || "$root_uuid" == "/dev/nand2" ]] && \
 	dialog --ok-label 'Cancel' --title ' Warning ' --backtitle "$backtitle" --colors --no-collapse --msgbox '\n\Z1There are no targets. Please check your drives.\Zn' 7 52
 	cmd=(dialog --title 'Choose an option:' --backtitle "$backtitle" --menu "\nCurrent root: $root_uuid \n \n" 14 60 7)
-	choices=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
-	[[ $? -ne 0 ]] && exit 16
-
+	if [ ! $1 ]; then
+        choices=$("${cmd[@]}" "${options[@]}" 2>&1 >/dev/tty)
+        [[ $? -ne 0 ]] && exit 16
+    else
+        choices=$1
+		s_ext4=$2
+    fi
+	
 	for choice in $choices
 	do
 		case $choice in
@@ -733,10 +745,10 @@ main()
 			2)
 				title="$ichip install"
 				command='Power off'
-				show_warning "This script will erase your $ichip. Continue?"
+				#show_warning "This script will erase your $ichip. Continue?"
 				if [[ -n $emmccheck ]]; then
 					umount_device "$emmccheck"
-					format_emmc "$emmccheck"
+					format_emmc "$emmccheck" "$s_ext4"
 				else
 					umount_device '/dev/nand'
 					format_nand
@@ -804,6 +816,12 @@ main()
 		esac
 	done
 
+	echo $1
+	if [ $1 ];then
+		sudo tee /sys/class/leds/sys_led/trigger <<< "none"
+		sudo tee /sys/class/leds/sys_led/brightness <<< 1
+	fi
+	
 	dialog --title "$title" --backtitle "$backtitle" --yes-label "$command" --no-label 'Exit' --yesno "\nAll done. $command $REMOVESDTXT" 7 70
 	[[ $? -eq 0 ]] && "$(echo ${command,,} | sed 's/ //')"
 } # main

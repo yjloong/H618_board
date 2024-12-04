@@ -1,0 +1,18 @@
+[Unit]
+Description=kickpi
+Before=basic.target
+After=sysinit.target
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 10
+ExecStart=/usr/sbin/nand-sata-install 2 1
+Environment="TERM=dumb"
+User=root
+Group=root
+RemainAfterExit=yes
+TimeoutStartSec=15min
+
+[Install]
+WantedBy=basic.target
