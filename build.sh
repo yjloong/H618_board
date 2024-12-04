@@ -102,6 +102,8 @@ source "${SCR_DIR}"/extensions.sh
 
 # Script parameters handling
 # 脚本参数处理
+AUTO_BURN=false
+
 while [[ "${1}" == *=* ]]; do
 
 	echo "{1}=" ${1}
@@ -109,11 +111,30 @@ while [[ "${1}" == *=* ]]; do
 	echo parameter $parameter
 	value=${1##*=}
 	echo value $value
-	shift
-	display_alert "Command line: setting $parameter to" "${value:-(empty)}" "info"
-	eval "$parameter=\"$value\""
+	 # 检查是否是 auto_burn 参数
+    if [ "$parameter" == "auto_burn" ]; then
+        if [ -n "$value" ] && [ "$value" != "false" ]; then
+            AUTO_BURN=true
+        fi
+    else
+        display_alert "Command line: setting $parameter to" "${value:-(empty)}" "info"
+        eval "$parameter=\"$value\""
+    fi
+
+    shift
 
 done
+
+SOURCE_FILE="${SCR_DIR}/kickpi.sh"
+DEST_DIR="${TOP_DIR}/external/packages/bsp/common/etc/profile.d/"
+DEST_FILE="${DEST_DIR}kickpi.sh"
+# 如果设置了 auto_burn 且其值不是 false 或空，则进行文件复制
+if [ "$AUTO_BURN" == "true" ]; then
+    # 执行文件复制
+    cp "$SOURCE_FILE" "$DEST_FILE"
+else 
+	rm -rf "$DEST_FILE"
+fi
 
 # shellcheck disable=SC1091
 source "${SCR_DIR}"/main.sh
