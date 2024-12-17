@@ -131,6 +131,16 @@ if [[ -z $BOARD ]]; then
 
 	unset options
 	[[ -z $BOARD ]] && exit_with_error "No option selected"
+	BootDIR=$EXTER/packages/pack-uboot/sun50iw9/bin
+	if [[ "$BOARD" == "kickpi-k2b" ]]; then
+    	ln -rsf "${BootDIR}/k2b-bin/boot0_nand-k2b.fex"  "${BootDIR}/boot0_nand.fex"
+    	ln -rsf "${BootDIR}/k2b-bin/boot0_sdcard-k2b.fex" "${BootDIR}/boot0_sdcard.fex"
+    	ln -rsf "${BootDIR}/k2b-bin/boot0_spinor-k2b.fex" "${BootDIR}/boot0_spinor.fex"
+	elif [[ "$BOARD" == "kickpi-k2c" ]]; then
+    	ln -rsf "${BootDIR}/k2c-bin/boot0_nand-k2c.fex"  "${BootDIR}/boot0_nand.fex"
+    	ln -rsf "${BootDIR}/k2c-bin/boot0_sdcard-k2c.fex" "${BootDIR}/boot0_sdcard.fex"
+    	ln -rsf "${BootDIR}/k2c-bin/boot0_spinor-k2c.fex" "${BootDIR}/boot0_spinor.fex"
+	fi
 fi
 
 # shellcheck source=/dev/null

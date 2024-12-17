@@ -35,7 +35,7 @@
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
 		regulator-enable-ramp-delay = <1000>;
-		//gpio = <&pio PI 6 GPIO_ACTIVE_HIGH>;
+		gpio = <&pio PI 6 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
 	};
 
@@ -75,6 +75,18 @@
                         gpio = <&pio PI 16 GPIO_ACTIVE_HIGH>;
                         linux,default-trigger = "heartbeat";
                 };
+
+				FAN {
+					label = "FAN_EN";
+					gpio =  <&pio PH 4 GPIO_ACTIVE_HIGH>;
+					default-state = "on";
+				};
+
+				PI15 {
+					label = "PI15";
+					gpio =  <&pio PI 15 GPIO_ACTIVE_HIGH>;
+					default-state = "on";
+				};
         };
 };
 
@@ -133,14 +145,14 @@
 	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&uart3_ph_pins>;
 	pinctrl-1 = <&uart3_ph_sleep>;
-	status = "disabled";
+	status = "okay";
 };
 
 &uart4 {
 	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&uart4_ph_pins>;
 	pinctrl-1 = <&uart4_ph_sleep>;
-	status = "disabled";
+	status = "okay";
 };
 
 &uart5 {
@@ -337,14 +349,14 @@
 	};
 
 	twi1_pins_a: twi1@0 {
-		pins = "PH0", "PH1";
+		pins = "PI7", "PI8";
 		function = "twi1";
 		drive-strength = <10>;
 		bias-pull-up;
 	};
 
 	twi1_pins_b: twi1@1 {
-		pins = "PH0", "PH1";
+		pins = "PI7", "PI8";
 		function = "gpio_in";
 	};
 
@@ -458,6 +470,30 @@
 		drive-strength = <10>;
 	};
 
+	pwm1_pin_a: pwm1@0 {
+		pins = "PI11";
+		function = "pwm1";
+		drive-strength = <10>;
+		bias-pull-up;
+	};
+
+	pwm1_pin_b: pwm1@1 {
+		pins = "PI11";
+		function = "gpio_in";
+	};
+
+	pwm2_pin_a: pwm2@0 {
+		pins = "PI12";
+		function = "pwm2";
+		drive-strength = <10>;
+		bias-pull-up;
+	};
+
+	pwm2_pin_b: pwm2@1 {
+		pins = "PI12";
+		function = "gpio_in";
+	};
+
 	pwm5_pin_a: pwm5@0 {
 		pins = "PA12";
 		function = "pwm5";
@@ -485,14 +521,28 @@
 	};
 
 	ahub_daudio0_pins_a: ahub_daudio0@0 {
-		pins = "PA6", "PA7", "PA8", "PA9";
+		pins = "PI0", "PI1", "PI2";
 		function = "i2s0";
 		drive-strength = <20>;
 		bias-disable;
 	};
 
-	ahub_daudio0_pins_b: ahub_daudio0_sleep@0 {
-		pins = "PA6", "PA7", "PA8", "PA9";
+	ahub_daudio0_pins_b: ahub_daudio0@1 {
+		pins = "PI3";
+		function = "i2s0_dout0";
+		drive-strength = <20>;
+		bias-disable;
+	};
+
+	ahub_daudio0_pins_c: ahub_daudio0@2 {
+		pins = "PI4";
+		function = "i2s0_din0";
+		drive-strength = <20>;
+		bias-disable;
+	};
+
+	ahub_daudio0_pins_d: ahub_daudio0_sleep@0 {
+		pins = "PI0", "PI1", "PI2", "PI3", "PI4";
 		function = "gpio_in";
 		drive-strength = <20>;
 		bias-disable;
@@ -603,7 +653,16 @@
 	pinctrl-1 = <&twi1_pins_b>;
 	pinctrl-names = "default", "sleep";
 	twi_drv_used = <1>;
-	status = "disabled";
+	status = "okay";
+	
+    rtc8563:rtc8563@51 {
+        compatible = "haoyu,hym8563";
+        reg = <0x51>;  /* I2C 地址 */
+		rtc-irq-gpio = <&pio PC 7 IRQ_TYPE_EDGE_FALLING>;
+
+        status = "okay";  /* 表示设备可用 */
+		#clock-cells = <0>;
+    };
 };
 
 &twi2 {
@@ -621,14 +680,7 @@
 	pinctrl-1 = <&twi3_pins_b>;
 	pinctrl-names = "default", "sleep";
 	twi_drv_used = <1>;
-	status = "okay";
-	
-	rtc8563:rtc8563@51 {
-        compatible = "haoyu,hym8563";
-        reg = <0x51>;  /* I2C 地址 */
-
-        status = "okay";  /* 表示设备可用 */
-    };
+	status = "disabled";
 };
 
 &twi4 {
@@ -731,7 +783,7 @@
 	phy-rst = <&pio PI 6 GPIO_ACTIVE_HIGH>;
 	tx-delay = <7>;
 	rx-delay = <17>;
-	status = "okay";
+	status = "disabled";
 };
 
 &gmac1 {
@@ -741,7 +793,7 @@
 	pinctrl-names = "default", "sleep";
 	tx-delay = <7>;
 	rx-delay = <31>;
-	status = "disabled";
+	status = "okay";
 };
 
 /* for disp */
@@ -882,9 +934,9 @@
 	};
 
 	gpio_para {
-		gpio_num = <2>;
-		gpio_pin_1 = <&pio PC 7 GPIO_ACTIVE_HIGH>;
-		gpio_pin_2 = <&pio PC 12 GPIO_ACTIVE_HIGH>;
+		gpio_num = <1>;
+		//gpio_pin_1 = <&pio PC 7 GPIO_ACTIVE_HIGH>;
+		gpio_pin_1 = <&pio PC 12 GPIO_ACTIVE_HIGH>;
 		status = "okay";
 	};
 };
@@ -928,6 +980,20 @@
 	type_addr_wifi = <0x0>;
 	type_addr_bt = <0x0>;
 	type_addr_eth = <0x0>;
+	status = "okay";
+};
+
+&pwm1 {
+	pinctrl-names = "active", "sleep";
+	pinctrl-0 = <&pwm1_pin_a>;
+	pinctrl-1 = <&pwm1_pin_b>;
+	status = "okay";
+};
+
+&pwm2 {
+	pinctrl-names = "active", "sleep";
+	pinctrl-0 = <&pwm2_pin_a>;
+	pinctrl-1 = <&pwm2_pin_b>;
 	status = "okay";
 };
 
@@ -1183,7 +1249,7 @@
 &codec {
 	lineout_vol	= <31>;
 	pa_pin_max	= <1>;
-	/*pa_pin_0	= <&pio PH 5 GPIO_ACTIVE_HIGH>;*/
+	pa_pin_0	= <&pio PI 5 GPIO_ACTIVE_HIGH>;
 	pa_pin_level_0	= <1>;
 	pa_pin_msleep_0	= <0>;
 	tx_hub_en;
@@ -1217,6 +1283,10 @@
 	status		= "okay";
 };
 
+&dummy_cpudai {
+       status = "okay";
+};
+
 &ahub_dam_mach {
 	status		= "disabled";
 };
@@ -1225,11 +1295,11 @@
 	tdm_num		= <0>;
 	tx_pin		= <0>;
 	rx_pin		= <0>;
-	/* pinctrl_used; */
-	/* pinctrl-names= "default","sleep"; */
-	/* pinctrl-0	= <&ahub_daudio0_pins_a>; */
-	/* pinctrl-1	= <&ahub_daudio0_pins_b>; */
-	status		= "disabled";
+	pinctrl_used;
+	pinctrl-names= "default","sleep";
+	pinctrl-0	= <&ahub_daudio0_pins_a &ahub_daudio0_pins_b &ahub_daudio0_pins_c>;
+	pinctrl-1	= <&ahub_daudio0_pins_d>;
+	status		= "okay";
 };
 
 &ahub1_plat {
@@ -1274,13 +1344,16 @@
 	/* soundcard-mach,bitclock-inversion; */
 	soundcard-mach,slot-num		= <2>;
 	soundcard-mach,slot-width	= <32>;
-	status		= "disabled";
+	status		= "okay";
 	ahub0_cpu: soundcard-mach,cpu {
 		sound-dai	= <&ahub0_plat>;
 		soundcard-mach,pll-fs	= <4>;	/* pll freq = 24.576M or 22.5792M * pll-fs */
 		soundcard-mach,mclk-fs	= <256>;/* mclk freq = pcm rate * mclk-fs */
 	};
 	ahub0_codec: soundcard-mach,codec {
+        sound-dai = <&dummy_cpudai>;
+        soundcard-mach,pll-fs   = <4>;  /* pll freq = 24.576M or 22.5792M * pll-fs */
+        soundcard-mach,mclk-fs  = <256>;/* mclk freq = pcm rate * mclk-fs */
 	};
 };
 
