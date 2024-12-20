@@ -1430,6 +1430,20 @@
 			};
 		};
 
+		dummy_cpudai:dummy_cpudai@509632c {
+            compatible = "allwinner,sunxi-dummy-cpudai";
+            reg = <0x0 0x0509632c 0x0 0x4>;
+            tx_fifo_size    = <128>;
+            rx_fifo_size    = <256>;
+            dac_txdata      = <0x05096020>;
+            adc_txdata      = <0x05096040>;
+            playback_cma    = <128>;
+            capture_cma     = <256>;
+            device_type = "cpudai";
+            dmas = <&dma 7>, <&dma 7>;
+            dma-names = "tx", "rx";
+        };
+
 		/* audio dirver module -> audio hub */
 		ahub_dam_plat:ahub_dam_plat@5097000 {
 			#sound-dai-cells = <0>;
