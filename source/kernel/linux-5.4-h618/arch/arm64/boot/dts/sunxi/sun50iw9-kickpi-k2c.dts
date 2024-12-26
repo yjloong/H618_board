@@ -82,11 +82,6 @@
 					default-state = "on";
 				};
 
-				PI15 {
-					label = "PI15";
-					gpio =  <&pio PI 15 GPIO_ACTIVE_HIGH>;
-					default-state = "on";
-				};
         };
 };
 
@@ -107,7 +102,7 @@
 	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&spi1_pins_a &spi1_pins_b>;
 	pinctrl-1 = <&spi1_pins_c>;
-	status = "okay";
+	status = "disabled";
 	spi_board1@0 {
 		device_type = "spi_board1";
 		compatible = "rohm,dh2228fv";
@@ -115,7 +110,7 @@
 		reg = <0x0>;
 		spi-rx-bus-width = <0x1>;
 		spi-tx-bus-width = <0x1>;
-		status = "okay";
+		status = "disabled";
 	};
 };
 
@@ -689,7 +684,7 @@
 	pinctrl-1 = <&twi4_pins_b>;
 	pinctrl-names = "default", "sleep";
 	twi_drv_used = <1>;
-	status = "disabled";
+	status = "okay";
 };
 
 &twi5 {
@@ -934,9 +929,13 @@
 	};
 
 	gpio_para {
-		gpio_num = <1>;
-		//gpio_pin_1 = <&pio PC 7 GPIO_ACTIVE_HIGH>;
-		gpio_pin_1 = <&pio PC 12 GPIO_ACTIVE_HIGH>;
+		gpio_num = <6>;
+		gpio_pin_1 = <&pio PH 5 GPIO_ACTIVE_HIGH>;
+		gpio_pin_2 = <&pio PH 8 GPIO_ACTIVE_HIGH>;
+		gpio_pin_3 = <&pio PH 9 GPIO_ACTIVE_HIGH>;
+		gpio_pin_4 = <&pio PI 11 GPIO_ACTIVE_HIGH>;
+		gpio_pin_5 = <&pio PI 12 GPIO_ACTIVE_HIGH>;
+		gpio_pin_6 = <&pio PI 15 GPIO_ACTIVE_HIGH>;
 		status = "okay";
 	};
 };

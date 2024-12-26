@@ -94,7 +94,7 @@ prepare_board() {
 	# IRQ distribution based on $LINUXFAMILY and/or $BOARD_NAME
 	case ${BOARD} in
 
-		lubancat-a1)
+		lubancat-a1|kickpi-k2b|kickpi-k2c)
 
 			# 初始化配置
 			echo 1 > /proc/bluetooth/sleep/lpm
@@ -177,6 +177,17 @@ branch_naming_workaround()
 	fi
 }
 
+check_4g_pppd() {
+	local device_file="/dev/ttyUSB2"
+
+	if [ -e "$device_file" ]; then
+		pppd call quectel-ppp &
+	fi
+	echo "nameserver 8.8.8.8" | tee /etc/resolv.conf > /dev/null
+
+}
+
+
 
 case $1 in
 	*start*)
@@ -191,5 +202,8 @@ case $1 in
 
 		# branch naming workaround
 		branch_naming_workaround &
+
+		#4G pppd
+		check_4g_pppd &
 		;;
 esac
