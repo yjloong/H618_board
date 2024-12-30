@@ -76,6 +76,12 @@
                         linux,default-trigger = "heartbeat";
                 };
 
+				spk_gpio {
+                        label="spk_gpio";
+                        gpio = <&pio PI 5 GPIO_ACTIVE_HIGH>;
+						default-state = "on";
+                };
+
 				FAN {
 					label = "FAN_EN";
 					gpio =  <&pio PH 4 GPIO_ACTIVE_HIGH>;
@@ -1248,7 +1254,6 @@
 &codec {
 	lineout_vol	= <31>;
 	pa_pin_max	= <1>;
-	pa_pin_0	= <&pio PI 5 GPIO_ACTIVE_HIGH>;
 	pa_pin_level_0	= <1>;
 	pa_pin_msleep_0	= <0>;
 	tx_hub_en;
