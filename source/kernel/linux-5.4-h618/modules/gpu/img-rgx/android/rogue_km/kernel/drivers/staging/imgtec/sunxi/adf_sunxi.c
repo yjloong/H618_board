@@ -779,6 +779,8 @@ static struct
 	disp_tv_mode mode;
 } hdmi_valid_modes[] = {
 	/* List of modes in preference order */
+	{ 800, 1280,    60, DISP_TV_MOD_800_1280P_60HZ},
+	{ 1024, 600,    70, DISP_TV_MOD_1024_600P_70HZ},
 	{ 1920,	1080,	60,	DISP_TV_MOD_1080P_60HZ},
 	{ 1920,	1080,	50,	DISP_TV_MOD_1080P_50HZ},
 	{ 1280,	720,	60,	DISP_TV_MOD_720P_60HZ},

@@ -1096,6 +1096,14 @@ s32 bsp_disp_get_screen_width_from_output_type(u32 disp, u32 output_type,
 			width = 1280;
 			height = 720;
 			break;
+		case DISP_TV_MOD_800_1280P_60HZ:
+        	width = 800;
+        	height = 1280;
+        	break;
+		case DISP_TV_MOD_1024_600P_70HZ:
+        	width = 1024;
+        	height = 600;
+        	break;
 		case DISP_TV_MOD_1080P_50HZ:
 		case DISP_TV_MOD_1080P_60HZ:
 		case DISP_TV_MOD_1080P_30HZ:
@@ -1225,6 +1233,14 @@ s32 bsp_disp_get_screen_height_from_output_type(u32 disp, u32 output_type,
 			width = 1280;
 			height = 720;
 			break;
+		case DISP_TV_MOD_800_1280P_60HZ:
+        	width = 800;
+        	height = 1280;
+        	break;
+		case DISP_TV_MOD_1024_600P_70HZ:
+        	width = 1024;
+        	height = 600;
+        	break;
 		case DISP_TV_MOD_1080P_50HZ:
 		case DISP_TV_MOD_1080P_60HZ:
 		case DISP_TV_MOD_1080P_30HZ:

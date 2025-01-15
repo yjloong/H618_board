@@ -247,6 +247,8 @@ enum disp_tv_mode
 	DISP_TV_MOD_2560_1600P_60HZ     = 0x45,
 	/* 2.5K reduce blanking */
 	DISP_TV_MOD_2560_1600P_60HZ_RB  = 0x46,
+	DISP_TV_MOD_800_1280P_60HZ      = 0x47,
+	DISP_TV_MOD_1024_600P_70HZ 		= 0x48,
 
 	/*Just for the solution of hdmi edid detailed timiming block*/
 	DISP_HDMI_MOD_DT0                = 0x4a,

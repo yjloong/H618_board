@@ -22,6 +22,8 @@ struct disp_video_timings info;
 static u8 is_vsif;
 
 static struct disp_hdmi_mode hdmi_basic_mode_tbl[] = {
+	{DISP_TV_MOD_800_1280P_60HZ,     HDMI_VIC_800x1280P60, },
+	{DISP_TV_MOD_1024_600P_70HZ,      HDMI_VIC_1024x600P70, },
 	{DISP_TV_MOD_480P,                HDMI_VIC_720x480P60_16_9,   },
 	{DISP_TV_MOD_576P,                HDMI_VIC_720x576P_16_9,     },
 	{DISP_TV_MOD_720P_50HZ,           HDMI_VIC_1280x720P50,       },
@@ -62,6 +64,8 @@ static struct disp_hdmi_mode hdmi_mode_tbl[] = {
 	{DISP_TV_MOD_2560_1440P_60HZ,     HDMI_VIC_2560x1440P60, },
 	{DISP_TV_MOD_1440_2560P_70HZ,     HDMI_VIC_1440x2560P70, },
 	{DISP_TV_MOD_1080_1920P_60HZ,     HDMI_VIC_1080x1920P60, },
+	{DISP_TV_MOD_800_1280P_60HZ,      HDMI_VIC_800x1280P60, },
+	{DISP_TV_MOD_1024_600P_70HZ,      HDMI_VIC_1024x600P70, },
 };
 
 static struct disp_hdmi_mode hdmi_mode_tbl_4_3[] = {

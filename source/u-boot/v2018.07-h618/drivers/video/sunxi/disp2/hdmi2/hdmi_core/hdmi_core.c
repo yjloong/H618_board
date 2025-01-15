@@ -53,6 +53,8 @@ static struct disp_hdmi_mode hdmi_mode_tbl[] = {
 	{DISP_TV_MOD_2560_1440P_60HZ,     HDMI_VIC_2560x1440P60, },
 	{DISP_TV_MOD_1440_2560P_70HZ,     HDMI_VIC_1440x2560P70, },
 	{DISP_TV_MOD_1080_1920P_60HZ,     HDMI_VIC_1080x1920P60, },
+	{DISP_TV_MOD_800_1280P_60HZ,      HDMI_VIC_800x1280P60, },
+	{DISP_TV_MOD_1024_600P_70HZ,      HDMI_VIC_1024x600P70, },
 };
 
 static struct disp_hdmi_mode hdmi_mode_tbl_4_3[] = {
@@ -704,7 +706,11 @@ s32 set_static_config(struct disp_device_config *config)
 	else
 		pVideo->mActiveFormatAspectRatio = config->aspect_ratio;
 #else
-	pVideo->mHdmi = HDMI;
+	if (config->mode == DISP_TV_MOD_1024_600P_70HZ || config->mode == DISP_TV_MOD_800_1280P_60HZ)
+		pVideo->mHdmi = DVI;
+	else
+		pVideo->mHdmi = DVI;
+	printf("pVideo->mHdmi = %d\n", pVideo->mHdmi);
 #endif
 	memcpy(&core->config, config, sizeof(struct disp_device_config));
 	return 0;

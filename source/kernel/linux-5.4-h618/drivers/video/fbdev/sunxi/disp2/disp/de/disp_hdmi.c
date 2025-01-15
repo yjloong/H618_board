@@ -1114,12 +1114,12 @@ s32 disp_init_hdmi(struct disp_bsp_init_para *para)
 		sprintf(hdmi->name, "hdmi%d", disp);
 		hdmi->type = DISP_OUTPUT_TYPE_HDMI;
 		hdmip->config.type = DISP_OUTPUT_TYPE_HDMI;
-		hdmip->config.mode = DISP_TV_MOD_720P_50HZ;
-		hdmip->config.format = DISP_CSC_TYPE_YUV444;
+        hdmip->config.mode = DISP_TV_MOD_800_1280P_60HZ;
+        hdmip->config.format = DISP_CSC_TYPE_RGB;
 		hdmip->config.bits = DISP_DATA_8BITS;
 		hdmip->config.eotf = DISP_EOTF_GAMMA22;
 		hdmip->config.cs = DISP_UNDEF;
-		hdmip->config.dvi_hdmi = DISP_HDMI;
+		hdmip->config.dvi_hdmi = DISP_DVI;
 		hdmip->config.range = DISP_COLOR_RANGE_16_235;
 		hdmip->config.scan = DISP_SCANINFO_NO_DATA;
 		hdmip->config.aspect_ratio = 8;

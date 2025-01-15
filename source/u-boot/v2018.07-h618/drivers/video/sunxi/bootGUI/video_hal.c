@@ -59,7 +59,7 @@ int hal_switch_device(disp_device_t *device, unsigned int fb_id)
 	config.dvi_hdmi = device->dvi_hdmi;
 
 	if (0 != _switch_device_config(device->screen_id, &config)) {
-		pr_msg("switch device failed: sel=%d, type=%d, mode=%d, "
+		printf("switch device failed: sel=%d, type=%d, mode=%d, "
 		       "format=%d, bits=%d, eotf=%d, cs=%d\n",
 		       device->screen_id, device->type, device->mode,
 		       device->format, device->bits, device->eotf, device->cs);
@@ -69,7 +69,7 @@ int hal_switch_device(disp_device_t *device, unsigned int fb_id)
 	device->opened = 1;
 
 
-	pr_msg("switch device: sel=%d, type=%d, mode=%d, format=%d, bits=%d, "
+	printf("switch device: sel=%d, type=%d, mode=%d, format=%d, bits=%d, "
 	       "eotf=%d, cs=%d\n",
 	       device->screen_id, device->type, device->mode, device->format,
 	       device->bits, device->eotf, device->cs);

@@ -143,7 +143,7 @@ static int get_device_configs(disp_device_t *disp_dev_list, int *dev_num)
 
 	disp_device_t *disp_dev = NULL;
 	int id = 0;
-	int fsload = 0;
+	//int fsload = 0;
 
 	node = get_disp_fdt_node();
 
@@ -153,11 +153,11 @@ static int get_device_configs(disp_device_t *disp_dev_list, int *dev_num)
 		disp_getprop_by_name(node, prop, &value, 0);
 
 		/* For LCD products, it is redundant to do this, so we skip it here */
-		if (id == 0  && value != 1 && fsload == 0) {
-			read_bytes = hal_fat_fsload(DISPLAY_PARTITION_NAME,
-				DISPLAY_RSL_FILENAME, buf, sizeof(buf));
-			fsload = 1;
-		}
+		// if (id == 0  && value != 1 && fsload == 0) {
+		// 	read_bytes = hal_fat_fsload(DISPLAY_PARTITION_NAME,
+		// 		DISPLAY_RSL_FILENAME, buf, sizeof(buf));
+		// 	fsload = 1;
+		// }
 		if (0 == value)
 			break;
 
@@ -177,13 +177,19 @@ static int get_device_configs(disp_device_t *disp_dev_list, int *dev_num)
 				(disp_dev->type == DISP_OUTPUT_TYPE_LCD)
 				? DISP_CSC_TYPE_RGB
 				: DISP_CSC_TYPE_YUV444;
+				if (disp_dev->mode == DISP_TV_MOD_1024_600P_70HZ || disp_dev->mode == DISP_TV_MOD_800_1280P_60HZ) {
+                    	disp_dev->format = DISP_CSC_TYPE_RGB;
+                    }
+
 			disp_dev->bits = DISP_DATA_8BITS;
 			disp_dev->eotf = DISP_EOTF_GAMMA22;
 			disp_dev->cs =
 				disp_dev->mode > DISP_TV_MOD_720P_50HZ
 				? DISP_BT709
 				: DISP_BT601;
+				printf("disp :read info from dts\n");
 		}
+		printf("id = %d, disp_dev->mode = %d, disp_dev->bits = %d, disp_dev->eotf = %d, disp_dev->cs = %d \n", id, disp_dev->mode, disp_dev->bits, disp_dev->eotf, disp_dev->cs);
 	}
 
 	if (0 < id) {

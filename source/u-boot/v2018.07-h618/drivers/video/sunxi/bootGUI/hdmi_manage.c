@@ -123,7 +123,9 @@ int hdmi_verify_mode(int channel, int mode, int *vid)
 		int i = 0;
 		/* self-define hdmi mode list */
 		const int HDMI_MODES[] = {
-		    DISP_TV_MOD_3840_2160P_30HZ,
+		    DISP_TV_MOD_800_1280P_60HZ,
+			DISP_TV_MOD_1024_600P_70HZ,
+			DISP_TV_MOD_3840_2160P_30HZ,
 		    DISP_TV_MOD_1080P_60HZ,
 		    DISP_TV_MOD_1080I_60HZ,
 		    DISP_TV_MOD_1080P_50HZ,

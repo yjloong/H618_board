@@ -267,7 +267,10 @@ static void edid_set_video_prefered(sink_edid_t *sink_cap,
 
 	if ((pVideo->mDtd.mCode == 0x201)
 		|| (pVideo->mDtd.mCode == 0x202)
-		|| (pVideo->mDtd.mCode == 0x203)) {
+		|| (pVideo->mDtd.mCode == 0x203)
+		|| (pVideo->mDtd.mCode == 0x207)
+		|| (pVideo->mDtd.mCode == 0x208)) {
+
 		pVideo->mCea_code = 0;
 		pVideo->mHdmi_code = 0;
 		return;

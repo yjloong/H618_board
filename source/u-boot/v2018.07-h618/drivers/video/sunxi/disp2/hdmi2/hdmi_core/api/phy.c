@@ -533,7 +533,11 @@ static struct phy_config phy301[] = {
 	{82500, PIXEL_REPETITION_OFF, COLOR_DEPTH_12, HDMI_14, 0x4061, 0x001B, 0x2, 0x4, 0x232, 0x8009},
 	{82500, PIXEL_REPETITION_OFF, COLOR_DEPTH_16, HDMI_14, 0x6071, 0x001A, 0x2, 0x4, 0x230, 0x8009},
 	{83500, PIXEL_REPETITION_OFF, COLOR_DEPTH_8, HDMI_14, 0x72, 0x8, 0x1, 0x4, 0x232, 0x8009},
+#if 1	
+	{85500, PIXEL_REPETITION_OFF, COLOR_DEPTH_8, HDMI_14, 0x72, 0x8, 0x1, 0x4, 0x2B0, 0x8009},
+#else
 	{85500, PIXEL_REPETITION_OFF, COLOR_DEPTH_8, HDMI_14, 0x72, 0x8, 0x1, 0x4, 0x232, 0x8009},
+#endif
 	{88750, PIXEL_REPETITION_OFF, COLOR_DEPTH_8, HDMI_14, 0x72, 0x8, 0x1, 0x4, 0x232, 0x8009},
 	{90000, PIXEL_REPETITION_OFF, COLOR_DEPTH_8, HDMI_14, 0x72, 0x8, 0x1, 0x4, 0x232, 0x8009},
 	{90000, PIXEL_REPETITION_OFF, COLOR_DEPTH_10, HDMI_14, 0x2145, 0x001A, 0x2, 0x4, 0x232, 0x8009},
@@ -947,6 +951,8 @@ static u32 phy301_get_freq(u32 pClk)
 	else if (((pClk >= 50345) && (pClk <= 50355)) ||
 					((pClk >= 50395) && (pClk <= 50405)))
 		return 50350;
+	else if (pClk == 51000)
+		return 50350;
 	else if (((pClk >= 53995) && (pClk <= 54005)) ||
 					((pClk >= 50049) && (pClk <= 54059)))
 		return 54000;
@@ -974,12 +980,12 @@ static u32 phy301_get_freq(u32 pClk)
 		return 78750;
 	else if (pClk == 79500)
 		return 79500;
-	else if (((pClk >= 82143) && (pClk <= 82153)) ||
+	else if (((pClk >= 81000) && (pClk <= 82153)) ||
 					((pClk >= 82495) && (pClk <= 82505)))
 		return 82500;
 	else if (pClk == 83500)
 		return 83500;
-	else if (pClk == 85500)
+	else if (pClk == 85500 || pClk == 85000)
 		return 85500;
 	else if (pClk == 88750)
 		return 88750;

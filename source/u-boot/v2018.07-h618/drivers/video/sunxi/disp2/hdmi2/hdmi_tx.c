@@ -1572,6 +1572,8 @@ static struct hdmi_debug_video_mode debug_video_mode[] = {
 	{HDMI_VIC_4096x2160P50, "4096x2160P50"},
 	{HDMI_VIC_3840x2160P60, "2160P60"},
 	{HDMI_VIC_4096x2160P60, "4096x2160P60"},
+	{HDMI_VIC_800x1280P60, "800x1280P60"},
+	{HDMI_VIC_1024x600P70, "1024x600P70"},
 };
 
 
