@@ -730,7 +730,7 @@
 	pinctrl-names = "default", "sleep";
 	phy-rst = <&pio PI 6 GPIO_ACTIVE_HIGH>;
 	tx-delay = <7>;
-	rx-delay = <17>;
+	rx-delay = <23>;
 	status = "okay";
 };
 
