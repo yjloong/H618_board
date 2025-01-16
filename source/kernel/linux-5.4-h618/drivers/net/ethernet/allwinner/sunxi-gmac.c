@@ -110,6 +110,14 @@ static int flow_ctrl;
 module_param(flow_ctrl, int, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(flow_ctrl, "Flow control [0: off, 1: rx, 2: tx, 3: both]");
 
+static unsigned long tx_delay;
+module_param(tx_delay, ulong, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(tx_delay, "Adjust transmit clock delay, value: 0~7");
+
+static unsigned long rx_delay;
+module_param(rx_delay, ulong, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(rx_delay, "Adjust receive clock delay, value: 0~31");
+
 struct geth_priv {
 	struct dma_desc *dma_tx;
 	struct sk_buff **tx_sk;
@@ -161,8 +169,8 @@ struct geth_priv {
 
 	/* adjust transmit clock delay, value: 0~7 */
 	/* adjust receive clock delay, value: 0~31 */
-	unsigned int tx_delay;
-	unsigned int rx_delay;
+	//unsigned int tx_delay;
+	//unsigned int rx_delay;
 
 	/* resume work */
 	struct work_struct eth_work;
@@ -1411,9 +1419,9 @@ static int geth_clk_enable(struct geth_priv *priv)
 
 	/* Adjust Tx/Rx clock delay */
 	clk_value &= ~(0x07 << 10);
-	clk_value |= ((priv->tx_delay & 0x07) << 10);
+	clk_value |= ((tx_delay & 0x07) << 10);
 	clk_value &= ~(0x1F << 5);
-	clk_value |= ((priv->rx_delay & 0x1F) << 5);
+	clk_value |= ((rx_delay & 0x1F) << 5);
 
 	writel(clk_value, priv->base_phy);
 
@@ -2247,10 +2255,10 @@ static int geth_hw_init(struct platform_device *pdev)
 	}
 
 	if (!of_property_read_u32(np, "tx-delay", &value))
-		priv->tx_delay = value;
+		tx_delay = value;
 
 	if (!of_property_read_u32(np, "rx-delay", &value))
-		priv->rx_delay = value;
+		rx_delay = value;
 
 	/* config pinctrl */
 	if (EXT_PHY == priv->phy_ext) {
