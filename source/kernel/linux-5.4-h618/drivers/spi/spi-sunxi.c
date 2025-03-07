@@ -718,12 +718,18 @@ static u32 spi_query_rxfifo(void __iomem *base_addr)
 static void spi_reset_fifo(void __iomem *base_addr)
 {
 	u32 reg_val = readl(base_addr + SPI_FIFO_CTL_REG);
-
+	u32 poll_time = 0x7ffffff;
 	reg_val |= (SPI_FIFO_CTL_RX_RST|SPI_FIFO_CTL_TX_RST);
 	/* Set the trigger level of RxFIFO/TxFIFO. */
 	reg_val &= ~(SPI_FIFO_CTL_RX_LEVEL|SPI_FIFO_CTL_TX_LEVEL);
 	reg_val |= (0x20<<16) | 0x20;
 	writel(reg_val, base_addr + SPI_FIFO_CTL_REG);
+
+	reg_val = 0;
+	reg_val = readl(base_addr + SPI_FIFO_CTL_REG);
+	while((reg_val & SPI_FIFO_CTL_RX_RST || reg_val & SPI_FIFO_CTL_TX_RST) && --poll_time)
+		reg_val = readl(base_addr + SPI_FIFO_CTL_REG);
+
 }
 
 static void spi_set_rx_trig(u32 val, void __iomem *base_addr)
