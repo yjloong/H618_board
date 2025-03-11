@@ -52,7 +52,7 @@ void asoc_simple_parse_convert(struct device *dev,
 }
 EXPORT_SYMBOL_GPL(asoc_simple_parse_convert);
 
-int asoc_simple_parse_daifmt(struct device *dev,
+int asoc_simple_parse_daifmt_A(struct device *dev,
 			     struct device_node *node,
 			     struct device_node *codec,
 			     char *prefix,
@@ -92,9 +92,9 @@ int asoc_simple_parse_daifmt(struct device *dev,
 
 	return 0;
 }
-EXPORT_SYMBOL_GPL(asoc_simple_parse_daifmt);
+EXPORT_SYMBOL_GPL(asoc_simple_parse_daifmt_A);
 
-int asoc_simple_set_dailink_name(struct device *dev,
+int asoc_simple_set_dailink_name_A(struct device *dev,
 				 struct snd_soc_dai_link *dai_link,
 				 const char *fmt, ...)
 {
@@ -115,9 +115,9 @@ int asoc_simple_set_dailink_name(struct device *dev,
 
 	return ret;
 }
-EXPORT_SYMBOL_GPL(asoc_simple_set_dailink_name);
+EXPORT_SYMBOL_GPL(asoc_simple_set_dailink_name_A);
 
-int asoc_simple_parse_card_name(struct snd_soc_card *card,
+int asoc_simple_parse_card_name_A(struct snd_soc_card *card,
 				char *prefix)
 {
 	int ret;
@@ -141,7 +141,7 @@ int asoc_simple_parse_card_name(struct snd_soc_card *card,
 
 	return 0;
 }
-EXPORT_SYMBOL_GPL(asoc_simple_parse_card_name);
+EXPORT_SYMBOL_GPL(asoc_simple_parse_card_name_A);
 
 static int asoc_simple_clk_enable(struct asoc_simple_dai *dai)
 {
@@ -351,7 +351,7 @@ int asoc_simple_dai_init(struct snd_soc_pcm_runtime *rtd)
 }
 EXPORT_SYMBOL_GPL(asoc_simple_dai_init);
 
-void asoc_simple_canonicalize_platform(struct snd_soc_dai_link *dai_link)
+void asoc_simple_canonicalize_platform_A(struct snd_soc_dai_link *dai_link)
 {
 	/* Assumes platform == cpu */
 	if (!dai_link->platforms->of_node)
@@ -364,9 +364,9 @@ void asoc_simple_canonicalize_platform(struct snd_soc_dai_link *dai_link)
 	if (!dai_link->platforms->of_node)
 		dai_link->num_platforms = 0;
 }
-EXPORT_SYMBOL_GPL(asoc_simple_canonicalize_platform);
+EXPORT_SYMBOL_GPL(asoc_simple_canonicalize_platform_A);
 
-void asoc_simple_canonicalize_cpu(struct snd_soc_dai_link *dai_link,
+void asoc_simple_canonicalize_cpu_A(struct snd_soc_dai_link *dai_link,
 				  int is_single_links)
 {
 	/*
@@ -381,9 +381,9 @@ void asoc_simple_canonicalize_cpu(struct snd_soc_dai_link *dai_link,
 	if (is_single_links)
 		dai_link->cpus->dai_name = NULL;
 }
-EXPORT_SYMBOL_GPL(asoc_simple_canonicalize_cpu);
+EXPORT_SYMBOL_GPL(asoc_simple_canonicalize_cpu_A);
 
-int asoc_simple_clean_reference(struct snd_soc_card *card)
+int asoc_simple_clean_reference_A(struct snd_soc_card *card)
 {
 	struct snd_soc_dai_link *dai_link;
 	int i;
@@ -394,9 +394,9 @@ int asoc_simple_clean_reference(struct snd_soc_card *card)
 	}
 	return 0;
 }
-EXPORT_SYMBOL_GPL(asoc_simple_clean_reference);
+EXPORT_SYMBOL_GPL(asoc_simple_clean_reference_A);
 
-int asoc_simple_parse_routing(struct snd_soc_card *card,
+int asoc_simple_parse_routing_A(struct snd_soc_card *card,
 			      char *prefix)
 {
 	struct device_node *node = card->dev->of_node;
@@ -412,9 +412,9 @@ int asoc_simple_parse_routing(struct snd_soc_card *card,
 
 	return snd_soc_of_parse_audio_routing(card, prop);
 }
-EXPORT_SYMBOL_GPL(asoc_simple_parse_routing);
+EXPORT_SYMBOL_GPL(asoc_simple_parse_routing_A);
 
-int asoc_simple_parse_widgets(struct snd_soc_card *card,
+int asoc_simple_parse_widgets_A(struct snd_soc_card *card,
 			      char *prefix)
 {
 	struct device_node *node = card->dev->of_node;
@@ -431,9 +431,9 @@ int asoc_simple_parse_widgets(struct snd_soc_card *card,
 	/* no widgets is not error */
 	return 0;
 }
-EXPORT_SYMBOL_GPL(asoc_simple_parse_widgets);
+EXPORT_SYMBOL_GPL(asoc_simple_parse_widgets_A);
 
-int asoc_simple_parse_pin_switches(struct snd_soc_card *card,
+int asoc_simple_parse_pin_switches_A(struct snd_soc_card *card,
 				   char *prefix)
 {
 	const unsigned int nb_controls_max = 16;
@@ -488,7 +488,7 @@ int asoc_simple_parse_pin_switches(struct snd_soc_card *card,
 
 	return 0;
 }
-EXPORT_SYMBOL_GPL(asoc_simple_parse_pin_switches);
+EXPORT_SYMBOL_GPL(asoc_simple_parse_pin_switches_A);
 
 int asoc_simple_init_jack(struct snd_soc_card *card,
 			  struct asoc_simple_jack *sjack,
@@ -545,7 +545,7 @@ int asoc_simple_init_jack(struct snd_soc_card *card,
 }
 EXPORT_SYMBOL_GPL(asoc_simple_init_jack);
 
-int asoc_simple_init_priv(struct asoc_simple_priv *priv,
+int asoc_simple_init_priv_A(struct asoc_simple_priv *priv,
 			  struct link_info *li)
 {
 	struct snd_soc_card *card = simple_priv_to_card(priv);
@@ -576,7 +576,7 @@ int asoc_simple_init_priv(struct asoc_simple_priv *priv,
 	 *
 	 * "platform" might be removed
 	 * see
-	 *	simple-card-utils.c :: asoc_simple_canonicalize_platform()
+	 *	simple-card-utils.c :: asoc_simple_canonicalize_platform_A()
 	 */
 	for (i = 0; i < li->link; i++) {
 		dai_link[i].cpus		= &dai_props[i].cpus;
@@ -599,7 +599,7 @@ int asoc_simple_init_priv(struct asoc_simple_priv *priv,
 
 	return 0;
 }
-EXPORT_SYMBOL_GPL(asoc_simple_init_priv);
+EXPORT_SYMBOL_GPL(asoc_simple_init_priv_A);
 
 /* Module information */
 MODULE_AUTHOR("Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>");

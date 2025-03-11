@@ -520,6 +520,21 @@
 		drive-strength = <20>;
 		bias-disable;
 	};
+	
+    dmic_pins_a: dmic@0 {
+            pins = "PI0", "PI1", "PI2", "PI3", "PI4";
+            function = "dmic";
+            drive-strength = <20>;
+            bias-disable;
+    };
+
+    dmic_pins_b: dmic_sleep@0 {
+            pins = "PI0", "PI1", "PI2", "PI3", "PI4";
+            function = "gpio_in";
+            drive-strength = <20>;
+            bias-disable;
+    };
+
 
 	ahub_daudio0_pins_a: ahub_daudio0@0 {
 		pins = "PI0", "PI1", "PI2";
@@ -1260,6 +1275,28 @@
 	status		= "okay";
 };
 
+&dmic {
+       pinctrl-names = "default","sleep";
+       pinctrl-0 = <&dmic_pins_a>;
+       pinctrl-1 = <&dmic_pins_b>;
+       status          = "okay";
+       #sound-dai-cells = <0>;
+};
+
+&dmic_codec {
+       reg = <0x0 0x05095050 0x0 0x4>;
+       status          = "okay";
+};
+
+&sounddmic {
+       status          = "okay";
+       reg = <0x0 0x05095050 0x0 0x4>;
+       simple-audio-card,capture_only;
+       simple-audio-card,cpu {
+               sound-dai = <&dmic>;
+       };
+};
+
 &codec_plat {
 	status		= "okay";
 };
@@ -1303,7 +1340,7 @@
 	pinctrl-names= "default","sleep";
 	pinctrl-0	= <&ahub_daudio0_pins_a &ahub_daudio0_pins_b &ahub_daudio0_pins_c>;
 	pinctrl-1	= <&ahub_daudio0_pins_d>;
-	status		= "okay";
+	status		= "disabled";
 };
 
 &ahub1_plat {
@@ -1348,7 +1385,7 @@
 	/* soundcard-mach,bitclock-inversion; */
 	soundcard-mach,slot-num		= <2>;
 	soundcard-mach,slot-width	= <32>;
-	status		= "okay";
+	status		= "disabled";
 	ahub0_cpu: soundcard-mach,cpu {
 		sound-dai	= <&ahub0_plat>;
 		soundcard-mach,pll-fs	= <4>;	/* pll freq = 24.576M or 22.5792M * pll-fs */

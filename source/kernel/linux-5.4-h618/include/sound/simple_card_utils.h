@@ -71,16 +71,16 @@ struct link_info {
 	int cpu;  /* turn for CPU / Codec */
 };
 
-int asoc_simple_parse_daifmt(struct device *dev,
+int asoc_simple_parse_daifmt_A(struct device *dev,
 			     struct device_node *node,
 			     struct device_node *codec,
 			     char *prefix,
 			     unsigned int *retfmt);
 __printf(3, 4)
-int asoc_simple_set_dailink_name(struct device *dev,
+int asoc_simple_set_dailink_name_A(struct device *dev,
 				 struct snd_soc_dai_link *dai_link,
 				 const char *fmt, ...);
-int asoc_simple_parse_card_name(struct snd_soc_card *card,
+int asoc_simple_parse_card_name_A(struct snd_soc_card *card,
 				char *prefix);
 
 #define asoc_simple_parse_clk_cpu(dev, node, dai_link, simple_dai)		\
@@ -112,11 +112,11 @@ int asoc_simple_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 					&(dai)->slots,		\
 					&(dai)->slot_width);
 
-void asoc_simple_canonicalize_platform(struct snd_soc_dai_link *dai_link);
-void asoc_simple_canonicalize_cpu(struct snd_soc_dai_link *dai_link,
+void asoc_simple_canonicalize_platform_A(struct snd_soc_dai_link *dai_link);
+void asoc_simple_canonicalize_cpu_A(struct snd_soc_dai_link *dai_link,
 				      int is_single_links);
 
-int asoc_simple_clean_reference(struct snd_soc_card *card);
+int asoc_simple_clean_reference_A(struct snd_soc_card *card);
 
 void asoc_simple_convert_fixup(struct asoc_simple_data *data,
 				      struct snd_pcm_hw_params *params);
@@ -124,17 +124,17 @@ void asoc_simple_parse_convert(struct device *dev,
 			       struct device_node *np, char *prefix,
 			       struct asoc_simple_data *data);
 
-int asoc_simple_parse_routing(struct snd_soc_card *card,
+int asoc_simple_parse_routing_A(struct snd_soc_card *card,
 				      char *prefix);
-int asoc_simple_parse_widgets(struct snd_soc_card *card,
+int asoc_simple_parse_widgets_A(struct snd_soc_card *card,
 				      char *prefix);
-int asoc_simple_parse_pin_switches(struct snd_soc_card *card,
+int asoc_simple_parse_pin_switches_A(struct snd_soc_card *card,
 				   char *prefix);
 
 int asoc_simple_init_jack(struct snd_soc_card *card,
 			       struct asoc_simple_jack *sjack,
 			       int is_hp, char *prefix);
-int asoc_simple_init_priv(struct asoc_simple_priv *priv,
+int asoc_simple_init_priv_A(struct asoc_simple_priv *priv,
 			       struct link_info *li);
 
 #ifdef DEBUG

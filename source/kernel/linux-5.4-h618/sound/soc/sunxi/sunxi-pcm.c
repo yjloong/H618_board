@@ -47,12 +47,12 @@ struct headbpcuv {
 	unsigned char B:1;
 };
 
-union head61937 {
+static union head61937 {
 	struct headbpcuv head0;
 	unsigned char head1;
 } head;
 
-union word {
+static union word {
 	struct {
 		unsigned int bit0:1;
 		unsigned int bit1:1;

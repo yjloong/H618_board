@@ -228,7 +228,7 @@ static int asoc_simple_card_dai_init(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 }
 
-int asoc_simple_parse_daistream(struct device *dev,
+int asoc_simple_parse_daistream_A(struct device *dev,
 				struct device_node *node,
 				char *prefix,
 				struct snd_soc_dai_link *dai_link)
@@ -306,11 +306,11 @@ static int asoc_simple_card_dai_link_of(struct device_node *node,
 		goto dai_link_of_err;
 	}
 
-	ret = asoc_simple_parse_daistream(dev, node, prefix, dai_link);
+	ret = asoc_simple_parse_daistream_A(dev, node, prefix, dai_link);
 	if (ret < 0)
 		goto dai_link_of_err;
 
-	ret = asoc_simple_parse_daifmt(dev, node, codec,
+	ret = asoc_simple_parse_daifmt_A(dev, node, codec,
 				       prefix, &dai_link->dai_fmt);
 	if (ret < 0)
 		goto dai_link_of_err;
@@ -329,7 +329,7 @@ static int asoc_simple_card_dai_link_of(struct device_node *node,
 	if (ret < 0)
 		goto dai_link_of_err;
 
-	ret = asoc_simple_set_dailink_name(dev, dai_link,
+	ret = asoc_simple_set_dailink_name_A(dev, dai_link,
 					   "%s-%s",
 					   dai_link->cpus->dai_name,
 					   dai_link->codecs->dai_name);
@@ -346,8 +346,8 @@ static int asoc_simple_card_dai_link_of(struct device_node *node,
 	dev_dbg(dev, "\tcodec : %s \n",
 		dai_link->codecs->name);
 
-	asoc_simple_canonicalize_cpu(dai_link, single_cpu);
-	asoc_simple_canonicalize_platform(dai_link);
+	asoc_simple_canonicalize_cpu_A(dai_link, single_cpu);
+	asoc_simple_canonicalize_platform_A(dai_link);
 
 dai_link_of_err:
 	of_node_put(cpu);
@@ -367,16 +367,16 @@ static int asoc_simple_card_parse_of(struct device_node *node,
 		return -EINVAL;
 
 	/* The off-codec widgets */
-	ret = asoc_simple_parse_widgets(&priv->snd_card, PREFIX);
+	ret = asoc_simple_parse_widgets_A(&priv->snd_card, PREFIX);
 	if (ret < 0)
 		return ret;
 
 	/* DAPM routes */
-	ret = asoc_simple_parse_routing(&priv->snd_card, PREFIX);
+	ret = asoc_simple_parse_routing_A(&priv->snd_card, PREFIX);
 	if (ret < 0)
 		return ret;
 
-	ret = asoc_simple_parse_pin_switches(&priv->snd_card, PREFIX);
+	ret = asoc_simple_parse_pin_switches_A(&priv->snd_card, PREFIX);
 	if (ret < 0)
 		return ret;
 
@@ -403,7 +403,7 @@ static int asoc_simple_card_parse_of(struct device_node *node,
 			goto card_parse_end;
 	}
 
-	ret = asoc_simple_parse_card_name(&priv->snd_card, PREFIX);
+	ret = asoc_simple_parse_card_name_A(&priv->snd_card, PREFIX);
 
 card_parse_end:
 	of_node_put(dai_link);
@@ -499,7 +499,7 @@ static int asoc_simple_card_probe(struct platform_device *pdev)
 	else
 		li.link = 1;
 
-	ret = asoc_simple_init_priv(priv, &li);
+	ret = asoc_simple_init_priv_A(priv, &li);
 	if (ret < 0)
 		return ret;
 
@@ -523,7 +523,7 @@ static int asoc_simple_card_probe(struct platform_device *pdev)
 	if (ret >= 0)
 		return ret;
 err:
-	asoc_simple_clean_reference(&priv->snd_card);
+	asoc_simple_clean_reference_A(&priv->snd_card);
 
 	return ret;
 }
@@ -536,7 +536,7 @@ static int asoc_simple_card_remove(struct platform_device *pdev)
 	/* asoc_simple_card_remove_jack(&priv->hp_jack); */
 	/* asoc_simple_card_remove_jack(&priv->mic_jack); */
 
-	return asoc_simple_clean_reference(card);
+	return asoc_simple_clean_reference_A(card);
 }
 
 static const struct of_device_id asoc_simple_of_match[] = {
