@@ -35,3 +35,4 @@ obj-$(CONFIG_SPARD_WLAN_SUPPORT) += uwe5622/
 obj-$(CONFIG_BCMDHD) += bcmdhd/
 obj-$(CONFIG_AIC_WLAN_SUPPORT) += aic8800/
 obj-$(CONFIG_XR819_WLAN)   += xr819/
+obj-$(CONFIG_WLAN_VENDOR_SWT6621S) += swt6621s_wifi/

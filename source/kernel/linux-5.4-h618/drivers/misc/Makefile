@@ -62,3 +62,4 @@ obj-$(CONFIG_HISI_HIKEY_USB)	+= hisi_hikey_usb.o
 obj-$(CONFIG_SUNXI_RFKILL)      += sunxi-rf/
 obj-$(CONFIG_SUNXI_ADDR_MGT)    += sunxi-addr/
 obj-$(CONFIG_SUNXI_BOOTEVENT)   += sunxi-bootevent/
+obj-$(CONFIG_SEEKWAVE_BSP_DRIVERS)   += seekwaveplatform_lite/
