@@ -34,7 +34,7 @@
 #include <linux/of_net.h>
 #include <linux/of_gpio.h>
 #include <linux/io.h>
-#include <linux/sunxi-sid.h>
+//#include <linux/sunxi-sid.h>
 #include <linux/reset.h>
 #include "sunxi-gmac.h"
 #ifdef CONFIG_RTL8363_NB
@@ -48,7 +48,6 @@
 #include <rtl8367c_asicdrv_port.h>
 #endif
 
-#define SUNXI_GMAC_VERSION "1.0.0"
 
 #define DMA_DESC_RX	256
 #define DMA_DESC_TX	256
@@ -110,13 +109,8 @@ static int flow_ctrl;
 module_param(flow_ctrl, int, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(flow_ctrl, "Flow control [0: off, 1: rx, 2: tx, 3: both]");
 
-static unsigned long tx_delay;
-module_param(tx_delay, ulong, S_IRUGO | S_IWUSR);
-MODULE_PARM_DESC(tx_delay, "Adjust transmit clock delay, value: 0~7");
-
-static unsigned long rx_delay;
-module_param(rx_delay, ulong, S_IRUGO | S_IWUSR);
-MODULE_PARM_DESC(rx_delay, "Adjust receive clock delay, value: 0~31");
+u8 iAddr[6];
+EXPORT_SYMBOL(iAddr);
 
 struct geth_priv {
 	struct dma_desc *dma_tx;
@@ -169,8 +163,8 @@ struct geth_priv {
 
 	/* adjust transmit clock delay, value: 0~7 */
 	/* adjust receive clock delay, value: 0~31 */
-	//unsigned int tx_delay;
-	//unsigned int rx_delay;
+	unsigned int tx_delay;
+	unsigned int rx_delay;
 
 	/* resume work */
 	struct work_struct eth_work;
@@ -495,6 +489,98 @@ static ssize_t mii_read_store(struct device *dev,
 }
 
 static DEVICE_ATTR(mii_read, 0664, mii_read_show, mii_read_store);
+
+static ssize_t tx_delay_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct net_device *ndev = dev_get_drvdata(dev);
+	struct geth_priv *chip = netdev_priv(ndev);
+	u32 reg_val;
+	u16 tx_delay;
+
+	reg_val = readl(chip->base_phy);
+	tx_delay = (reg_val >> GMAC_TX_DELAY_OFFSET) & GMAC_TX_DELAY_MASK;
+
+	return sprintf(buf, "Usage:\necho [0~7] > tx_delay\n"
+			"\nnow tx_delay: %d\n", tx_delay);
+}
+
+static ssize_t tx_delay_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct net_device *ndev = dev_get_drvdata(dev);
+	struct geth_priv *chip = netdev_priv(ndev);
+	int ret;
+	u32 reg_val;
+	u16 tx_delay;
+
+	if (!netif_running(ndev)) {
+		netdev_err(ndev, "Error: eth is down\n");
+		return count;
+	}
+
+	ret = kstrtou16(buf, 0, &tx_delay);
+	if (ret)
+		return ret;
+
+	if (tx_delay > 7)
+		return -EINVAL;
+
+	reg_val = readl(chip->base_phy);
+	reg_val &= ~(GMAC_TX_DELAY_MASK << GMAC_TX_DELAY_OFFSET);
+	reg_val |= ((tx_delay & GMAC_TX_DELAY_MASK) << GMAC_TX_DELAY_OFFSET);
+	writel(reg_val, chip->base_phy);
+
+	return count;
+}
+/* eg: echo 1 > tx_delay */
+static DEVICE_ATTR(tx_delay, 0664, tx_delay_show, tx_delay_store);
+
+static ssize_t rx_delay_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct net_device *ndev = dev_get_drvdata(dev);
+	struct geth_priv *chip = netdev_priv(ndev);
+	u32 reg_val;
+	u16 rx_delay;
+
+	reg_val = readl(chip->base_phy);
+	rx_delay = (reg_val >> GMAC_RX_DELAY_OFFSET) & GMAC_RX_DELAY_MASK;
+
+	return sprintf(buf, "Usage:\necho [0~31] > rx_delay\n"
+			"\nnow rx_delay: %d\n", rx_delay);
+}
+
+static ssize_t rx_delay_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct net_device *ndev = dev_get_drvdata(dev);
+	struct geth_priv *chip = netdev_priv(ndev);
+	int ret;
+	u32 reg_val;
+	u16 rx_delay;
+
+	if (!netif_running(ndev)) {
+		netdev_err(ndev, "Error: eth is down\n");
+		return count;
+	}
+
+	ret = kstrtou16(buf, 0, &rx_delay);
+	if (ret)
+		return ret;
+
+	if (rx_delay > 31)
+		return -EINVAL;
+
+	reg_val = readl(chip->base_phy);
+	reg_val &= ~(GMAC_RX_DELAY_MASK << GMAC_RX_DELAY_OFFSET);
+	reg_val |= ((rx_delay & GMAC_RX_DELAY_MASK) << GMAC_RX_DELAY_OFFSET);
+	writel(reg_val, chip->base_phy);
+
+	return count;
+}
+/* eg: echo 1 > rx_delay */
+static DEVICE_ATTR(rx_delay, 0664, rx_delay_show, rx_delay_store);
 
 static ssize_t mii_write_show(struct device *dev,
 		struct device_attribute *attr, char *buf)
@@ -917,31 +1003,11 @@ static int geth_phy_init(struct net_device *ndev)
 		for (addr = 0; addr < PHY_MAX_ADDR; addr++) {
 			struct phy_device *phydev_tmp = mdiobus_get_phy(new_bus, addr);
 
-#if defined(CONFIG_ARCH_SUN50IW9)
-			if (IS_ERR_OR_NULL(phydev_tmp) || phydev_tmp->phy_id == 0xffff) {
-				if (!IS_ERR_OR_NULL(phydev_tmp))
-					phy_device_remove(phydev_tmp);
-				phydev_tmp = mdiobus_scan(new_bus, addr);
-			}
-
-			if (!phydev_tmp)
-				continue;
-
-			if (phydev_tmp->phy_id == EPHY_ID ||
-				phydev_tmp->phy_id == IP101G_ID ||
-				phydev_tmp->phy_id == EPHY_ID_RTL8211F ||
-				phydev_tmp->phy_id == EPHY_ID_JL2101) {
-				phydev = phydev_tmp;
-				priv->phy_addr = addr;
-				break;
-			}
-#else
 			if (phydev_tmp && (phydev_tmp->phy_id != 0x00)) {
 				phydev = phydev_tmp;
 				priv->phy_addr = addr;
 				break;
 			}
-#endif
 		}
 	}
 
@@ -1281,8 +1347,8 @@ static const struct dev_pm_ops geth_pm_ops = {
 static const struct dev_pm_ops geth_pm_ops;
 #endif /* CONFIG_PM */
 
-// #define sunxi_get_soc_chipid(x) {}
-static void geth_chip_hwaddr(u8 *addr)
+#define sunxi_get_soc_chipid(x) {}
+/*static */void geth_chip_hwaddr(u8 *addr)
 {
 #define MD5_SIZE	16
 #define CHIP_SIZE	16
@@ -1343,6 +1409,7 @@ static void geth_chip_hwaddr(u8 *addr)
 out:
 	crypto_free_ahash(tfm);
 }
+EXPORT_SYMBOL_GPL(geth_chip_hwaddr);
 
 static void geth_check_addr(struct net_device *ndev, unsigned char *mac)
 {
@@ -1419,9 +1486,9 @@ static int geth_clk_enable(struct geth_priv *priv)
 
 	/* Adjust Tx/Rx clock delay */
 	clk_value &= ~(0x07 << 10);
-	clk_value |= ((tx_delay & 0x07) << 10);
+	clk_value |= ((priv->tx_delay & 0x07) << 10);
 	clk_value &= ~(0x1F << 5);
-	clk_value |= ((rx_delay & 0x1F) << 5);
+	clk_value |= ((priv->rx_delay & 0x1F) << 5);
 
 	writel(clk_value, priv->base_phy);
 
@@ -1525,7 +1592,7 @@ static int geth_open(struct net_device *ndev)
 		}
 	}
 
-	ret = sunxi_mac_reset((void *)priv->base, &sunxi_udelay, 1500000);
+	ret = sunxi_mac_reset((void *)priv->base, &sunxi_udelay, 10000);
 	if (ret) {
 		netdev_err(ndev, "Initialize hardware error\n");
 		goto desc_err;
@@ -2255,10 +2322,10 @@ static int geth_hw_init(struct platform_device *pdev)
 	}
 
 	if (!of_property_read_u32(np, "tx-delay", &value))
-		tx_delay = value;
+		priv->tx_delay = value;
 
 	if (!of_property_read_u32(np, "rx-delay", &value))
-		rx_delay = value;
+		priv->rx_delay = value;
 
 	/* config pinctrl */
 	if (EXT_PHY == priv->phy_ext) {
@@ -2339,6 +2406,7 @@ static void geth_hw_release(struct platform_device *pdev)
  */
 static int geth_probe(struct platform_device *pdev)
 {
+	int i=0;
 	int ret = 0;
 #ifdef CONFIG_RTL8363_NB
 	//use net_device and geth_priv as global variable.
@@ -2346,7 +2414,6 @@ static int geth_probe(struct platform_device *pdev)
 	struct net_device *ndev = NULL;
 	struct geth_priv *priv;
 #endif
-	pr_info("sunxi gmac driver's version: %s\n", SUNXI_GMAC_VERSION);
 
 #if IS_ENABLED(CONFIG_OF)
 	pdev->dev.dma_mask = &geth_dma_mask;
@@ -2419,13 +2486,18 @@ static int geth_probe(struct platform_device *pdev)
 	device_create_file(&pdev->dev, &dev_attr_loopback_test);
 	device_create_file(&pdev->dev, &dev_attr_extra_tx_stats);
 	device_create_file(&pdev->dev, &dev_attr_extra_rx_stats);
+	device_create_file(&pdev->dev, &dev_attr_tx_delay);
+	device_create_file(&pdev->dev, &dev_attr_rx_delay);
 
 	device_enable_async_suspend(&pdev->dev);
 
 #if IS_ENABLED(CONFIG_PM)
 	INIT_WORK(&priv->eth_work, geth_resume_work);
 #endif
-
+	printk("eth0 MAC: %x:%x:%x:%x:%x:%x \n",
+		ndev->dev_addr[0],ndev->dev_addr[1],ndev->dev_addr[2],ndev->dev_addr[3],ndev->dev_addr[4],ndev->dev_addr[5]);
+	for(i=0; i<6; i++)
+	    iAddr[i] = ndev->dev_addr[i];
 	netdev_dbg(ndev, "[gmac] probe success\n");
 	return 0;
 
@@ -2449,6 +2521,8 @@ static int geth_remove(struct platform_device *pdev)
 	device_remove_file(&pdev->dev, &dev_attr_loopback_test);
 	device_remove_file(&pdev->dev, &dev_attr_extra_tx_stats);
 	device_remove_file(&pdev->dev, &dev_attr_extra_rx_stats);
+	device_remove_file(&pdev->dev, &dev_attr_tx_delay);
+	device_remove_file(&pdev->dev, &dev_attr_rx_delay);
 
 	netif_napi_del(&priv->napi);
 	unregister_netdev(ndev);
@@ -2493,3 +2567,4 @@ __setup("mac_addr=", set_mac_addr);
 MODULE_DESCRIPTION("Allwinner Gigabit Ethernet driver");
 MODULE_AUTHOR("fuzhaoke <fuzhaoke@allwinnertech.com>");
 MODULE_LICENSE("Dual BSD/GPL");
+MODULE_VERSION("1.0.1");
