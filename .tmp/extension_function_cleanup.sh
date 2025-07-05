@@ -1,7 +1,0 @@
-# cleanups: 
-unset build_host_tools
-unset build_host_tools__compile_sunxi_tools
-unset fetch_sources_tools
-unset fetch_sources_tools__sunxi_tools
-unset run_after_build
-unset run_after_build__999_finish_extension_manager

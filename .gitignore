@@ -1,0 +1,7 @@
+build/ccache/
+build/debs/
+build/debug
+out
+build/tmp
+.tmp/
+build/
