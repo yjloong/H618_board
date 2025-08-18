@@ -187,12 +187,69 @@ check_4g_pppd() {
 
 }
 
+wifi_modules_insmod() {
+LOG_FILE="/var/log/sdio-driver-loader.log"
+echo "$(date) - Starting SDIO driver loader" > "$LOG_FILE"
+device_found=0
+    if ls /sys/bus/sdio/devices/*/ >/dev/null 2>&1; then
+        device_found=1
+    fi
 
+    if [ $device_found -eq 0 ]; then
+       echo "  Loading modules for aw869a" >> "$LOG_FILE"
+       modprobe aic8800_bsp
+       modprobe aic8800_fdrv
+       modprobe aic8800_btlpm
+       return 0
+    fi
+
+# 处理每个SDIO设备
+for device_dir in /sys/bus/sdio/devices/*; do
+    echo "Processing device: $device_dir" >> "$LOG_FILE"
+
+    # 获取设备信息
+    vendor_file="$device_dir/vendor"
+    device_file="$device_dir/device"
+    modalias=$(cat "$device_dir/modalias" 2>/dev/null)
+    if [ ! -f "$vendor_file" ] || [ ! -f "$device_file" ]; then
+        echo "  Missing vendor or device file" >> "$LOG_FILE"
+        continue
+    fi
+
+    vendor=$(cat "$vendor_file" 2>/dev/null)
+    device=$(cat "$device_file" 2>/dev/null)
+    modalias=$(cat "$device_dir/modalias" 2>/dev/null)
+
+    echo "  Vendor: $vendor, Device: $device, Modalias: $modalias" >> "$LOG_FILE"
+
+    # 根据设备信息加载驱动
+    case "$vendor:$device" in
+        "0x1ffe:0x6621")
+            echo "  Loading modules for 0x1ffe:0x6621" >> "$LOG_FILE"
+            modprobe skw_sdio_lite
+            modprobe swt6621s_wifi
+            modprobe skwbt
+            ;;
+    esac
+done
+
+# 最终设备状态
+echo "Final SDIO devices:" >> "$LOG_FILE"
+ls /sys/bus/sdio/devices/ >> "$LOG_FILE"
+echo "Loaded modules:" >> "$LOG_FILE"
+lsmod | grep -E 'skw|aic|ath|brcm' >> "$LOG_FILE"
+echo "$(date) - SDIO driver loader completed" >> "$LOG_FILE"
+
+}
 
 case $1 in
 	*start*)
 		# set optimal disk scheduler settings
 		set_io_scheduler &
+
+		# wifi modules insmod
+		wifi_modules_insmod &
+		sleep 1
 
 		# hardware preparation
 		prepare_board &
