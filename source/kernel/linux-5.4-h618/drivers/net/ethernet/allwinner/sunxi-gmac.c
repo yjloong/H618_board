@@ -34,7 +34,7 @@
 #include <linux/of_net.h>
 #include <linux/of_gpio.h>
 #include <linux/io.h>
-//#include <linux/sunxi-sid.h>
+#include <linux/sunxi-sid.h>
 #include <linux/reset.h>
 #include "sunxi-gmac.h"
 #ifdef CONFIG_RTL8363_NB
@@ -1347,7 +1347,7 @@ static const struct dev_pm_ops geth_pm_ops = {
 static const struct dev_pm_ops geth_pm_ops;
 #endif /* CONFIG_PM */
 
-#define sunxi_get_soc_chipid(x) {}
+//#define sunxi_get_soc_chipid(x) {}
 /*static */void geth_chip_hwaddr(u8 *addr)
 {
 #define MD5_SIZE	16
@@ -1420,9 +1420,11 @@ static void geth_check_addr(struct net_device *ndev, unsigned char *mac)
 		for (i = 0; i < ETH_ALEN; i++, p++)
 			ndev->dev_addr[i] = simple_strtoul(p, &p, 16);
 
-		if (!is_valid_ether_addr(ndev->dev_addr))
-			geth_chip_hwaddr(ndev->dev_addr);
-
+	if (!is_valid_ether_addr(ndev->dev_addr)){
+		geth_chip_hwaddr(ndev->dev_addr);
+		printk(KERN_WARNING "%s: using mac address %02x:%02x:%02x:%02x:%02x:%02x\n", __func__, ndev->dev_addr[0],
+		ndev->dev_addr[1], ndev->dev_addr[2], ndev->dev_addr[3], ndev->dev_addr[4], ndev->dev_addr[5]);
+	}
 		if (!is_valid_ether_addr(ndev->dev_addr)) {
 			random_ether_addr(ndev->dev_addr);
 			pr_warn("%s: Use random mac address\n", ndev->name);
