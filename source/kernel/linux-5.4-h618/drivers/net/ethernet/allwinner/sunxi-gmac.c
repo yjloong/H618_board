@@ -1003,11 +1003,33 @@ static int geth_phy_init(struct net_device *ndev)
 		for (addr = 0; addr < PHY_MAX_ADDR; addr++) {
 			struct phy_device *phydev_tmp = mdiobus_get_phy(new_bus, addr);
 
+#if defined(CONFIG_ARCH_SUN50IW9)
+			if (IS_ERR_OR_NULL(phydev_tmp) || phydev_tmp->phy_id == 0xffff) {
+				if (!IS_ERR_OR_NULL(phydev_tmp))
+					phy_device_remove(phydev_tmp);
+				phydev_tmp = mdiobus_scan(new_bus, addr);
+			}
+
+			if (IS_ERR_OR_NULL(phydev_tmp)) {
+				continue;
+			}
+
+			if (phydev_tmp->phy_id == 0xffff || phydev_tmp->phy_id == 0) {
+				continue;
+			}
+
+			if (phydev_tmp->phy_id == EPHY_ID || phydev_tmp->phy_id == EPHY_ID_RTL8211F || phydev_tmp->phy_id == MAE0621A_Q2C) {
+				phydev = phydev_tmp;
+				priv->phy_addr = addr;
+				break;
+			}
+#else
 			if (phydev_tmp && (phydev_tmp->phy_id != 0x00)) {
 				phydev = phydev_tmp;
 				priv->phy_addr = addr;
 				break;
 			}
+#endif
 		}
 	}
 
