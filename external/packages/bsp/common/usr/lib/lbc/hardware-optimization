@@ -191,18 +191,6 @@ wifi_modules_insmod() {
 LOG_FILE="/var/log/sdio-driver-loader.log"
 echo "$(date) - Starting SDIO driver loader" > "$LOG_FILE"
 device_found=0
-    if ls /sys/bus/sdio/devices/*/ >/dev/null 2>&1; then
-        device_found=1
-    fi
-
-    if [ $device_found -eq 0 ]; then
-       echo "  Loading modules for aw869a" >> "$LOG_FILE"
-       modprobe aic8800_bsp
-       modprobe aic8800_fdrv
-       modprobe aic8800_btlpm
-       return 0
-    fi
-
 # 处理每个SDIO设备
 for device_dir in /sys/bus/sdio/devices/*; do
     echo "Processing device: $device_dir" >> "$LOG_FILE"
@@ -226,12 +214,20 @@ for device_dir in /sys/bus/sdio/devices/*; do
     case "$vendor:$device" in
         "0x1ffe:0x6621")
             echo "  Loading modules for 0x1ffe:0x6621" >> "$LOG_FILE"
-            modprobe skw_sdio_lite
-            modprobe swt6621s_wifi
-            modprobe skwbt
+            modprobe skw_sdio_lite >> "$LOG_FILE"
+            modprobe swt6621s_wifi >> "$LOG_FILE"
+            modprobe skwbt >> "$LOG_FILE"
+            device_found=1
             ;;
     esac
 done
+
+    if [ $device_found -eq 0 ]; then
+       echo "  Loading modules for aw869a" >> "$LOG_FILE"
+       modprobe aic8800_bsp >> "$LOG_FILE"
+       modprobe aic8800_fdrv >> "$LOG_FILE"
+       modprobe aic8800_btlpm >> "$LOG_FILE"
+    fi
 
 # 最终设备状态
 echo "Final SDIO devices:" >> "$LOG_FILE"
