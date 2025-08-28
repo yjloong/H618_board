@@ -20,3 +20,8 @@ u-boot-tools
 usbutils
 python-is-python3
 ppp
+blueman
+bluez
+bluez-cups
+bluez-tools
+pulseaudio-module-bluetooth
