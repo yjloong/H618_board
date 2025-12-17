@@ -383,6 +383,7 @@ static inline ulong bootstage_error(enum bootstage_id id)
 
 static inline ulong bootstage_mark_name(enum bootstage_id id, const char *name)
 {
+	printf("bootstage: %s\n", name);
 	show_boot_progress(id);
 	return 0;
 }

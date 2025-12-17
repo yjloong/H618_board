@@ -73,6 +73,7 @@ static inline void boot_start_lmb(bootm_headers_t *images) { }
 static int bootm_start(cmd_tbl_t *cmdtp, int flag, int argc,
 		       char * const argv[])
 {
+	printf("bootm_start\n");
 	memset((void *)&images, 0, sizeof(images));
 	images.verify = env_get_yesno("verify");
 
@@ -251,7 +252,7 @@ int use_android_image_dtb(void)
 			printf("libfdt fdt_check_header(): %s\n", fdt_strerror(err));
 			return -1;
 		} else {
-			debug("android fdt check ok, fdt size %lu\n", dtb_len);
+			printf("android fdt check ok, fdt size %lu\n", dtb_len);
 		}
 
 		new_fdt_totalsize = fdt_totalsize(dtb_data);
@@ -380,9 +381,9 @@ static void print_decomp_msg(int comp_type, int type, bool is_xip)
 	 __attribute__((unused)) const char *name = genimg_get_type_name(type);
 
 	if (comp_type == IH_COMP_NONE)
-		debug("   %s %s ... ", is_xip ? "XIP" : "Loading", name);
+		printf("   %s %s ... ", is_xip ? "XIP" : "Loading", name);
 	else
-		debug("   Uncompressing %s ... ", name);
+		printf("   Uncompressing %s ... ", name);
 }
 
 /**
@@ -518,7 +519,7 @@ int bootm_decomp_image(int comp, ulong load, ulong image_start, int type,
 		return handle_decomp_error(comp, image_len, unc_len, ret);
 	*load_end = load + image_len;
 
-	debug("OK\n");
+	printf("OK\n");
 
 	return 0;
 }
@@ -561,15 +562,15 @@ static int bootm_load_os(bootm_headers_t *images, int boot_progress)
 
 	flush_cache(flush_start, ALIGN(flush_len, ARCH_DMA_MINALIGN));
 
-	debug("   kernel loaded at 0x%08lx, end = 0x%08lx\n", load, load_end);
+	printf("   kernel loaded at 0x%08lx, end = 0x%08lx\n", load, load_end);
 	bootstage_mark(BOOTSTAGE_ID_KERNEL_LOADED);
 
 	no_overlap = (os.comp == IH_COMP_NONE && load == image_start);
 
 	if (!no_overlap && load < blob_end && load_end > blob_start) {
-		debug("images.os.start = 0x%lX, images.os.end = 0x%lx\n",
+		printf("images.os.start = 0x%lX, images.os.end = 0x%lx\n",
 		      blob_start, blob_end);
-		debug("images.os.load = 0x%lx, load_end = 0x%lx\n", load,
+		printf("images.os.load = 0x%lx, load_end = 0x%lx\n", load,
 		      load_end);
 
 		/* Check what type of image this is. */
@@ -654,14 +655,14 @@ static void fixup_silent_linux(void)
 	else if (want_silent == -1 && !(gd->flags & GD_FLG_SILENT))
 		return;
 
-	debug("before silent fix-up: %s\n", cmdline);
+	printf("before silent fix-up: %s\n", cmdline);
 	if (cmdline && (cmdline[0] != '\0')) {
 		char *start = strstr(cmdline, CONSOLE_ARG);
 
 		/* Allocate space for maximum possible new command line */
 		buf = malloc(strlen(cmdline) + 1 + CONSOLE_ARG_LEN + 1);
 		if (!buf) {
-			debug("%s: out of memory\n", __func__);
+			printf("%s: out of memory\n", __func__);
 			return;
 		}
 
@@ -684,7 +685,7 @@ static void fixup_silent_linux(void)
 	}
 
 	env_set("bootargs", env_val);
-	debug("after silent fix-up: %s\n", env_val);
+	printf("after silent fix-up: %s\n", env_val);
 	free(buf);
 }
 #endif /* CONFIG_SILENT_CONSOLE */
@@ -722,7 +723,7 @@ int do_bootm_states(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[],
 	int ret = 0, need_boot_fn;
 
 	images->state |= states;
-
+	printf("do_bootm_states\n");
 	/*
 	 * Work through the states and see how far we get. We stop on
 	 * any error.
@@ -730,12 +731,13 @@ int do_bootm_states(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[],
 	if (states & BOOTM_STATE_START)
 		ret = bootm_start(cmdtp, flag, argc, argv);
 
+	printf("%s:%d\n", __func__, __LINE__);
 	if (!ret && (states & BOOTM_STATE_FINDOS))
 		ret = bootm_find_os(cmdtp, flag, argc, argv);
-
+	printf("%s:%d\n", __func__, __LINE__);
 	if (!ret && (states & BOOTM_STATE_FINDOTHER))
 		ret = bootm_find_other(cmdtp, flag, argc, argv);
-
+	printf("%s:%d\n", __func__, __LINE__);
 	/* Load the OS */
 	if (!ret && (states & BOOTM_STATE_LOADOS)) {
 		iflag = bootm_disable_interrupts();
@@ -745,6 +747,7 @@ int do_bootm_states(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[],
 		else if (ret == BOOTM_ERR_OVERLAP)
 			ret = 0;
 	}
+	printf("%s:%d\n", __func__, __LINE__);
 
 	/* Relocate the ramdisk */
 #ifdef CONFIG_SYS_BOOT_RAMDISK_HIGH
@@ -759,6 +762,7 @@ int do_bootm_states(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[],
 		}
 	}
 #endif
+printf("%s:%d\n", __func__, __LINE__);
 #if IMAGE_ENABLE_OF_LIBFDT && defined(CONFIG_LMB)
 	if (!ret && (states & BOOTM_STATE_FDT)) {
 		boot_fdt_add_mem_rsv_regions(&images->lmb, images->ft_addr);
@@ -766,15 +770,17 @@ int do_bootm_states(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[],
 					&images->ft_len);
 	}
 #endif
-
+printf("%s:%d\n", __func__, __LINE__);
 	/* From now on, we need the OS boot function */
 	if (ret)
 		return ret;
+	printf("%s:%d\n", __func__, __LINE__);
 	boot_fn = bootm_os_get_boot_func(images->os.os);
 	need_boot_fn = states & (BOOTM_STATE_OS_CMDLINE |
 			BOOTM_STATE_OS_BD_T | BOOTM_STATE_OS_PREP |
 			BOOTM_STATE_OS_FAKE_GO | BOOTM_STATE_OS_GO);
 	if (boot_fn == NULL && need_boot_fn) {
+		printf("%s:%d\n", __func__, __LINE__);
 		if (iflag)
 			enable_interrupts();
 		printf("ERROR: booting os '%s' (%d) is not supported\n",
@@ -783,7 +789,7 @@ int do_bootm_states(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[],
 		return 1;
 	}
 
-
+printf("%s:%d\n", __func__, __LINE__);
 	/* Call various other states that are not generally used */
 	if (!ret && (states & BOOTM_STATE_OS_CMDLINE))
 		ret = boot_fn(BOOTM_STATE_OS_CMDLINE, argc, argv, images);
@@ -794,6 +800,7 @@ int do_bootm_states(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[],
 		if (images->os.os == IH_OS_LINUX)
 			fixup_silent_linux();
 #endif
+printf("%s:%d\n", __func__, __LINE__);
 		ret = boot_fn(BOOTM_STATE_OS_PREP, argc, argv, images);
 	}
 
@@ -826,6 +833,7 @@ int do_bootm_states(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[],
 
 	/* Deal with any fallout */
 err:
+printf("line: %d\n", __LINE__);
 	if (iflag)
 		enable_interrupts();
 
@@ -989,7 +997,7 @@ static const void *boot_get_kernel(cmd_tbl_t *cmdtp, int flag, int argc,
 #endif
 #ifdef CONFIG_ANDROID_BOOT_IMAGE
 	case IMAGE_FORMAT_ANDROID:
-		debug("## Booting Android Image at 0x%08lx ...\n", img_addr);
+		printf("## Booting Android Image at 0x%08lx ...\n", img_addr);
 		if (android_image_get_kernel(buf, images->verify,
 					     os_data, os_len))
 			return NULL;
@@ -1001,7 +1009,7 @@ static const void *boot_get_kernel(cmd_tbl_t *cmdtp, int flag, int argc,
 		return NULL;
 	}
 
-	debug("   kernel data at 0x%08lx, len = 0x%08lx (%ld)\n",
+	printf("   kernel data at 0x%08lx, len = 0x%08lx (%ld)\n",
 	      *os_data, *os_len, *os_len);
 
 	return buf;

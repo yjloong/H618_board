@@ -18,6 +18,7 @@
 int print_cpuinfo(void)
 {
 	tick_printf("CPU:   Allwinner Family\n");
+	tick_printf("CPU:   jialong.yang\n");
 	return 0;
 }
 #endif

@@ -26,6 +26,7 @@ int sunxi_keydata_burn_by_usb(void)
 	__maybe_unused uint burn_private_start;
 	__maybe_unused uint burn_private_len;
 
+	printf("%s: %d\n", __func__, __LINE__);
 	int workmode	 = uboot_spare_head.boot_data.work_mode;
 	int if_need_burn_key = 0;
 	char *env_burn_key;

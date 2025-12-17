@@ -59,7 +59,7 @@ void arch_lmb_reserve(struct lmb *lmb)
 	 * pointer.
 	 */
 	sp = get_sp();
-	debug("## Current stack ends at 0x%08lx ", sp);
+	printf("## Current stack ends at 0x%08lx ", sp);
 
 	/* adjust sp by 4K to be safe */
 	sp -= 4096;
@@ -88,11 +88,13 @@ __weak void board_quiesce_devices(void)
  */
 static void announce_and_cleanup(int fake)
 {
-	pr_emerg("Starting kernel ...%s\n\n", fake ?
+	printf("Starting kernel ...%s\n\n", fake ?
 		"(fake run for tracing)" : "");
 	bootstage_mark_name(BOOTSTAGE_ID_BOOTM_HANDOFF, "start_kernel");
+	printf("%s:%d\n", __func__, __LINE__);
 	if (fake)
 		return;
+	printf("%s:%d\n", __func__, __LINE__);
 #ifdef CONFIG_BOOTSTAGE_FDT
 	bootstage_fdt_add_report();
 #endif
@@ -232,14 +234,14 @@ static void boot_prep_linux(bootm_headers_t *images)
 
 	if (IMAGE_ENABLE_OF_LIBFDT && images->ft_len) {
 #ifdef CONFIG_OF_LIBFDT
-		debug("using: FDT\n");
+		printf("using: FDT\n");
 		if (image_setup_linux(images)) {
 			printf("FDT creation failed! hanging...");
 			hang();
 		}
 #endif
 	} else if (BOOTM_ENABLE_TAGS) {
-		debug("using: ATAGS\n");
+		printf("using: ATAGS\n");
 		setup_start_tag(gd->bd);
 		if (BOOTM_ENABLE_SERIAL_TAG)
 			setup_serial_tag(&params);
@@ -334,7 +336,7 @@ static void boot_jump_linux(bootm_headers_t *images, int flag)
 	kernel_entry = (void (*)(void *fdt_addr, void *res0, void *res1,
 				void *res2))images->ep;
 
-	debug("## Transferring control to Linux (at address %lx)...\n",
+	printf("## Transferring control to Linux (at address %lx)...\n",
 		(ulong) kernel_entry);
 	bootstage_mark(BOOTSTAGE_ID_RUN_OS);
 
@@ -365,28 +367,32 @@ static void boot_jump_linux(bootm_headers_t *images, int flag)
 #endif
 	}
 #else
+printf("%s:%d\n", __func__, __LINE__);
 	unsigned long machid = gd->bd->bi_arch_number;
 	char *s;
 	void (*kernel_entry)(int zero, int arch, uint params);
 	unsigned long r2;
 	int fake = (flag & BOOTM_STATE_OS_FAKE_GO);
 	u32 ARM_SVC_RUNNSOS = 0x8000ff04;
-
+printf("%s:%d\n", __func__, __LINE__);
 	kernel_entry = (void (*)(int, int, uint))images->ep;
 #ifdef CONFIG_CPU_V7M
+printf("%s:%d\n", __func__, __LINE__);
 	ulong addr = (ulong)kernel_entry | 1;
 	kernel_entry = (void *)addr;
 #endif
+printf("%s:%d\n", __func__, __LINE__);
 	s = env_get("machid");
 	if (s) {
+		printf("%s:%d\n", __func__, __LINE__);
 		if (strict_strtoul(s, 16, &machid) < 0) {
-			debug("strict_strtoul failed!\n");
+			printf("strict_strtoul failed!\n");
 			return;
 		}
 		printf("Using machid 0x%lx from environment\n", machid);
 	}
 
-	debug("## Transferring control to Linux (at address %08lx)" \
+	printf("## Transferring control to Linux (at address %08lx)" \
 		"...\n", (ulong) kernel_entry);
 	bootstage_mark(BOOTSTAGE_ID_RUN_OS);
 
@@ -394,15 +400,26 @@ static void boot_jump_linux(bootm_headers_t *images, int flag)
 		r2 = (unsigned long)images->ft_addr;
 	else
 		r2 = gd->bd->bi_boot_params;
-
+printf("%s:%d\n", __func__, __LINE__);
 	printf("## Linux machid: %08lx, FDT addr: %08lx\n", machid, r2);
 	announce_and_cleanup(fake);
 	
 	if (!fake) {
-		if (sunxi_probe_secure_monitor())
+		if (sunxi_probe_secure_monitor()) {
+			printf("Running in secure monitor mode\n");
+			printf("%s:%d\n", __func__, __LINE__);
+			u32 *pa = (u32 *)kernel_entry;
+			printf("%p: %x\n", pa, *pa);
 			sunxi_smc_call_atf(ARM_SVC_RUNNSOS,(ulong)kernel_entry, (ulong)r2,  1);
-		else
+		}
+			
+			
+		else {
+			printf("Running in normal mode\n");
+			printf("%s:%d\n", __func__, __LINE__);
 			kernel_entry(0, machid, r2);
+		}
+			
 	}
 #endif
 }
@@ -416,20 +433,21 @@ static void boot_jump_linux(bootm_headers_t *images, int flag)
 int do_bootm_linux(int flag, int argc, char * const argv[],
 		   bootm_headers_t *images)
 {
+	printf("%s:%d\n", __func__, __LINE__);
 	/* No need for those on ARM */
 	if (flag & BOOTM_STATE_OS_BD_T || flag & BOOTM_STATE_OS_CMDLINE)
 		return -1;
-
+printf("%s:%d\n", __func__, __LINE__);
 	if (flag & BOOTM_STATE_OS_PREP) {
 		boot_prep_linux(images);
 		return 0;
 	}
-
+printf("%s:%d\n", __func__, __LINE__);
 	if (flag & (BOOTM_STATE_OS_GO | BOOTM_STATE_OS_FAKE_GO)) {
 		boot_jump_linux(images, flag);
 		return 0;
 	}
-
+printf("%s:%d\n", __func__, __LINE__);
 	boot_prep_linux(images);
 	boot_jump_linux(images, flag);
 	return 0;

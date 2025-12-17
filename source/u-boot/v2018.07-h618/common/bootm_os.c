@@ -524,6 +524,7 @@ int boot_selected_os(int argc, char * const argv[], int state,
 
 boot_os_fn *bootm_os_get_boot_func(int os)
 {
+	printf("bootM_os_get_boot_func: %d\n", os);
 #ifdef CONFIG_NEEDS_MANUAL_RELOC
 	static bool relocated;
 

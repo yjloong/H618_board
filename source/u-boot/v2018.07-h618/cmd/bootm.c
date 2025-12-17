@@ -89,6 +89,7 @@ static int do_bootm_subcommand(cmd_tbl_t *cmdtp, int flag, int argc,
 /*******************************************************************/
 int do_bootm(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 {
+	printf("do_bootm\n");
 #ifdef CONFIG_NEEDS_MANUAL_RELOC
 	static int relocated = 0;
 

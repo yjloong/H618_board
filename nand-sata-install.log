@@ -1,0 +1,632 @@
+root@kickpi:~# nand-sata-install 2 1
++ [[ -f /usr/lib/u-boot/platform_install.sh ]]
++ source /usr/lib/u-boot/platform_install.sh
+++ DIR=/usr/lib/kickpi-k2b-uboot-current_1.2509stable_arm64
++ CWD=/usr/lib/nand-sata-install
++ EX_LIST=/usr/lib/nand-sata-install/exclude.txt
++ '[' '!' -f /usr/lib/nand-sata-install/exclude.txt ']'
++ '[' -f /etc/default/openmediavault ']'
++ logfile=/var/log/nand-sata-install.log
++ [[ -f /etc/board-release ]]
++ source /etc/board-release
+++ BOARD=kickpi-k2b
+++ BOARD_NAME=LubanCat-A1
+++ LINUXFAMILY=sun50iw9
+++ DISTRIBUTION_CODENAME=jammy
+++ DISTRIBUTION_STATUS=supported
+++ VERSION=1.2509stable
+++ LINUXFAMILY=sun50iw9
+++ ARCH=arm64
+++ INITRD_ARCH=arm
+++ KERNEL_IMAGE_TYPE=Image
+++ BRANCH=current
+++ LOADER_SIZE=20
++ backtitle='LubanCat-A1 install script, http://doc.embedfire.com'
++ title='Board Image Installer v1.2509stable'
++ grep -q sun4i /proc/cpuinfo
++ grep -q sun5i /proc/cpuinfo
++ DEVICE_TYPE=a20
++ BOOTLOADER=/usr/lib/nand-sata-install/a20/bootloader
++ FIRSTSECTOR=43008
++ [[ -z 20 ]]
+++ sed -e 's/^.*root=//' -e 's/ .*$//'
++ root_uuid=UUID=4ffce933-051d-4167-8127-ce370dd8467c
+++ blkid
+++ tr -d '":'
+++ grep UUID=4ffce933-051d-4167-8127-ce370dd8467c
+++ awk '{print $1}'
++ root_partition=/dev/mmcblk1p1
+++ echo /dev/mmcblk1p1
+++ sed 's/\/dev\///g'
++ root_partition_name=mmcblk1p1
+++ lsblk -ndo pkname /dev/mmcblk1p1
++ root_partition_device_name=mmcblk1
++ root_partition_device=/dev/mmcblk1
++ [[ -b /dev/nand ]]
+++ grep -w 'mmcblk[0-9]'
+++ grep -v /dev/mmcblk1
+++ ls -d -1 /dev/mmcblk0 /dev/mmcblk0boot0 /dev/mmcblk0boot1 /dev/mmcblk0p1 /dev/mmcblk0rpmb /dev/mmcblk1 /dev/mmcblk1p1
++ emmccheck=/dev/mmcblk0
+++ lsblk -l
+++ awk '-F ' '/ disk / {print $1}'
+++ grep -E '^sd|^nvme'
++ diskcheck=
+++ grep mtdblock /proc/partitions
+++ awk '{print $NF}'
+++ xargs
++ mtdcheck=
++ [[ -f /proc/mtd ]]
+++ grep -i -E '^mtd[0-9]+:.*(spl|boot).*' /proc/mtd
+++ awk '{print $1$NF}'
+++ sed 's/\"//g'
+++ xargs
++ mtdcheck=
++ [[ -z /dev/mmcblk0 ]]
++ [[ -n /dev/mmcblk0 ]]
+++ grep -v /dev/mmcblk1
+++ grep -v /dev/mmcblk0
+++ blkid -o full /dev/mmcblk0p1 /dev/mmcblk1p1
++ sdblkid=
++ [[ -z '' ]]
++ [[ -z /dev/mmcblk0 ]]
++ [[ -z '' ]]
++ [[ -n /dev/mmcblk0 ]]
+++ grep -v /dev/mmcblk0
+++ blkid -o full /dev/mmcblk0p1 /dev/mmcblk1p1
++ sdblkid='/dev/mmcblk1p1: LABEL="rootfs" UUID="4ffce933-051d-4167-8127-ce370dd8467c" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="51f0646c-01"'
+++ echo '/dev/mmcblk1p1: LABEL="rootfs" UUID="4ffce933-051d-4167-8127-ce370dd8467c" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="51f0646c-01"'
+++ sed -nE 's/^.*[[:space:]](UUID="[0-9a-zA-Z-]*").*/\1/p'
+++ tr -d '"'
++ sduuid=UUID=4ffce933-051d-4167-8127-ce370dd8467c
++ declare -A mkopts mountopts
++ [[ sun50iw9 == mvebu ]]
++ mkopts[ext4]=-qF
++ mkopts[btrfs]=-f
++ mkopts[f2fs]=-f
++ mountopts[ext4]='defaults,noatime,commit=600,errors=remount-ro,x-gvfs-hide    0       1'
++ mountopts[btrfs]='defaults,noatime,commit=600,compress=lzo,x-gvfs-hide                        0       2'
++ mountopts[f2fs]='defaults,noatime,x-gvfs-hide 0       2'
++ main 2 1
++ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ [[ 0 -ne 0 ]]
++ '[' -f /var/log/nand-sata-install.log ']'
++ echo -e '\n\n\n'
+++ date
++ LANG=C
++ echo -e 'Wed Dec 10 11:39:06 PM CST 2025: Start nand-sata-install.\n'
++ IFS=\'
++ options=()
++ [[ -n /dev/mmcblk0 ]]
++ ichip=eMMC
++ dest_boot=/dev/mmcblk0p1
++ dest_root=/dev/mmcblk0p1
++ [[ -n UUID=4ffce933-051d-4167-8127-ce370dd8467c ]]
++ [[ -n '' ]]
++ [[ -n /dev/mmcblk0 ]]
++ options+=(2 "Boot from $ichip - system on $ichip")
++ [[ -n /dev/mmcblk0 ]]
++ [[ -n '' ]]
++ [[ -n '' ]]
++ [[ -n /dev/mmcblk1 ]]
++ options+=(5 'Install/Update the bootloader on SD/eMMC')
++ [[ sun50iw9 == odroidxu4 ]]
++ [[ sun50iw9 == mvebu* ]]
++ [[ sun50iw9 == mt7623 ]]
++ [[ -n '' ]]
++ [[ 4 -eq 0 ]]
++ [[ UUID=4ffce933-051d-4167-8127-ce370dd8467c == '' ]]
++ [[ UUID=4ffce933-051d-4167-8127-ce370dd8467c == \/\d\e\v\/\n\a\n\d\2 ]]
++ cmd=(dialog --title 'Choose an option:' --backtitle "$backtitle" --menu "\nCurrent root: $root_uuid \n \n" 14 60 7)
++ '[' '!' 2 ']'
++ choices=2
++ s_ext4=1
++ for choice in $choices
++ case $choice in
++ title='eMMC install'
++ command='Power off'
++ [[ -n /dev/mmcblk0 ]]
++ umount_device /dev/mmcblk0
++ [[ -n /dev/mmcblk0 ]]
++ device=/dev/mmcblk0
++ for n in ${device}*
++ [[ /dev/mmcblk0 != \/\d\e\v\/\m\m\c\b\l\k\0 ]]
++ for n in ${device}*
++ [[ /dev/mmcblk0 != \/\d\e\v\/\m\m\c\b\l\k\0\b\o\o\t\0 ]]
++ mount
++ grep -q /dev/mmcblk0boot0
++ for n in ${device}*
++ [[ /dev/mmcblk0 != \/\d\e\v\/\m\m\c\b\l\k\0\b\o\o\t\1 ]]
++ mount
++ grep -q /dev/mmcblk0boot1
++ for n in ${device}*
++ [[ /dev/mmcblk0 != \/\d\e\v\/\m\m\c\b\l\k\0\p\1 ]]
++ mount
++ grep -q /dev/mmcblk0p1
++ for n in ${device}*
++ [[ /dev/mmcblk0 != \/\d\e\v\/\m\m\c\b\l\k\0\r\p\m\b ]]
++ mount
++ grep -q /dev/mmcblk0rpmb
++ format_emmc /dev/mmcblk0 1
++ IFS=' '
+++ grep -o btrfs /proc/filesystems
++ BTRFS=btrfs
++ FilesystemTargets='1 ext4 2 f2fs'
++ [[ -n btrfs ]]
+++ uname -r
+++ grep '^3.'
++ [[ ! -n '' ]]
++ FilesystemTargets='1 ext4 2 f2fs 3 btrfs'
++ FilesystemOptions=($FilesystemTargets)
++ FilesystemCmd=(dialog --title "Select filesystem type for eMMC $1" --backtitle "$backtitle" --menu "\n$infos" 10 60 16)
++ '[' '!' 1 ']'
++ echo 1
+1
++ FilesystemChoices=1
++ echo 1
+1
++ eMMCFilesystemChoosen=ext4
++ dd bs=1 seek=446 count=64 if=/dev/zero of=/dev/mmcblk0
+++ echo /dev/mmcblk0
+++ sed 's:/:\\\/:g'
++ QUOTED_DEVICE='\/dev\/mmcblk0'
+++ parted /dev/mmcblk0 unit s print -sm
+++ awk -F: '/^\/dev\/mmcblk0/ {printf ("%0d", $2 / ( 1024 / $4 ))}'
++ CAPACITY=30310400
++ [[ 30310400 -lt 4000000 ]]
+++ parted /dev/mmcblk0 unit s print -sm
+++ awk -F: '/^\/dev\/mmcblk0/ {printf ("%0d", ( $2 * 99 / 3276800))}'
++ LASTSECTOR=59998207
+++ parted /dev/mmcblk1 print -sm
+++ awk -F : -v pattern=/dev/mmcblk1 '$0 ~ pattern {print $6}'
++ PART_TABLE_TYPE=msdos
++ parted -s /dev/mmcblk0 -- mklabel msdos
++ dialog --title 'eMMC install' --backtitle 'LubanCat-A1 install script, http://doc.embedfire.com' --infobox '\nFormating /dev/mmcblk0 to ext4 ... please wait.' 5 60
+ LubanCat-A1 install script, http://doc.embedfire.com
+ ──────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+
+         ┌──────────────────────eMMC install────────────────────────┐
+         │                                                          │
+         │ Formating /dev/mmcblk0 to ext4 ... please wait.          │
+         │                                                          │
+         └──────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
++ [[ ext4 =~ ^(btrfs|f2fs)$ ]]
++ parted -s /dev/mmcblk0 -- mkpart primary ext4 43008s 59998207s
++ partprobe /dev/mmcblk0
++ mkfs.ext4 -qF /dev/mmcblk0p1
+++ blkid -o export /dev/mmcblk0p1
+++ grep -w UUID
++ emmcuuid=UUID=107b9387-cc00-4341-96d6-8c6c5f668c5b
++ emmcbootuuid=UUID=107b9387-cc00-4341-96d6-8c6c5f668c5b
++ create_armbian /dev/mmcblk0p1 /dev/mmcblk0p1
+++ mktemp -d /mnt/nand-sata-install.XXXXXX
++ TempDir=/mnt/nand-sata-install.fMnMmG
++ sync
++ mkdir -p /mnt/nand-sata-install.fMnMmG/bootfs /mnt/nand-sata-install.fMnMmG/rootfs
++ [[ ext4 =~ ^(btrfs|f2fs)$ ]]
++ [[ -n /dev/mmcblk0p1 ]]
++ mount /dev/mmcblk0p1 /mnt/nand-sata-install.fMnMmG/rootfs
++ [[ -n /dev/mmcblk0p1 ]]
++ [[ /dev/mmcblk0p1 != \m\t\d ]]
++ mount /dev/mmcblk0p1 /mnt/nand-sata-install.fMnMmG/bootfs
++ rm -rf /mnt/nand-sata-install.fMnMmG/bootfs/lost+found /mnt/nand-sata-install.fMnMmG/rootfs/lost+found
+++ blkid -o export /dev/mmcblk0p1
+++ grep -w UUID
++ satauuid=UUID=107b9387-cc00-4341-96d6-8c6c5f668c5b
++ echo -e '\nOld UUID:  UUID=4ffce933-051d-4167-8127-ce370dd8467c'
++ echo 'SD UUID:   UUID=4ffce933-051d-4167-8127-ce370dd8467c'
++ echo 'SATA UUID: UUID=107b9387-cc00-4341-96d6-8c6c5f668c5b'
++ echo 'eMMC UUID: UUID=107b9387-cc00-4341-96d6-8c6c5f668c5b ext4'
++ echo 'Boot: $1 /dev/mmcblk0p1 ext4'
++ echo 'Root: $2 /dev/mmcblk0p1 '
+++ df -BM
+++ grep '^/dev'
+++ head -1
+++ awk '{print $3}'
+++ tr -cd '[0-9]. \n'
++ USAGE=2368
+++ df -BM
+++ grep '^/dev'
+++ grep /mnt/nand-sata-install.fMnMmG/rootfs
+++ awk '{print $4}'
+++ tr -cd '[0-9]. \n'
++ DEST=27164
++ [[ 2368 -gt 27164 ]]
++ [[ /dev/mmcblk0p1 == *nand* ]]
++ echo 'Usage: 2368'
++ echo -e 'Dest: 27164\n\n/etc/fstab:'
++ cat /etc/fstab
++ echo -e '\n/etc/mtab:'
++ grep '^/dev/' /etc/mtab
++ grep -E -v 'log2ram|folder2ram'
++ sort
++ echo -e '\nFiles currently open for writing:'
++ lsof /
++ awk 'NR==1 || $4~/[0-9][uw]/'
++ grep -v '^COMMAND'
++ echo -e '\nTrying to stop running services to minimize open files:\c'
++ stop_running_services 'nfs-|smbd|nmbd|winbind|ftpd|netatalk|monit|cron|webmin|rrdcached'
++ systemctl --state=running
++ awk '-F ' '/.service/ {print $1}'
++ grep -E -e 'nfs-|smbd|nmbd|winbind|ftpd|netatalk|monit|cron|webmin|rrdcached'
++ sort -r
++ read
++ echo -e '\nStopping cron.service \c'
++ systemctl stop cron.service
++ read
++ stop_running_services 'fail2ban|ramlog|folder2ram|postgres|mariadb|mysql|postfix|mail|nginx|apache|snmpd'
++ awk '-F ' '/.service/ {print $1}'
++ sort -r
++ grep -E -e 'fail2ban|ramlog|folder2ram|postgres|mariadb|mysql|postfix|mail|nginx|apache|snmpd'
++ systemctl --state=running
++ read
++ pkill dhclient
++ LANG=C
++ echo -e '\n\nChecking again for open files:'
++ lsof /
++ awk 'NR==1 || $4~/[0-9][uw]/'
++ grep -v '^COMMAND'
++ dialog --title ' eMMC install ' --backtitle 'LubanCat-A1 install script, http://doc.embedfire.com' --infobox '\n  Counting files ... few seconds.' 5 60
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ LubanCat-A1 install script, http://doc.embedfire.com
+ ──────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+
+         ┌───────────────────── eMMC install ───────────────────────┐
+         │                                                          │
+         │   Counting files ... few seconds.                        │
+         │                                                          │
+         └──────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+++ rsync -ahvrltDn --delete --stats --exclude-from=/usr/lib/nand-sata-install/exclude.txt / /mnt/nand-sata-install.fMnMmG/rootfs
+++ grep 'Number of files:'
+++ awk '{print $4}'
+++ tr -d .,
++ TODO=82713
++ echo -e '\nCopying 82713 files to /dev/mmcblk0p1. \c'
++ nsi_conn_path=/mnt/nand-sata-install.fMnMmG/nand-sata-install
++ nsi_conn_done=/mnt/nand-sata-install.fMnMmG/nand-sata-install/done
++ nsi_conn_progress=/mnt/nand-sata-install.fMnMmG/nand-sata-install/progress
++ mkdir -p /mnt/nand-sata-install.fMnMmG/nand-sata-install
++ echo 0
++ echo no
++ rsync_copy_finish=0
++ rsync_progress=0
++ prev_progress=0
++ rsync_done=
++ rsync -avrltD --delete --exclude-from=/usr/lib/nand-sata-install/exclude.txt / /mnt/nand-sata-install.fMnMmG/rootfs
++ nl
++ dialog --backtitle 'LubanCat-A1 install script, http://doc.embedfire.com' --title ' eMMC install ' --gauge '\n\n  Transferring rootfs to /dev/mmcblk0p1 (2368 MB). \n\n      This will take approximately 7 minutes to finish. Please wait!\n\n' 11 80
++ '[' 0 -eq 0 ']'
++ prev_progress=0
++ awk '{ printf "%.0f\n", 100*$1/"82713" }'
+++ tail -n1 /mnt/nand-sata-install.fMnMmG/nand-sata-install/progress
++ rsync_progress=
++ [[ -z '' ]]
++ rsync_progress=0
++ '[' 0 -gt 0 ']'
++ echo 0
+++ cat /mnt/nand-sata-install.fMnMmG/nand-sata-install/done
++ rsync_done=no
++ [[ no != \n\o ]]
++ sleep 0.5
+
+
+
+
+
+
+                       + echo 97
+                                ++ cat /mnt/nand-sata-install.fMnMmG/nand-sata-install/done
+                                                                                           + rsync_done=no
+                                                                                                          + [[ no != \n\o ]]
+              + sleep 0.5
+                         + '[' 0 -eq 0 ']'
+                                          + prev_progress=97
+                                                            ++ tail -n1 /mnt/nand-sata-install.fMnMmG/nand-sata-install/progress
+                  + rsync_progress=9
+                                    + [[ -z 9 ]]
+                                                + '[' 97 -gt 9 ']'
+                                                                  + rsync_progress=97
+                                                                                     + echo 97
+                                                                                              ++ cat /mnt/nand-sata-install.fMnMmG/nand-sata-install/done
+                                           + rsync_done=no
+                                                          + [[ no != \n\o ]]
+                                                                            + sleep 0.5
+                                                                                       + '[' 0 -eq 0 ']'
+                                                                                                        + prev_progress=97
+            ++ tail -n1 /mnt/nand-sata-install.fMnMmG/nand-sata-install/progress
+                                                                                + rsync_progress=9
+                                                                                                  + [[ -z 9 ]]
+                                                                                                             + '[' 97 -gt 9 ']'
+                 + rsync_progress=97
+                                    + echo 97
+                                             ++ cat /mnt/nand-sata-install.fMnMmG/nand-sata-install/done
+                                                                                                        + rsync_done=no
+         + [[ no != \n\o ]]
+                           + sleep 0.5
+                                      + '[' 0 -eq 0 ']'
+                                                       + prev_progress=97
+                                                                         ++ tail -n1 /mnt/nand-sata-install.fMnMmG/nand-sata-install/progress
+                               + rsync_progress=9
+                                                 + [[ -z 9 ]]
+                                                             + '[' 97 -gt 9 ']'
+                                                                               + rsync_progress=97
+                                                                                                  + echo 97
+                                                                                                           ++ cat /mnt/nand-sata-install.fMnMmG/nand-sata-install/done
+                                                        + rsync_done=no
+                                                                       + [[ no != \n\o ]]
+                                                                                         + sleep 0.5
+                                                                                                    + '[' 0 -eq 0 ']'
+       + prev_progress=97
+                         ++ tail -n1 /mnt/nand-sata-install.fMnMmG/nand-sata-install/progress
+                                                                                             + rsync_progress=9
+ + [[ -z 9 ]]
+             + '[' 97 -gt 9 ']'
+                               + rsync_progress=97
+                                                  + echo 97
+                                                           ++ cat /mnt/nand-sata-install.fMnMmG/nand-sata-install/done
+        + rsync_done=no
+                       + [[ no != \n\o ]]
+                                         + sleep 0.5
+                                                    + '[' -d /var/log.hdd/journal ']'
+                                                                                     + mkdir /mnt/nand-sata-install.fMnMmG/rootfs/var/log/journal
+                                   mkdir: cannot create directory ‘/mnt/nand-sata-install.fMnMmG/rootfs/var/log/journal’: File exists
+                       + echo 1      100                                  ++ cat /mnt/nand-sata-install.fMnMmG/nand-sata-install/done        + '[' 0 -eq 0 ']'
+                       + rsync_done=1           + prev_progress=97
+                                     + [[ 1 != \n\o ]]            ++ tail -n1 /mnt/nand-sata-install.fMnMmG/nand-sata-install/progress                              + [[ 1 -eq 0 ]]
+                        + rsync_progress=100                         + echo 'Error: could not copy rootfs files, exiting'                                 + [[ -z 100 ]]
+           + exit 4                                       + '[' 97 -gt 100 ']'
+                                                                              + echo 100
++ dialog --title 'eMMC install' --backtitle 'LubanCat-A1 install script, http://doc.embedfire.com' --infobox '\n               Cleaning up ... Almost done.' 5 60
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ LubanCat-A1 install script, http://doc.embedfire.com
+ ──────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+
+         ┌──────────────────────eMMC install────────────────────────┐
+         │                                                          │
+         │                Cleaning up ... Almost done.              │
+         │                                                          │
+         └──────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
++ rsync -avrltD --delete --exclude-from=/usr/lib/nand-sata-install/exclude.txt / /mnt/nand-sata-install.fMnMmG/rootfs
++ rm -f /mnt/nand-sata-install.fMnMmG/rootfs/etc/fstab
++ mkdir -p /mnt/nand-sata-install.fMnMmG/rootfs/etc /mnt/nand-sata-install.fMnMmG/rootfs/media/mmcboot /mnt/nand-sata-install.fMnMmG/rootfs/media/mmcroot
++ echo '# <file system>                                 <mount point>   <type>  <options>                    <dump>   <pass>'
++ echo 'tmpfs                                           /tmp            tmpfs   defaults,nosuid              00'
++ grep swap /etc/fstab
++ [[ /dev/mmcblk0p1 == *nand* ]]
++ [[ /dev/mmcblk0p1 == /dev/mmcblk0p* ]]
++ [[ /dev/mmcblk0p1 == '' ]]
++ local targetuuid=UUID=107b9387-cc00-4341-96d6-8c6c5f668c5b
++ local choosen_fs=ext4
++ echo 'Finishing full install to eMMC.'
++ cp -R /boot /mnt/nand-sata-install.fMnMmG/bootfs
++ [[ -f /mnt/nand-sata-install.fMnMmG/bootfs/boot/autoEnv ]]
++ sed -e 's,rootdev=.*,rootdev=UUID=107b9387-cc00-4341-96d6-8c6c5f668c5b,g' -i /mnt/nand-sata-install.fMnMmG/bootfs/boot/autoEnv
++ grep -q '^rootdev' /mnt/nand-sata-install.fMnMmG/bootfs/boot/autoEnv
++ [[ -f /mnt/nand-sata-install.fMnMmG/bootfs/boot/extlinux/extlinux.conf ]]
++ mkimage -C none -A arm -T script -d /mnt/nand-sata-install.fMnMmG/bootfs/boot/boot.cmd /mnt/nand-sata-install.fMnMmG/bootfs/boot/boot.scr
++ [[ /dev/mmcblk0p1 != \/\d\e\v\/\m\m\c\b\l\k\0\p\1 ]]
++ grep -qE '^rootfstype=.*' /mnt/nand-sata-install.fMnMmG/bootfs/boot/autoEnv
++ [[ ext4 =~ ^(btrfs|f2fs)$ ]]
++ [[ -f /mnt/nand-sata-install.fMnMmG/bootfs/boot/autoEnv ]]
++ sed -e 's,rootfstype=.*,rootfstype=ext4,g' -i /mnt/nand-sata-install.fMnMmG/bootfs/boot/autoEnv
++ echo 'UUID=107b9387-cc00-4341-96d6-8c6c5f668c5b       /               ext4    defaults,noatime,commit=600,errors=remount-ro,x-gvfs-hide     0       1'
+++ type -t write_uboot_platform
++ [[ function != function ]]
++ write_uboot_platform /usr/lib/kickpi-k2b-uboot-current_1.2509stable_arm64 /dev/mmcblk0
++ [[ -f /usr/lib/kickpi-k2b-uboot-current_1.2509stable_arm64/boot0_sdcard.fex ]]
++ dd if=/usr/lib/kickpi-k2b-uboot-current_1.2509stable_arm64/boot0_sdcard.fex of=/dev/mmcblk0 bs=8k seek=1 conv=fsync
+7+1 records in
+7+1 records out
+61440 bytes (61 kB, 60 KiB) copied, 0.0017023 s, 36.1 MB/s
++ dd if=/usr/lib/kickpi-k2b-uboot-current_1.2509stable_arm64/boot_package.fex of=/dev/mmcblk0 bs=8k seek=2050 conv=fsync
+118+0 records in
+118+0 records out
+966656 bytes (967 kB, 944 KiB) copied, 0.0116141 s, 83.2 MB/s
++ [[ /dev/mmcblk0p1 == '' ]]
++ [[ /dev/mmcblk0p1 == *mtd* ]]
++ grep -q ' /srv/' /etc/fstab
++ '[' 1 -eq 0 -a -f /etc/default/openmediavault ']'
++ echo -e '\nChecking again for open files:'
++ lsof /
++ awk 'NR==1 || $4~/[0-9][uw]/'
++ grep -v '^COMMAND'
+++ date
++ LANG=C
++ echo -e '\nWed Dec 10 11:44:55 PM CST 2025: Finished\n\n'
++ cat /var/log/nand-sata-install.log
++ sync
++ umount /mnt/nand-sata-install.fMnMmG/rootfs
++ mountpoint -q /mnt/nand-sata-install.fMnMmG/bootfs
++ umount /mnt/nand-sata-install.fMnMmG/bootfs
++ echo 2
+2
++ '[' 2 ']'
++ sudo tee /sys/class/leds/sys_led/trigger
+none
++ sudo tee /sys/class/leds/sys_led/brightness
+1
++ dialog --title 'eMMC install' --backtitle 'LubanCat-A1 install script, http://doc.embedfire.com' --yes-label 'Power off' --no-label Exit --yesno '\nAll done. Power off ' 7 70
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ LubanCat-A1 install script, http://doc.embedfire.com
+ ──────────────────────────────────────────────────────────────────────────────
+
+
+
+
+
+
+    ┌───────────────────────────eMMC install─────────────────────────────┐
+    │                                                                    │
+    │ All done. Power off                                                │
+    │                                                                    │
+    ├────────────────────────────────────────────────────────────────────┤
+    │                 <Power off>         <  Exit   >                    │
+    └────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
++ [[ 0 -eq 0 ]]
+++ echo power off
+++ sed 's/ //'
++ poweroff

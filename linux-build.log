@@ -1,0 +1,2795 @@
+ub22ss@ub22server:~/aw-image-build/source/kernel/linux-5.4-h618$ cd ../../../
+ub22ss@ub22server:~/aw-image-build$ ./build.sh 
++++ realpath ./build.sh
+++ dirname /home/ub22ss/aw-image-build/build.sh
++ export TOP_DIR=/home/ub22ss/aw-image-build
++ TOP_DIR=/home/ub22ss/aw-image-build
++ EXTER=/home/ub22ss/aw-image-build/external
++ EXT_DIR=/home/ub22ss/aw-image-build/external
++ SCR_DIR=/home/ub22ss/aw-image-build/scripts
++ OUT_DIR=/home/ub22ss/aw-image-build/out
++ SOURCE_DIR=/home/ub22ss/aw-image-build/source
++ BUILD_DIR=/home/ub22ss/aw-image-build/build
++ LOG_PATH=/home/ub22ss/aw-image-build/build/debug
++ DEB_DIR=/home/ub22ss/aw-image-build/build/debs
++ SDCARD=/home/ub22ss/aw-image-build/build/tmp/rootfs
++ MOUNT=/home/ub22ss/aw-image-build/build/tmp/mount
++ IMG_BUILD_DIR=/home/ub22ss/aw-image-build/build/image
++ grep -q '[[:space:]]'
++ cd /home/ub22ss/aw-image-build
++ [[ -f /home/ub22ss/aw-image-build/scripts/general.sh ]]
++ source /home/ub22ss/aw-image-build/scripts/general.sh
+++ DISTRIBUTIONS_DESC_DIR=external/config/distributions
++ check_args
++ [[ 1000 == \0 ]]
++ display_alert 'This script requires root privileges, trying to use sudo' '' wrn
++ local tmp=
++ [[ -n '' ]]
++ case $3 in
++ echo -e '[\e[0;35m warn \x1B[0m] This script requires root privileges, trying to use sudo '
+[ warn ] This script requires root privileges, trying to use sudo 
++ sudo /home/ub22ss/aw-image-build/build.sh
+[sudo] password for ub22ss: 
++++ realpath /home/ub22ss/aw-image-build/build.sh
+++ dirname /home/ub22ss/aw-image-build/build.sh
++ export TOP_DIR=/home/ub22ss/aw-image-build
++ TOP_DIR=/home/ub22ss/aw-image-build
++ EXTER=/home/ub22ss/aw-image-build/external
++ EXT_DIR=/home/ub22ss/aw-image-build/external
++ SCR_DIR=/home/ub22ss/aw-image-build/scripts
++ OUT_DIR=/home/ub22ss/aw-image-build/out
++ SOURCE_DIR=/home/ub22ss/aw-image-build/source
++ BUILD_DIR=/home/ub22ss/aw-image-build/build
++ LOG_PATH=/home/ub22ss/aw-image-build/build/debug
++ DEB_DIR=/home/ub22ss/aw-image-build/build/debs
++ SDCARD=/home/ub22ss/aw-image-build/build/tmp/rootfs
++ MOUNT=/home/ub22ss/aw-image-build/build/tmp/mount
++ IMG_BUILD_DIR=/home/ub22ss/aw-image-build/build/image
++ grep -q '[[:space:]]'
++ cd /home/ub22ss/aw-image-build
++ [[ -f /home/ub22ss/aw-image-build/scripts/general.sh ]]
++ source /home/ub22ss/aw-image-build/scripts/general.sh
+++ DISTRIBUTIONS_DESC_DIR=external/config/distributions
++ check_args
++ [[ 0 == \0 ]]
++ :
++ '[' '' == yes ']'
++ prepare_host_basic
++ local check_pack install_pack
++ checklist=('whiptail:whiptail' 'dialog:dialog' 'fuser:psmisc' 'getfacl:acl' 'uuid:uuid uuid-runtime' 'curl:curl' 'gpg:gnupg' 'gawk:gawk' 'git:git')
++ local checklist
++ for check_pack in "${checklist[@]}"
++ which whiptail
++ for check_pack in "${checklist[@]}"
++ which dialog
++ for check_pack in "${checklist[@]}"
++ which fuser
++ for check_pack in "${checklist[@]}"
++ which getfacl
++ for check_pack in "${checklist[@]}"
++ which uuid
++ for check_pack in "${checklist[@]}"
++ which curl
++ for check_pack in "${checklist[@]}"
++ which gpg
++ for check_pack in "${checklist[@]}"
++ which gawk
++ for check_pack in "${checklist[@]}"
++ which git
++ [[ -n '' ]]
++ source /home/ub22ss/aw-image-build/scripts/extensions.sh
+++ declare -A extension_function_info
+++ declare -i initialize_extension_manager_counter=0
+++ declare -A defined_hook_point_functions
+++ declare -A hook_point_function_trace_sources
+++ declare -A hook_point_function_trace_lines
+++ declare fragment_manager_cleanup_file
+++ export DEBUG_EXTENSION_CALLS=no
+++ DEBUG_EXTENSION_CALLS=no
+++ export LOG_ENABLE_EXTENSION=yes
+++ LOG_ENABLE_EXTENSION=yes
+++ declare -i enable_extension_recurse_counter=0
+++ declare -a enable_extension_recurse_stack
++ AUTO_BURN=false
++ [[ '' == *=* ]]
++ SOURCE_FILE=/home/ub22ss/aw-image-build/scripts/kickpi.sh
++ DEST_DIR=/home/ub22ss/aw-image-build/external/packages/bsp/common/etc/profile.d/
++ DEST_FILE=/home/ub22ss/aw-image-build/external/packages/bsp/common/etc/profile.d/kickpi.sh
++ '[' false == true ']'
++ rm -rf /home/ub22ss/aw-image-build/external/packages/bsp/common/etc/profile.d/kickpi.sh
++ source /home/ub22ss/aw-image-build/scripts/main.sh
++++ basename /home/ub22ss/aw-image-build/build.sh
+++ [[ build.sh == main.sh ]]
+++ umask 002
+++ [[ -z '' ]]
+++ REVISION=unset
+++ [[ -n 106 ]]
+++ stty cols 106
+++ [[ -n 58 ]]
+++ stty rows 58
++++ stty size
++++ awk '{print $2}'
+++ TTY_X=100
++++ stty size
++++ awk '{print $1}'
+++ TTY_Y=52
+++ backtitle='LubanCat Allwinner building script, http://doc.embedfire.com'
+++ titlestr='Choose an option'
+++ [[ -z '' ]]
+++ export LANGUAGE=en_US:en
+++ LANGUAGE=en_US:en
+++ [[ -z '' ]]
+++ export CONSOLE_CHAR=UTF-8
+++ CONSOLE_CHAR=UTF-8
+++ source /home/ub22ss/aw-image-build/scripts/debootstrap.sh
+++ source /home/ub22ss/aw-image-build/scripts/image-helpers.sh
+++ source /home/ub22ss/aw-image-build/scripts/distributions.sh
+++ source /home/ub22ss/aw-image-build/scripts/desktop.sh
+++ source /home/ub22ss/aw-image-build/scripts/compilation.sh
+++ source /home/ub22ss/aw-image-build/scripts/makeboarddeb.sh
+++ source /home/ub22ss/aw-image-build/scripts/general.sh
++++ DISTRIBUTIONS_DESC_DIR=external/config/distributions
+++ mkdir -p /home/ub22ss/aw-image-build/build/debug
+++ rm -f '/home/ub22ss/aw-image-build/build/debug/*.log'
+++ date +%d_%m_%Y-%H_%M_%S
+++ cd /home/ub22ss/aw-image-build/build/debug
+++ find . -name '*.tgz' -mtime +7 -delete
+++ [[ '' != no ]]
+++ CCACHE=ccache
+++ export PATH=/usr/lib/ccache:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+++ PATH=/usr/lib/ccache:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+++ export CCACHE_DIR=/home/ub22ss/aw-image-build/build/ccache
+++ CCACHE_DIR=/home/ub22ss/aw-image-build/build/ccache
+++ [[ -z '' ]]
+++ options+=("all" "Build all step")
+++ options+=("kernel" "step1.Build Kernel")
+++ options+=("u-boot" "step2.Build U-boot")
+++ options+=("rootfs" "step3.Build base-rootfs and deb packages")
+++ options+=("image" "step4.Pack image")
+++ options+=("update" "update source repository")
+++ options+=("clean" "clean source/build/out files ")
+++ menustr='Select to build all | image | rootfs | kernel | u-boot'
++++ whiptail --title 'Choose an option' --backtitle 'LubanCat Allwinner building script, http://doc.embedfire.com' --notags --menu 'Select to build all | image | rootfs | kernel | u-boot' 52 100 44 --cancel-button Exit --ok-button Select all 'Build all step' kernel 'step1.Build Kernel' u-boot 'step2.Build U-boot' rootfs 'step3.Build base-rootfs and deb packages' image 'step4.Pack image' update 'update source repository' clean 'clean source/build/out files '
+++ BUILD_OPT=kernel
+++ unset options
+++ [[ -z kernel ]]
+++ [[ kernel == rootfs ]]
+++ [[ -z '' ]]
+++ options+=("kickpi-k2b" "Allwinner H618 " "kickpi-k2c" "Allwinner H618 ")
+++ menustr='Please choose a Board.'
++++ whiptail --title 'Choose an option' --backtitle 'LubanCat Allwinner building script, http://doc.embedfire.com' --menu 'Please choose a Board.' 52 100 44 --cancel-button Exit --ok-button Select kickpi-k2b 'Allwinner H618 ' kickpi-k2c 'Allwinner H618 '
+++ BOARD=kickpi-k2b
+++ unset options
+++ [[ -z kickpi-k2b ]]
+++ BootDIR=/home/ub22ss/aw-image-build/external/packages/pack-uboot/sun50iw9/bin
+++ [[ kickpi-k2b == \k\i\c\k\p\i\-\k\2\b ]]
+++ ln -rsf /home/ub22ss/aw-image-build/external/packages/pack-uboot/sun50iw9/bin/k2b-bin/boot0_nand-k2b.fex /home/ub22ss/aw-image-build/external/packages/pack-uboot/sun50iw9/bin/boot0_nand.fex
+++ ln -rsf /home/ub22ss/aw-image-build/external/packages/pack-uboot/sun50iw9/bin/k2b-bin/boot0_sdcard-k2b.fex /home/ub22ss/aw-image-build/external/packages/pack-uboot/sun50iw9/bin/boot0_sdcard.fex
+++ ln -rsf /home/ub22ss/aw-image-build/external/packages/pack-uboot/sun50iw9/bin/k2b-bin/boot0_spinor-k2b.fex /home/ub22ss/aw-image-build/external/packages/pack-uboot/sun50iw9/bin/boot0_spinor.fex
+++ source /home/ub22ss/aw-image-build/external/config/boards/kickpi-k2b.conf
++++ LINUXFAMILY=sun50iw9
++++ BOARD_NAME=LubanCat-A1
++++ UBOOT_CONFIG=lubancat_a1_defconfig
++++ KERNEL_TARGET=current
++++ MODULES_CURRENT=
++++ MODULES_NEXT='uaic8800_bsp aic8800_fdrv aic8800_btlpm'
++++ DISTRIB_TYPE_CURRENT='bullseye jammy'
++++ DISTRIB_TYPE_NEXT='bullseye bookworm jammy'
+++++ date +%g%m
++++ REVISION=1.2512stable
++++ export BOARDDTS=kickpi-k2b
++++ BOARDDTS=kickpi-k2b
+++ [[ -z current ]]
+++ [[ -z '' ]]
+++ options=()
+++ [[ current == *current* ]]
+++ options+=("current" "Use Allwinner Kernel. Recommended")
+++ [[ current == *next* ]]
+++ menustr='Select the target kernel branch\nExact kernel versions depend on selected board'
+++ [[ 2 == 2 ]]
+++ BRANCH=current
+++ unset options
+++ [[ -z current ]]
+++ [[ kernel =~ rootfs|image|all ]]
+++ [[ kernel =~ rootfs|image|all ]]
+++ [[ kernel == update ]]
+++ unset CLEAN_LEVEL
+++ [[ kernel == clean ]]
+++ source /home/ub22ss/aw-image-build/scripts/configuration.sh
++++ [[ -z '' ]]
++++ DEST_LANG=en_US.UTF-8
++++ [[ -z '' ]]
++++ ROOTPWD=root
++++ [[ -z '' ]]
++++ USERNAME=kickpi
++++ [[ -z '' ]]
++++ PASSWORD=kickpi
+++++ stat --format %u build.sh
++++ USER_ID=1000
+++++ cat /etc/timezone
++++ TZDATA=Etc/UTC
+++++ nproc
++++ CTHREADS=-j15
+++++ grep VERSION_CODENAME
+++++ cut -d= -f2
+++++ cat /etc/os-release
++++ HOST_RELEASE=jammy
++++ [[ -z jammy ]]
++++ [[ -z '' ]]
++++ HOST_NAME=kickpi
++++ [[ -z '' ]]
++++ ROOTFSCACHE_VERSION=11
++++ [[ -z '' ]]
++++ DOWNLOAD_MIRROR=china
++++ [[ -z '' ]]
++++ ROOTFS_TYPE=ext4
++++ [[ ext4 f2fs btrfs xfs nfs != *ext4* ]]
++++ [[ -z '' ]]
++++ BTRFS_COMPRESSION=zlib
++++ [[ ! zlib =~ zlib|lzo|zstd|none ]]
++++ [[ f2fs == *ext4* ]]
++++ [[ -z '' ]]
++++ LOADER_SIZE=4
++++ [[ -z '' ]]
++++ IMAGE_PARTITION_TABLE=msdos
++++ [[ -z '' ]]
++++ EXTRA_ROOTFS_MIB_SIZE=0
++++ [[ ! -f /home/ub22ss/aw-image-build/external/config/sources/families/sun50iw9.conf ]]
++++ source /home/ub22ss/aw-image-build/external/config/sources/families/sun50iw9.conf
+++++ source /home/ub22ss/aw-image-build/external/config/sources/families/include/sunxi64_common.inc
++++++ enable_extension sunxi-tools
++++++ local extension_name=sunxi-tools
++++++ local extension_dir extension_file extension_file_in_dir extension_floating_file
++++++ local stacktrace
+++++++ get_extension_hook_stracktrace '/home/ub22ss/aw-image-build/scripts/extensions.sh /home/ub22ss/aw-image-build/external/config/sources/families/include/sunxi64_common.inc /home/ub22ss/aw-image-build/external/config/sources/families/sun50iw9.conf /home/ub22ss/aw-image-build/scripts/configuration.sh /home/ub22ss/aw-image-build/scripts/main.sh /home/ub22ss/aw-image-build/build.sh' '1 1 48 247 140 0'
+++++++ local 'sources_str=/home/ub22ss/aw-image-build/scripts/extensions.sh /home/ub22ss/aw-image-build/external/config/sources/families/include/sunxi64_common.inc /home/ub22ss/aw-image-build/external/config/sources/families/sun50iw9.conf /home/ub22ss/aw-image-build/scripts/configuration.sh /home/ub22ss/aw-image-build/scripts/main.sh /home/ub22ss/aw-image-build/build.sh'
+++++++ local 'lines_str=1 1 48 247 140 0'
+++++++ local sources lines index final_stack=
+++++++ IFS=' '
+++++++ read -r -a sources
+++++++ IFS=' '
+++++++ read -r -a lines
+++++++ for index in "${!sources[@]}"
+++++++ local source=/home/ub22ss/aw-image-build/scripts/extensions.sh line=0
+++++++ [[ /home/ub22ss/aw-image-build/scripts/extensions.sh == */.tmp/extension_function_definition.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/scripts/extensions.sh == *lib/extensions.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/scripts/extensions.sh == */compile.sh ]]
+++++++ source=scripts/extensions.sh
+++++++ source=scripts/extensions.sh
++++++++ [[ '' != '' ]]
+++++++ arrow=
+++++++ final_stack='scripts/extensions.sh:0   '
+++++++ for index in "${!sources[@]}"
+++++++ local source=/home/ub22ss/aw-image-build/external/config/sources/families/include/sunxi64_common.inc line=1
+++++++ [[ /home/ub22ss/aw-image-build/external/config/sources/families/include/sunxi64_common.inc == */.tmp/extension_function_definition.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/external/config/sources/families/include/sunxi64_common.inc == *lib/extensions.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/external/config/sources/families/include/sunxi64_common.inc == */compile.sh ]]
+++++++ source=external/config/sources/families/include/sunxi64_common.inc
+++++++ source=external/config/sources/families/include/sunxi64_common.inc
++++++++ [[ scripts/extensions.sh:0    != '' ]]
++++++++ echo '-> '
+++++++ arrow='-> '
+++++++ final_stack='external/config/sources/families/include/sunxi64_common.inc:1 ->  scripts/extensions.sh:0    '
+++++++ for index in "${!sources[@]}"
+++++++ local source=/home/ub22ss/aw-image-build/external/config/sources/families/sun50iw9.conf line=1
+++++++ [[ /home/ub22ss/aw-image-build/external/config/sources/families/sun50iw9.conf == */.tmp/extension_function_definition.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/external/config/sources/families/sun50iw9.conf == *lib/extensions.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/external/config/sources/families/sun50iw9.conf == */compile.sh ]]
+++++++ source=external/config/sources/families/sun50iw9.conf
+++++++ source=external/config/sources/families/sun50iw9.conf
++++++++ [[ external/config/sources/families/include/sunxi64_common.inc:1 ->  scripts/extensions.sh:0     != '' ]]
++++++++ echo '-> '
+++++++ arrow='-> '
+++++++ final_stack='external/config/sources/families/sun50iw9.conf:1 ->  external/config/sources/families/include/sunxi64_common.inc:1 ->  scripts/extensions.sh:0     '
+++++++ for index in "${!sources[@]}"
+++++++ local source=/home/ub22ss/aw-image-build/scripts/configuration.sh line=48
+++++++ [[ /home/ub22ss/aw-image-build/scripts/configuration.sh == */.tmp/extension_function_definition.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/scripts/configuration.sh == *lib/extensions.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/scripts/configuration.sh == */compile.sh ]]
+++++++ source=scripts/configuration.sh
+++++++ source=scripts/configuration.sh
++++++++ [[ external/config/sources/families/sun50iw9.conf:1 ->  external/config/sources/families/include/sunxi64_common.inc:1 ->  scripts/extensions.sh:0      != '' ]]
++++++++ echo '-> '
+++++++ arrow='-> '
+++++++ final_stack='scripts/configuration.sh:48 ->  external/config/sources/families/sun50iw9.conf:1 ->  external/config/sources/families/include/sunxi64_common.inc:1 ->  scripts/extensions.sh:0      '
+++++++ for index in "${!sources[@]}"
+++++++ local source=/home/ub22ss/aw-image-build/scripts/main.sh line=247
+++++++ [[ /home/ub22ss/aw-image-build/scripts/main.sh == */.tmp/extension_function_definition.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/scripts/main.sh == *lib/extensions.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/scripts/main.sh == */compile.sh ]]
+++++++ source=scripts/main.sh
+++++++ source=scripts/main.sh
++++++++ [[ scripts/configuration.sh:48 ->  external/config/sources/families/sun50iw9.conf:1 ->  external/config/sources/families/include/sunxi64_common.inc:1 ->  scripts/extensions.sh:0       != '' ]]
++++++++ echo '-> '
+++++++ arrow='-> '
+++++++ final_stack='scripts/main.sh:247 ->  scripts/configuration.sh:48 ->  external/config/sources/families/sun50iw9.conf:1 ->  external/config/sources/families/include/sunxi64_common.inc:1 ->  scripts/extensions.sh:0       '
+++++++ for index in "${!sources[@]}"
+++++++ local source=/home/ub22ss/aw-image-build/build.sh line=140
+++++++ [[ /home/ub22ss/aw-image-build/build.sh == */.tmp/extension_function_definition.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/build.sh == *lib/extensions.sh ]]
+++++++ [[ /home/ub22ss/aw-image-build/build.sh == */compile.sh ]]
+++++++ source=build.sh
+++++++ source=build.sh
++++++++ [[ scripts/main.sh:247 ->  scripts/configuration.sh:48 ->  external/config/sources/families/sun50iw9.conf:1 ->  external/config/sources/families/include/sunxi64_common.inc:1 ->  scripts/extensions.sh:0        != '' ]]
++++++++ echo '-> '
+++++++ arrow='-> '
+++++++ final_stack='build.sh:140 ->  scripts/main.sh:247 ->  scripts/configuration.sh:48 ->  external/config/sources/families/sun50iw9.conf:1 ->  external/config/sources/families/include/sunxi64_common.inc:1 ->  scripts/extensions.sh:0        '
+++++++ echo -n build.sh:140 '->' scripts/main.sh:247 '->' scripts/configuration.sh:48 '->' external/config/sources/families/sun50iw9.conf:1 '->' external/config/sources/families/include/sunxi64_common.inc:1 '->' scripts/extensions.sh:0
++++++ stacktrace='build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0'
++++++ [[ yes == \y\e\s ]]
++++++ display_alert 'Extension being added' 'sunxi-tools :: added by build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0' ''
++++++ local tmp=
++++++ [[ -n sunxi-tools :: added by build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0 ]]
++++++ tmp='[\e[0;33m sunxi-tools :: added by build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0 \x1B[0m]'
++++++ case $3 in
++++++ echo -e '[\e[0;32m .... \x1B[0m] Extension being added [\e[0;33m sunxi-tools :: added by build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0 \x1B[0m]'
+[ .... ] Extension being added [ sunxi-tools :: added by build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0 ]
++++++ [[ 0 -gt 0 ]]
++++++ [[ 0 -gt 1 ]]
++++++ enable_extension_recurse_counter=1
++++++ for extension_base_path in "${TOP_DIR}/userpatches/extensions" "${EXTER}/extensions"
++++++ extension_dir=/home/ub22ss/aw-image-build/userpatches/extensions/sunxi-tools
++++++ extension_file_in_dir=/home/ub22ss/aw-image-build/userpatches/extensions/sunxi-tools/sunxi-tools.sh
++++++ extension_floating_file=/home/ub22ss/aw-image-build/userpatches/extensions/sunxi-tools.sh
++++++ [[ -d /home/ub22ss/aw-image-build/userpatches/extensions/sunxi-tools ]]
++++++ [[ -f /home/ub22ss/aw-image-build/userpatches/extensions/sunxi-tools.sh ]]
++++++ for extension_base_path in "${TOP_DIR}/userpatches/extensions" "${EXTER}/extensions"
++++++ extension_dir=/home/ub22ss/aw-image-build/external/extensions/sunxi-tools
++++++ extension_file_in_dir=/home/ub22ss/aw-image-build/external/extensions/sunxi-tools/sunxi-tools.sh
++++++ extension_floating_file=/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh
++++++ [[ -d /home/ub22ss/aw-image-build/external/extensions/sunxi-tools ]]
++++++ [[ -f /home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh ]]
++++++ extension_dir=/home/ub22ss/aw-image-build/external/extensions
++++++ extension_file=/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh
++++++ break
++++++ [[ ! -f /home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh ]]
++++++ local before_function_list after_function_list new_function_list
+++++++ compgen -A function
++++++ before_function_list='add_apt_sources
+call_extension_method
+check_args
+check_loop_device
+check_pkg_version
+cleaning
+cleanup_extension_manager
+cleanup_list
+compile_atf
+compile_firmware
+compile_kernel
+compile_sunxi_tools
+compile_uboot
+copy_all_packages_files_for
+create_base_rootfs
+create_desktop_bsp_package
+create_distro_package
+create_image
+create_server_bsp_package
+create_sources_list
+debootstrap_ng
+display_alert
+distro_menu
+distros_options
+download_and_verify
+enable_extension
+exit_with_error
+fetch_from_repo
+fingerprint_image
+get_extension_hook_stracktrace
+get_package_list_hash
+improved_git
+initialize_extension_manager
+install_common
+install_deb_chroot
+install_distribution_specific
+install_docker
+install_pkg_deb
+install_rclocal
+mount_chroot
+post_debootstrap_tweaks
+prepare_host
+prepare_host_basic
+prepare_partitions
+run_after_build__999_finish_extension_manager
+set_distribution_status
+show_caller_full
+show_checklist_variables
+umount_chroot
+unmount_on_exit
+update_initramfs
+wait_for_package_manager
+webseed
+write_hook_point_metadata
+write_uboot'
++++++ declare -i extension_source_generated_error=0
++++++ trap 'extension_source_generated_error=1;' ERR
++++++ source /home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh
++++++ trap - ERR
++++++ enable_extension_recurse_counter=0
++++++ [[ 0 != 0 ]]
+++++++ compgen -A function
++++++ after_function_list='add_apt_sources
+build_host_tools__compile_sunxi_tools
+call_extension_method
+check_args
+check_loop_device
+check_pkg_version
+cleaning
+cleanup_extension_manager
+cleanup_list
+compile_atf
+compile_firmware
+compile_kernel
+compile_sunxi_tools
+compile_uboot
+copy_all_packages_files_for
+create_base_rootfs
+create_desktop_bsp_package
+create_distro_package
+create_image
+create_server_bsp_package
+create_sources_list
+debootstrap_ng
+display_alert
+distro_menu
+distros_options
+download_and_verify
+enable_extension
+exit_with_error
+fetch_from_repo
+fetch_sources_tools__sunxi_tools
+fingerprint_image
+get_extension_hook_stracktrace
+get_package_list_hash
+improved_git
+initialize_extension_manager
+install_common
+install_deb_chroot
+install_distribution_specific
+install_docker
+install_pkg_deb
+install_rclocal
+mount_chroot
+post_debootstrap_tweaks
+prepare_host
+prepare_host_basic
+prepare_partitions
+run_after_build__999_finish_extension_manager
+set_distribution_status
+show_caller_full
+show_checklist_variables
+umount_chroot
+unmount_on_exit
+update_initramfs
+wait_for_package_manager
+webseed
+write_hook_point_metadata
+write_uboot'
+++++++ comm -13 /dev/fd/63 /dev/fd/62
++++++++ echo 'add_apt_sources
+call_extension_method
+check_args
+check_loop_device
+check_pkg_version
+cleaning
+cleanup_extension_manager
+cleanup_list
+compile_atf
+compile_firmware
+compile_kernel
+compile_sunxi_tools
+compile_uboot
+copy_all_packages_files_for
+create_base_rootfs
+create_desktop_bsp_package
+create_distro_package
+create_image
+create_server_bsp_package
+create_sources_list
+debootstrap_ng
+display_alert
+distro_menu
+distros_options
+download_and_verify
+enable_extension
+exit_with_error
+fetch_from_repo
+fingerprint_image
+get_extension_hook_stracktrace
+get_package_list_hash
+improved_git
+initialize_extension_manager
+install_common
+install_deb_chroot
+install_distribution_specific
+install_docker
+install_pkg_deb
+install_rclocal
+mount_chroot
+post_debootstrap_tweaks
+prepare_host
+prepare_host_basic
+prepare_partitions
+run_after_build__999_finish_extension_manager
+set_distribution_status
+show_caller_full
+show_checklist_variables
+umount_chroot
+unmount_on_exit
+update_initramfs
+wait_for_package_manager
+webseed
+write_hook_point_metadata
+write_uboot'
++++++++ sort
++++++++ echo 'add_apt_sources
+build_host_tools__compile_sunxi_tools
+call_extension_method
+check_args
+check_loop_device
+check_pkg_version
+cleaning
+cleanup_extension_manager
+cleanup_list
+compile_atf
+compile_firmware
+compile_kernel
+compile_sunxi_tools
+compile_uboot
+copy_all_packages_files_for
+create_base_rootfs
+create_desktop_bsp_package
+create_distro_package
+create_image
+create_server_bsp_package
+create_sources_list
+debootstrap_ng
+display_alert
+distro_menu
+distros_options
+download_and_verify
+enable_extension
+exit_with_error
+fetch_from_repo
+fetch_sources_tools__sunxi_tools
+fingerprint_image
+get_extension_hook_stracktrace
+get_package_list_hash
+improved_git
+initialize_extension_manager
+install_common
+install_deb_chroot
+install_distribution_specific
+install_docker
+install_pkg_deb
+install_rclocal
+mount_chroot
+post_debootstrap_tweaks
+prepare_host
+prepare_host_basic
+prepare_partitions
+run_after_build__999_finish_extension_manager
+set_distribution_status
+show_caller_full
+show_checklist_variables
+umount_chroot
+unmount_on_exit
++++++++ sort
+update_initramfs
+wait_for_package_manager
+webseed
+write_hook_point_metadata
+write_uboot'
++++++ new_function_list='build_host_tools__compile_sunxi_tools
+fetch_sources_tools__sunxi_tools'
++++++ for newly_defined_function in ${new_function_list}
++++++ extension_function_info["${newly_defined_function}"]='EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0"'
++++++ for newly_defined_function in ${new_function_list}
++++++ extension_function_info["${newly_defined_function}"]='EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0"'
++++++ stack_snapshot=()
++++++ local -a stack_snapshot
++++++ enable_extension_recurse_stack=()
++++++ ARCH=arm64
++++++ PACKAGE_LIST_DESKTOP_FAMILY='fcitx fonts-wqy-zenhei'
+++++ [[ '' == \G\i\t\h\u\b ]]
+++++ [[ '' == \G\i\t\e\e ]]
+++++ GIT_MIRROR=git@gitlab.ebf.local:Allwiner/linux
+++++ LINUX_SOURCE=git@gitlab.ebf.local:Allwiner/linux/kernel.git
+++++ UBOOT_SOURCE=git@gitlab.ebf.local:Allwiner/linux/u-boot.git
+++++ LINUXFAMILY=sun50iw9
+++++ CPUMIN=480000
+++++ CPUMAX=1512000
+++++ GOVERNOR=ondemand
+++++ ASOUND_STATE=asound.state.sun50iw9-current
+++++ case $BRANCH in
+++++ LINUX=5.4.125
+++++ LINUX_BRANCH=branch:linux-5.4.125
+++++ LINUX_DIR=/home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618
+++++ LINUX_COMPILER=/home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-
+++++ LINUX_CONFIG=linux_h618_defconfig
+++++ LINUX_DTB_NAME=sun50iw9-kickpi-k2b
+++++ ATF_SOURCE=
+++++ UBOOT=v2018.07
+++++ UBOOT_BRANCH=branch:v2018.07
+++++ UBOOT_DIR=/home/ub22ss/aw-image-build/source/u-boot/v2018.07-h618
+++++ UBOOT_COMPILER=/home/ub22ss/aw-image-build/toolchains/gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi/bin/arm-linux-gnueabi-
+++++ UBOOT_MAKE_ARGS=
+++++ UBOOT_TARGET_FILES='boot0_sdcard.fex boot_package.fex'
+++++ LOADER_SIZE=20
+++++ INITRD_ARCH=arm
+++++ install_chromium=yes
++++ source /home/ub22ss/aw-image-build/external/config/sources/arm64.conf
+++++ QEMU_BINARY=qemu-aarch64-static
+++++ KERNEL_IMAGE_TYPE=Image
++++ initialize_extension_manager
++++ [[ 0 -lt 1 ]]
++++ [[ '' != '' ]]
++++ export initialize_extension_manager_counter=1
++++ initialize_extension_manager_counter=1
++++ export EXTENSION_MANAGER_TMP_DIR=/home/ub22ss/aw-image-build/.tmp/.extensions/debug
++++ EXTENSION_MANAGER_TMP_DIR=/home/ub22ss/aw-image-build/.tmp/.extensions/debug
++++ mkdir -p /home/ub22ss/aw-image-build/.tmp/.extensions/debug
++++ export EXTENSION_MANAGER_LOG_FILE=/home/ub22ss/aw-image-build/.tmp/.extensions/debug/extensions.log
++++ EXTENSION_MANAGER_LOG_FILE=/home/ub22ss/aw-image-build/.tmp/.extensions/debug/extensions.log
++++ echo -n ''
++++ echo '-- lib/extensions.sh included. logs will be below, followed by the debug generated by the initialize_extension_manager() function.'
++++ echo '-- initialize_extension_manager() called.'
++++ local hook_extension_delimiter=__
++++ local all_hook_points
+++++ compgen -A function
+++++ grep __
+++++ awk -F __ '{print $1}'
+++++ sort
+++++ uniq
+++++ xargs echo -n
++++ all_hook_points='build_host_tools fetch_sources_tools run_after_build'
++++ declare -i hook_points_counter=0 hook_functions_counter=0 hook_point_functions_counter=0
++++ fragment_manager_cleanup_file=/home/ub22ss/aw-image-build/.tmp/extension_function_cleanup.sh
++++ echo '# cleanups: '
++++ local 'FUNCTION_SORT_OPTIONS=--general-numeric-sort --ignore-case'
++++ local hook_point=
++++ for hook_point in ${all_hook_points}
++++ echo '-- hook_point build_host_tools'
++++ local existing_hook_point_function
+++++ compgen -A function
+++++ grep '^build_host_tools$'
++++ existing_hook_point_function=
++++ [[ '' == \b\u\i\l\d\_\h\o\s\t\_\t\o\o\l\s ]]
++++ local hook_point_functions hook_point_functions_pre_sort hook_point_functions_sorted_by_sort_id
+++++ compgen -A function
+++++ grep '^build_host_tools__'
+++++ awk -F __ '{print $2}'
+++++ xargs echo -n
++++ hook_point_functions_pre_sort=compile_sunxi_tools
++++ echo '--- hook_point_functions_pre_sort: compile_sunxi_tools'
++++ declare -A hook_point_functions_sortname_to_realname
++++ declare -A hook_point_functions_realname_to_sortname
++++ for hook_point_function_realname in ${hook_point_functions_pre_sort}
++++ local sort_id=compile_sunxi_tools
++++ [[ ! compile_sunxi_tools =~ ^[0-9] ]]
++++ sort_id=500_compile_sunxi_tools
++++ hook_point_functions_sortname_to_realname[${sort_id}]=compile_sunxi_tools
++++ hook_point_functions_realname_to_sortname[${hook_point_function_realname}]=500_compile_sunxi_tools
+++++ echo 500_compile_sunxi_tools
+++++ tr ' ' '\n'
+++++ LC_ALL=C
+++++ sort --general-numeric-sort --ignore-case
+++++ xargs echo -n
++++ hook_point_functions_sorted_by_sort_id=500_compile_sunxi_tools
++++ echo '--- hook_point_functions_sorted_by_sort_id: 500_compile_sunxi_tools'
++++ hook_point_functions=
++++ for hook_point_function_sortname in ${hook_point_functions_sorted_by_sort_id}
++++ hook_point_functions=' compile_sunxi_tools'
+++++ echo -n compile_sunxi_tools
++++ hook_point_functions=compile_sunxi_tools
++++ echo '--- hook_point_functions (final sorted realnames): compile_sunxi_tools'
++++ hook_point_functions_counter=0
++++ hook_points_counter=1
++++ local 'common_function_vars=HOOK_POINT="build_host_tools"'
++++ for hook_point_function in ${hook_point_functions}
++++ hook_point_functions_counter=1
++++ hook_functions_counter=1
++++ common_function_vars='HOOK_POINT="build_host_tools" HOOK_POINT_TOTAL_FUNCS="1"'
++++ echo '-- hook_point: build_host_tools will run 1 functions: compile_sunxi_tools'
++++ local temp_source_file_for_hook_point=/home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ hook_point_functions_loop_counter=0
++++ cat
++++ cat
++++ for hook_point_function in ${hook_point_functions}
++++ hook_point_functions_loop_counter=1
++++ defined_hook_point_functions["${hook_point}${hook_extension_delimiter}${hook_point_function}"]='DEFINED=yes EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0"'
++++ local 'hook_point_function_variables=HOOK_POINT="build_host_tools" HOOK_POINT_TOTAL_FUNCS="1"'
++++ hook_point_function_variables='HOOK_POINT="build_host_tools" HOOK_POINT_TOTAL_FUNCS="1" EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0"'
++++ hook_point_function_variables='HOOK_POINT="build_host_tools" HOOK_POINT_TOTAL_FUNCS="1" EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0" HOOK_ORDER="1"'
++++ eval 'HOOK_POINT="build_host_tools" HOOK_POINT_TOTAL_FUNCS="1" EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0" HOOK_ORDER="1"'
+++++ HOOK_POINT=build_host_tools
+++++ HOOK_POINT_TOTAL_FUNCS=1
+++++ EXTENSION=sunxi-tools
+++++ EXTENSION_DIR=/home/ub22ss/aw-image-build/external/extensions
+++++ EXTENSION_FILE=/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh
+++++ EXTENSION_ADDED_BY='build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0'
+++++ HOOK_ORDER=1
++++ cat
++++ cat
++++ unset EXTENSION EXTENSION_DIR EXTENSION_FILE EXTENSION_ADDED_BY
++++ cat
++++ unset hook_point_functions hook_point_functions_sortname_to_realname hook_point_functions_realname_to_sortname
++++ cat /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ cat /home/ub22ss/aw-image-build/.tmp/extension_function_cleanup.sh
++++ source /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ rm -f /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ for hook_point in ${all_hook_points}
++++ echo '-- hook_point fetch_sources_tools'
++++ local existing_hook_point_function
+++++ grep '^fetch_sources_tools$'
+++++ compgen -A function
++++ existing_hook_point_function=
++++ [[ '' == \f\e\t\c\h\_\s\o\u\r\c\e\s\_\t\o\o\l\s ]]
++++ local hook_point_functions hook_point_functions_pre_sort hook_point_functions_sorted_by_sort_id
+++++ compgen -A function
+++++ awk -F __ '{print $2}'
+++++ grep '^fetch_sources_tools__'
+++++ xargs echo -n
++++ hook_point_functions_pre_sort=sunxi_tools
++++ echo '--- hook_point_functions_pre_sort: sunxi_tools'
++++ declare -A hook_point_functions_sortname_to_realname
++++ declare -A hook_point_functions_realname_to_sortname
++++ for hook_point_function_realname in ${hook_point_functions_pre_sort}
++++ local sort_id=sunxi_tools
++++ [[ ! sunxi_tools =~ ^[0-9] ]]
++++ sort_id=500_sunxi_tools
++++ hook_point_functions_sortname_to_realname[${sort_id}]=sunxi_tools
++++ hook_point_functions_realname_to_sortname[${hook_point_function_realname}]=500_sunxi_tools
+++++ echo 500_sunxi_tools
+++++ tr ' ' '\n'
+++++ xargs echo -n
+++++ LC_ALL=C
+++++ sort --general-numeric-sort --ignore-case
++++ hook_point_functions_sorted_by_sort_id=500_sunxi_tools
++++ echo '--- hook_point_functions_sorted_by_sort_id: 500_sunxi_tools'
++++ hook_point_functions=
++++ for hook_point_function_sortname in ${hook_point_functions_sorted_by_sort_id}
++++ hook_point_functions=' sunxi_tools'
+++++ echo -n sunxi_tools
++++ hook_point_functions=sunxi_tools
++++ echo '--- hook_point_functions (final sorted realnames): sunxi_tools'
++++ hook_point_functions_counter=0
++++ hook_points_counter=2
++++ local 'common_function_vars=HOOK_POINT="fetch_sources_tools"'
++++ for hook_point_function in ${hook_point_functions}
++++ hook_point_functions_counter=1
++++ hook_functions_counter=2
++++ common_function_vars='HOOK_POINT="fetch_sources_tools" HOOK_POINT_TOTAL_FUNCS="1"'
++++ echo '-- hook_point: fetch_sources_tools will run 1 functions: sunxi_tools'
++++ local temp_source_file_for_hook_point=/home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ hook_point_functions_loop_counter=0
++++ cat
++++ cat
++++ for hook_point_function in ${hook_point_functions}
++++ hook_point_functions_loop_counter=1
++++ defined_hook_point_functions["${hook_point}${hook_extension_delimiter}${hook_point_function}"]='DEFINED=yes EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0"'
++++ local 'hook_point_function_variables=HOOK_POINT="fetch_sources_tools" HOOK_POINT_TOTAL_FUNCS="1"'
++++ hook_point_function_variables='HOOK_POINT="fetch_sources_tools" HOOK_POINT_TOTAL_FUNCS="1" EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0"'
++++ hook_point_function_variables='HOOK_POINT="fetch_sources_tools" HOOK_POINT_TOTAL_FUNCS="1" EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0" HOOK_ORDER="1"'
++++ eval 'HOOK_POINT="fetch_sources_tools" HOOK_POINT_TOTAL_FUNCS="1" EXTENSION="sunxi-tools" EXTENSION_DIR="/home/ub22ss/aw-image-build/external/extensions" EXTENSION_FILE="/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh" EXTENSION_ADDED_BY="build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0" HOOK_ORDER="1"'
+++++ HOOK_POINT=fetch_sources_tools
+++++ HOOK_POINT_TOTAL_FUNCS=1
+++++ EXTENSION=sunxi-tools
+++++ EXTENSION_DIR=/home/ub22ss/aw-image-build/external/extensions
+++++ EXTENSION_FILE=/home/ub22ss/aw-image-build/external/extensions/sunxi-tools.sh
+++++ EXTENSION_ADDED_BY='build.sh:140 -> scripts/main.sh:247 -> scripts/configuration.sh:48 -> external/config/sources/families/sun50iw9.conf:1 -> external/config/sources/families/include/sunxi64_common.inc:1 -> scripts/extensions.sh:0'
+++++ HOOK_ORDER=1
++++ cat
++++ cat
++++ unset EXTENSION EXTENSION_DIR EXTENSION_FILE EXTENSION_ADDED_BY
++++ cat
++++ unset hook_point_functions hook_point_functions_sortname_to_realname hook_point_functions_realname_to_sortname
++++ cat /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ cat /home/ub22ss/aw-image-build/.tmp/extension_function_cleanup.sh
++++ source /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ rm -f /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ for hook_point in ${all_hook_points}
++++ echo '-- hook_point run_after_build'
++++ local existing_hook_point_function
+++++ compgen -A function
+++++ grep '^run_after_build$'
++++ existing_hook_point_function=
++++ [[ '' == \r\u\n\_\a\f\t\e\r\_\b\u\i\l\d ]]
++++ local hook_point_functions hook_point_functions_pre_sort hook_point_functions_sorted_by_sort_id
+++++ compgen -A function
+++++ grep '^run_after_build__'
+++++ awk -F __ '{print $2}'
+++++ xargs echo -n
++++ hook_point_functions_pre_sort=999_finish_extension_manager
++++ echo '--- hook_point_functions_pre_sort: 999_finish_extension_manager'
++++ declare -A hook_point_functions_sortname_to_realname
++++ declare -A hook_point_functions_realname_to_sortname
++++ for hook_point_function_realname in ${hook_point_functions_pre_sort}
++++ local sort_id=999_finish_extension_manager
++++ [[ ! 999_finish_extension_manager =~ ^[0-9] ]]
++++ hook_point_functions_sortname_to_realname[${sort_id}]=999_finish_extension_manager
++++ hook_point_functions_realname_to_sortname[${hook_point_function_realname}]=999_finish_extension_manager
+++++ echo 999_finish_extension_manager
+++++ tr ' ' '\n'
+++++ LC_ALL=C
+++++ xargs echo -n
+++++ sort --general-numeric-sort --ignore-case
++++ hook_point_functions_sorted_by_sort_id=999_finish_extension_manager
++++ echo '--- hook_point_functions_sorted_by_sort_id: 999_finish_extension_manager'
++++ hook_point_functions=
++++ for hook_point_function_sortname in ${hook_point_functions_sorted_by_sort_id}
++++ hook_point_functions=' 999_finish_extension_manager'
+++++ echo -n 999_finish_extension_manager
++++ hook_point_functions=999_finish_extension_manager
++++ echo '--- hook_point_functions (final sorted realnames): 999_finish_extension_manager'
++++ hook_point_functions_counter=0
++++ hook_points_counter=3
++++ local 'common_function_vars=HOOK_POINT="run_after_build"'
++++ for hook_point_function in ${hook_point_functions}
++++ hook_point_functions_counter=1
++++ hook_functions_counter=3
++++ common_function_vars='HOOK_POINT="run_after_build" HOOK_POINT_TOTAL_FUNCS="1"'
++++ echo '-- hook_point: run_after_build will run 1 functions: 999_finish_extension_manager'
++++ local temp_source_file_for_hook_point=/home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ hook_point_functions_loop_counter=0
++++ cat
++++ cat
++++ for hook_point_function in ${hook_point_functions}
++++ hook_point_functions_loop_counter=1
++++ defined_hook_point_functions["${hook_point}${hook_extension_delimiter}${hook_point_function}"]='DEFINED=yes '
++++ local 'hook_point_function_variables=HOOK_POINT="run_after_build" HOOK_POINT_TOTAL_FUNCS="1"'
++++ hook_point_function_variables='HOOK_POINT="run_after_build" HOOK_POINT_TOTAL_FUNCS="1" '
++++ hook_point_function_variables='HOOK_POINT="run_after_build" HOOK_POINT_TOTAL_FUNCS="1"  HOOK_ORDER="1"'
++++ eval 'HOOK_POINT="run_after_build" HOOK_POINT_TOTAL_FUNCS="1"  HOOK_ORDER="1"'
+++++ HOOK_POINT=run_after_build
+++++ HOOK_POINT_TOTAL_FUNCS=1
+++++ HOOK_ORDER=1
++++ cat
++++ cat
++++ unset EXTENSION EXTENSION_DIR EXTENSION_FILE EXTENSION_ADDED_BY
++++ cat
++++ unset hook_point_functions hook_point_functions_sortname_to_realname hook_point_functions_realname_to_sortname
++++ cat /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ cat /home/ub22ss/aw-image-build/.tmp/extension_function_cleanup.sh
++++ source /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ rm -f /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extension_function_definition.sh
++++ [[ 3 -gt 0 ]]
++++ display_alert 'Extension manager' 'processed 3 Extension Methods calls and 3 Extension Method implementations' info
++++ local tmp=
++++ [[ -n processed 3 Extension Methods calls and 3 Extension Method implementations ]]
++++ tmp='[\e[0;33m processed 3 Extension Methods calls and 3 Extension Method implementations \x1B[0m]'
++++ case $3 in
++++ echo -e '[\e[0;32m info \x1B[0m] \e[0;32mExtension manager\x1B[0m [\e[0;33m processed 3 Extension Methods calls and 3 Extension Method implementations \x1B[0m]'
++++ tee -a /home/ub22ss/aw-image-build/.tmp/.extensions/debug/extensions.log
+[ info ] Extension manager [ processed 3 Extension Methods calls and 3 Extension Method implementations ]
++++ DESKTOP_CONFIGS_DIR=/home/ub22ss/aw-image-build/external/config/desktop//environments
++++ DESKTOP_CONFIG_PREFIX=config_
++++ DESKTOP_APPGROUPS_DIR=/home/ub22ss/aw-image-build/external/config/desktop//appgroups
++++ [[ '' == \d\e\s\k\t\o\p ]]
++++ [[ '' == \d\e\s\k\t\o\p ]]
++++ [[ '' == \d\e\s\k\t\o\p ]]
++++ [[ '' == \d\e\s\k\t\o\p ]]
++++ [[ '' == \d\e\s\k\t\o\p ]]
++++ [[ -z linux_h618_defconfig ]]
++++ [[ '' =~ ^(bionic|focal|jammy)$ ]]
++++ DISTRIBUTION=Debian
++++ [[ 0 != 0 ]]
++++ AGGREGATION_SEARCH_ROOT_ABSOLUTE_DIRS='
+/home/ub22ss/aw-image-build/external/config
+/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config
+/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config
+/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config
+/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config
+'
++++ DEBOOTSTRAP_SEARCH_RELATIVE_DIRS='
+server/_all_distributions/debootstrap
+server//debootstrap
+'
++++ CLI_SEARCH_RELATIVE_DIRS='
+server/_all_distributions/main
+server//main
+'
++++ PACKAGES_SEARCH_ROOT_ABSOLUTE_DIRS='
+/home/ub22ss/aw-image-build/external/packages
+/home/ub22ss/aw-image-build/external/config/optional/_any_board/_packages
+/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_packages
+/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_packages
+/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_packages
+'
++++ DESKTOP_ENVIRONMENTS_SEARCH_RELATIVE_DIRS='
+desktop/_all_distributions/environments/_all_environments
+desktop/_all_distributions/environments/
+desktop/_all_distributions/environments//
+desktop//environments/_all_environments
+desktop//environments/
+desktop//environments//
+'
++++ DESKTOP_APPGROUPS_SEARCH_RELATIVE_DIRS='
+desktop/_all_distributions/appgroups
+desktop/_all_distributions/environments//appgroups
+desktop//appgroups
+desktop//environments//appgroups
+'
+++++ one_line aggregate_all_debootstrap packages ' '
+++++ local aggregate_func_name=aggregate_all_debootstrap
+++++ local aggregated_content=
+++++ shift 1
+++++ aggregate_all_debootstrap packages ' '
+++++ aggregate_all_root_rel_sub packages ' ' '
+server/_all_distributions/debootstrap
+server//debootstrap
+' '. config_'
+++++ local 'separator= '
+++++ local potential_paths=
+++++ get_all_potential_paths '
+server/_all_distributions/debootstrap
+server//debootstrap
+' '. config_' packages
+++++ local 'root_dirs=
+/home/ub22ss/aw-image-build/external/config
+/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config
+/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config
+/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config
+/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config
+'
+++++ local 'rel_dirs=
+server/_all_distributions/debootstrap
+server//debootstrap
+'
+++++ local 'sub_dirs=. config_'
+++++ local looked_up_subpath=packages
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/packages '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/packages '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/packages '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/packages '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/packages '
+++++ aggregate_content
+++++ LOG_OUTPUT_FILE=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ echo -e 'Potential paths :'
+++++ show_checklist_variables potential_paths
+++++ local checklist=potential_paths
+++++ local var pval
+++++ local log_file=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ local _line=265
+++++ local _function=aggregate_content
++++++ basename /home/ub22ss/aw-image-build/scripts/configuration.sh
+++++ local _file=configuration.sh
+++++ echo -e 'Show variables in function: aggregate_content' '[configuration.sh:265]\n'
+++++ for var in $checklist
+++++ eval 'pval=$potential_paths'
++++++ pval='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/packages '
+++++ echo -e '\npotential_paths =:'
++++++ awk -F/ '{print NF}'
++++++ echo '/home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/packages '
+++++ '[' 261 -ge 4 ']'
+++++ printf '%s\n' /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/packages
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/packages ]]
+++++ echo ''
+++++ unset LOG_OUTPUT_FILE
+++++ cleanup_list aggregated_content
+++++ local varname=aggregated_content
+++++ local list_to_clean=
+++++ list_to_clean=
+++++ list_to_clean=
+++++ echo
++++ Debootstrap_Packages=
+++++ one_line aggregate_all_debootstrap components ' '
+++++ local aggregate_func_name=aggregate_all_debootstrap
+++++ local aggregated_content=
+++++ shift 1
+++++ aggregate_all_debootstrap components ' '
+++++ aggregate_all_root_rel_sub components ' ' '
+server/_all_distributions/debootstrap
+server//debootstrap
+' '. config_'
+++++ local 'separator= '
+++++ local potential_paths=
+++++ get_all_potential_paths '
+server/_all_distributions/debootstrap
+server//debootstrap
+' '. config_' components
+++++ local 'root_dirs=
+/home/ub22ss/aw-image-build/external/config
+/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config
+/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config
+/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config
+/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config
+'
+++++ local 'rel_dirs=
+server/_all_distributions/debootstrap
+server//debootstrap
+'
+++++ local 'sub_dirs=. config_'
+++++ local looked_up_subpath=components
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/components '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/components '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/components '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/components '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/components '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/components '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/components '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/components '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/components '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./components '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/components '
+++++ aggregate_content
+++++ LOG_OUTPUT_FILE=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ echo -e 'Potential paths :'
+++++ show_checklist_variables potential_paths
+++++ local checklist=potential_paths
+++++ local var pval
+++++ local log_file=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ local _line=265
+++++ local _function=aggregate_content
++++++ basename /home/ub22ss/aw-image-build/scripts/configuration.sh
+++++ local _file=configuration.sh
+++++ echo -e 'Show variables in function: aggregate_content' '[configuration.sh:265]\n'
+++++ for var in $checklist
+++++ eval 'pval=$potential_paths'
++++++ pval='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/components '
+++++ echo -e '\npotential_paths =:'
++++++ echo '/home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/components '
++++++ awk -F/ '{print NF}'
+++++ '[' 261 -ge 4 ']'
+++++ printf '%s\n' /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./components /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/components
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/debootstrap/config_/components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//debootstrap/config_/components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/debootstrap/config_/components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//debootstrap/config_/components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/debootstrap/config_/components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//debootstrap/config_/components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/debootstrap/config_/components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//debootstrap/config_/components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/debootstrap/config_/components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/./components ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//debootstrap/config_/components ]]
+++++ echo ''
+++++ unset LOG_OUTPUT_FILE
+++++ cleanup_list aggregated_content
+++++ local varname=aggregated_content
+++++ local list_to_clean=
+++++ list_to_clean=
+++++ list_to_clean=
+++++ echo
++++ Debootstrap_Components=
++++ Debootstrap_Components=
+++++ one_line aggregate_all_cli packages ' '
+++++ local aggregate_func_name=aggregate_all_cli
+++++ local aggregated_content=
+++++ shift 1
+++++ aggregate_all_cli packages ' '
+++++ aggregate_all_root_rel_sub packages ' ' '
+server/_all_distributions/main
+server//main
+' '. config_'
+++++ local 'separator= '
+++++ local potential_paths=
+++++ get_all_potential_paths '
+server/_all_distributions/main
+server//main
+' '. config_' packages
+++++ local 'root_dirs=
+/home/ub22ss/aw-image-build/external/config
+/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config
+/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config
+/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config
+/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config
+'
+++++ local 'rel_dirs=
+server/_all_distributions/main
+server//main
+'
+++++ local 'sub_dirs=. config_'
+++++ local looked_up_subpath=packages
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//main/config_/packages '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages '
+++++ aggregate_content
+++++ LOG_OUTPUT_FILE=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ echo -e 'Potential paths :'
+++++ show_checklist_variables potential_paths
+++++ local checklist=potential_paths
+++++ local var pval
+++++ local log_file=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ local _line=265
+++++ local _function=aggregate_content
++++++ basename /home/ub22ss/aw-image-build/scripts/configuration.sh
+++++ local _file=configuration.sh
+++++ echo -e 'Show variables in function: aggregate_content' '[configuration.sh:265]\n'
+++++ for var in $checklist
+++++ eval 'pval=$potential_paths'
++++++ pval='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/server//main/./packages /home/ub22ss/aw-image-build/external/config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages '
+++++ echo -e '\npotential_paths =:'
++++++ echo '/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/server//main/./packages /home/ub22ss/aw-image-build/external/config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages '
++++++ awk -F/ '{print NF}'
+++++ '[' 261 -ge 4 ']'
+++++ printf '%s\n' /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/server//main/./packages /home/ub22ss/aw-image-build/external/config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//main/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages ]]
+++++ echo ''
+++++ unset LOG_OUTPUT_FILE
+++++ cleanup_list aggregated_content
+++++ local varname=aggregated_content
+++++ local list_to_clean=
+++++ list_to_clean=
+++++ list_to_clean=
+++++ echo
++++ PACKAGE_LIST=
+++++ one_line aggregate_all_cli packages.additional ' '
+++++ local aggregate_func_name=aggregate_all_cli
+++++ local aggregated_content=
+++++ shift 1
+++++ aggregate_all_cli packages.additional ' '
+++++ aggregate_all_root_rel_sub packages.additional ' ' '
+server/_all_distributions/main
+server//main
+' '. config_'
+++++ local 'separator= '
+++++ local potential_paths=
+++++ get_all_potential_paths '
+server/_all_distributions/main
+server//main
+' '. config_' packages.additional
+++++ local 'root_dirs=
+/home/ub22ss/aw-image-build/external/config
+/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config
+/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config
+/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config
+/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config
+'
+++++ local 'rel_dirs=
+server/_all_distributions/main
+server//main
+'
+++++ local 'sub_dirs=. config_'
+++++ local looked_up_subpath=packages.additional
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.additional '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//main/config_/packages.additional '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.additional '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.additional '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.additional '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.additional '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.additional '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.additional '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.additional '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.additional '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.additional '
+++++ aggregate_content
+++++ LOG_OUTPUT_FILE=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ echo -e 'Potential paths :'
+++++ show_checklist_variables potential_paths
+++++ local checklist=potential_paths
+++++ local var pval
+++++ local log_file=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ local _line=265
+++++ local _function=aggregate_content
++++++ basename /home/ub22ss/aw-image-build/scripts/configuration.sh
+++++ local _file=configuration.sh
+++++ echo -e 'Show variables in function: aggregate_content' '[configuration.sh:265]\n'
+++++ for var in $checklist
+++++ eval 'pval=$potential_paths'
++++++ pval='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.additional '
+++++ echo -e '\npotential_paths =:'
++++++ echo '/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.additional '
++++++ awk -F/ '{print NF}'
+++++ '[' 261 -ge 4 ']'
+++++ printf '%s\n' /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.additional /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.additional
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//main/config_/packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.additional ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.additional ]]
+++++ echo ''
+++++ unset LOG_OUTPUT_FILE
+++++ cleanup_list aggregated_content
+++++ local varname=aggregated_content
+++++ local list_to_clean=
+++++ list_to_clean=
+++++ list_to_clean=
+++++ echo
++++ PACKAGE_LIST_ADDITIONAL=
+++++ one_line aggregate_all_desktop packages.uninstall ' '
+++++ local aggregate_func_name=aggregate_all_desktop
+++++ local aggregated_content=
+++++ shift 1
+++++ aggregate_all_desktop packages.uninstall ' '
+++++ aggregate_all_root_rel_sub packages.uninstall ' ' '
+desktop/_all_distributions/environments/_all_environments
+desktop/_all_distributions/environments/
+desktop/_all_distributions/environments//
+desktop//environments/_all_environments
+desktop//environments/
+desktop//environments//
+' .
+++++ local 'separator= '
+++++ local potential_paths=
+++++ get_all_potential_paths '
+desktop/_all_distributions/environments/_all_environments
+desktop/_all_distributions/environments/
+desktop/_all_distributions/environments//
+desktop//environments/_all_environments
+desktop//environments/
+desktop//environments//
+' . packages.uninstall
+++++ local 'root_dirs=
+/home/ub22ss/aw-image-build/external/config
+/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config
+/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config
+/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config
+/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config
+'
+++++ local 'rel_dirs=
+desktop/_all_distributions/environments/_all_environments
+desktop/_all_distributions/environments/
+desktop/_all_distributions/environments//
+desktop//environments/_all_environments
+desktop//environments/
+desktop//environments//
+'
+++++ local sub_dirs=.
+++++ local looked_up_subpath=packages.uninstall
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments///./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/desktop//environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/desktop//environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/desktop//environments///./packages.uninstall '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments///./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments///./packages.uninstall '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments///./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments///./packages.uninstall '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments///./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments///./packages.uninstall '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments///./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments/_all_environments/./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments//./packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments///./packages.uninstall '
+++++ aggregate_content
+++++ LOG_OUTPUT_FILE=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ echo -e 'Potential paths :'
+++++ show_checklist_variables potential_paths
+++++ local checklist=potential_paths
+++++ local var pval
+++++ local log_file=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ local _line=265
+++++ local _function=aggregate_content
++++++ basename /home/ub22ss/aw-image-build/scripts/configuration.sh
+++++ local _file=configuration.sh
+++++ echo -e 'Show variables in function: aggregate_content' '[configuration.sh:265]\n'
+++++ for var in $checklist
+++++ eval 'pval=$potential_paths'
++++++ pval='/home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments///./packages.uninstall '
+++++ echo -e '\npotential_paths =:'
++++++ echo '/home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments///./packages.uninstall '
++++++ awk -F/ '{print NF}'
+++++ '[' 431 -ge 4 ']'
+++++ printf '%s\n' /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments///./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments/_all_environments/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments//./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments///./packages.uninstall
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/desktop/_all_distributions/environments///./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/desktop//environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/desktop//environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/desktop//environments///./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop/_all_distributions/environments///./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/desktop//environments///./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop/_all_distributions/environments///./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/desktop//environments///./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop/_all_distributions/environments///./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/desktop//environments///./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop/_all_distributions/environments///./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments/_all_environments/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments//./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/desktop//environments///./packages.uninstall ]]
+++++ echo ''
+++++ unset LOG_OUTPUT_FILE
+++++ aggregate_all_root_rel_sub packages.uninstall ' ' '
+desktop/_all_distributions/appgroups
+desktop/_all_distributions/environments//appgroups
+desktop//appgroups
+desktop//environments//appgroups
+' ''
+++++ local 'separator= '
+++++ local potential_paths=
+++++ get_all_potential_paths '
+desktop/_all_distributions/appgroups
+desktop/_all_distributions/environments//appgroups
+desktop//appgroups
+desktop//environments//appgroups
+' '' packages.uninstall
+++++ local 'root_dirs=
+/home/ub22ss/aw-image-build/external/config
+/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config
+/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config
+/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config
+/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config
+'
+++++ local 'rel_dirs=
+desktop/_all_distributions/appgroups
+desktop/_all_distributions/environments//appgroups
+desktop//appgroups
+desktop//environments//appgroups
+'
+++++ local sub_dirs=
+++++ local looked_up_subpath=packages.uninstall
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ aggregate_content
+++++ LOG_OUTPUT_FILE=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ echo -e 'Potential paths :'
+++++ show_checklist_variables potential_paths
+++++ local checklist=potential_paths
+++++ local var pval
+++++ local log_file=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ local _line=265
+++++ local _function=aggregate_content
++++++ basename /home/ub22ss/aw-image-build/scripts/configuration.sh
+++++ local _file=configuration.sh
+++++ echo -e 'Show variables in function: aggregate_content' '[configuration.sh:265]\n'
+++++ for var in $checklist
+++++ eval 'pval=$potential_paths'
++++++ pval=
+++++ echo -e '\npotential_paths =:'
++++++ awk -F/ '{print NF}'
++++++ echo ''
+++++ '[' 0 -ge 4 ']'
+++++ printf '%-30s %-30s %-30s %-30s\n'
+++++ echo ''
+++++ unset LOG_OUTPUT_FILE
+++++ cleanup_list aggregated_content
+++++ local varname=aggregated_content
+++++ local list_to_clean=
+++++ list_to_clean=
+++++ list_to_clean=
+++++ echo
++++ PACKAGE_LIST_UNINSTALL=
+++++ one_line aggregate_all_cli packages.uninstall ' '
+++++ local aggregate_func_name=aggregate_all_cli
+++++ local aggregated_content=
+++++ shift 1
+++++ aggregate_all_cli packages.uninstall ' '
+++++ aggregate_all_root_rel_sub packages.uninstall ' ' '
+server/_all_distributions/main
+server//main
+' '. config_'
+++++ local 'separator= '
+++++ local potential_paths=
+++++ get_all_potential_paths '
+server/_all_distributions/main
+server//main
+' '. config_' packages.uninstall
+++++ local 'root_dirs=
+/home/ub22ss/aw-image-build/external/config
+/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config
+/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config
+/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config
+/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config
+'
+++++ local 'rel_dirs=
+server/_all_distributions/main
+server//main
+'
+++++ local 'sub_dirs=. config_'
+++++ local looked_up_subpath=packages.uninstall
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/server//main/config_/packages.uninstall '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.uninstall '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.uninstall '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.uninstall '
+++++ for root_dir in ${root_dirs}
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.uninstall '
+++++ for rel_dir in ${rel_dirs}
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.uninstall '
+++++ for sub_dir in ${sub_dirs}
+++++ potential_paths+='/home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.uninstall '
+++++ aggregate_content
+++++ LOG_OUTPUT_FILE=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ echo -e 'Potential paths :'
+++++ show_checklist_variables potential_paths
+++++ local checklist=potential_paths
+++++ local var pval
+++++ local log_file=/home/ub22ss/aw-image-build/build/debug/potential-paths.log
+++++ local _line=265
+++++ local _function=aggregate_content
++++++ basename /home/ub22ss/aw-image-build/scripts/configuration.sh
+++++ local _file=configuration.sh
+++++ echo -e 'Show variables in function: aggregate_content' '[configuration.sh:265]\n'
+++++ for var in $checklist
+++++ eval 'pval=$potential_paths'
++++++ pval='/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.uninstall '
+++++ echo -e '\npotential_paths =:'
++++++ echo '/home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.uninstall '
++++++ awk -F/ '{print NF}'
+++++ '[' 261 -ge 4 ']'
+++++ printf '%s\n' /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.uninstall /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.uninstall
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server/_all_distributions/main/config_/packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/server//main/config_/packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server/_all_distributions/main/config_/packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/_any_board/_config/server//main/config_/packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server/_all_distributions/main/config_/packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/architectures/arm64/_config/server//main/config_/packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server/_all_distributions/main/config_/packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/families/sun50iw9/_config/server//main/config_/packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server/_all_distributions/main/config_/packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/./packages.uninstall ]]
+++++ for filepath in ${potential_paths}
+++++ [[ -f /home/ub22ss/aw-image-build/external/config/optional/boards/kickpi-k2b/_config/server//main/config_/packages.uninstall ]]
+++++ echo ''
+++++ unset LOG_OUTPUT_FILE
+++++ cleanup_list aggregated_content
+++++ local varname=aggregated_content
+++++ local list_to_clean=
+++++ list_to_clean=
+++++ list_to_clean=
+++++ echo
++++ PACKAGE_LIST_UNINSTALL+=
++++ LOG_OUTPUT_FILE=/home/ub22ss/aw-image-build/build/debug/debootstrap-list.log
++++ show_checklist_variables 'Debootstrap_Packages Debootstrap_Components PACKAGE_LIST PACKAGE_LIST_ADDITIONAL PACKAGE_LIST_UNINSTALL'
++++ local 'checklist=Debootstrap_Packages Debootstrap_Components PACKAGE_LIST PACKAGE_LIST_ADDITIONAL PACKAGE_LIST_UNINSTALL'
++++ local var pval
++++ local log_file=/home/ub22ss/aw-image-build/build/debug/debootstrap-list.log
++++ local _line=419
++++ local _function=source
+++++ basename /home/ub22ss/aw-image-build/scripts/configuration.sh
++++ local _file=configuration.sh
++++ echo -e 'Show variables in function: source' '[configuration.sh:419]\n'
++++ for var in $checklist
++++ eval 'pval=$Debootstrap_Packages'
+++++ pval=
++++ echo -e '\nDebootstrap_Packages =:'
+++++ echo ''
+++++ awk -F/ '{print NF}'
++++ '[' 0 -ge 4 ']'
++++ printf '%-30s %-30s %-30s %-30s\n'
++++ for var in $checklist
++++ eval 'pval=$Debootstrap_Components'
+++++ pval=
++++ echo -e '\nDebootstrap_Components =:'
+++++ echo ''
+++++ awk -F/ '{print NF}'
++++ '[' 0 -ge 4 ']'
++++ printf '%-30s %-30s %-30s %-30s\n'
++++ for var in $checklist
++++ eval 'pval=$PACKAGE_LIST'
+++++ pval=
++++ echo -e '\nPACKAGE_LIST =:'
+++++ echo ''
+++++ awk -F/ '{print NF}'
++++ '[' 0 -ge 4 ']'
++++ printf '%-30s %-30s %-30s %-30s\n'
++++ for var in $checklist
++++ eval 'pval=$PACKAGE_LIST_ADDITIONAL'
+++++ pval=
++++ echo -e '\nPACKAGE_LIST_ADDITIONAL =:'
+++++ echo ''
+++++ awk -F/ '{print NF}'
++++ '[' 0 -ge 4 ']'
++++ printf '%-30s %-30s %-30s %-30s\n'
++++ for var in $checklist
++++ eval 'pval=$PACKAGE_LIST_UNINSTALL'
+++++ pval=
++++ echo -e '\nPACKAGE_LIST_UNINSTALL =:'
+++++ echo ''
+++++ awk -F/ '{print NF}'
++++ '[' 0 -ge 4 ']'
++++ printf '%-30s %-30s %-30s %-30s\n'
++++ [[ '' == \d\e\s\k\t\o\p ]]
++++ unset LOG_OUTPUT_FILE
++++ [[ china == \c\h\i\n\a ]]
++++ DEBIAN_MIRROR=mirrors.ustc.edu.cn/debian
++++ DEBIAN_SECURTY=mirrors.ustc.edu.cn/debian-security
++++ UBUNTU_MIRROR=mirrors.ustc.edu.cn/ubuntu-ports
++++ [[ -z '' ]]
++++ true
+++++ wget -SO- -T 1 -t 1 https://redirect.armbian.com
+++++ egrep -i Location
+++++ awk '{print $2}'
+++++ head -1
++++ ARMBIAN_MIRROR=
++++ [[ '' != *armbian.hosthatch* ]]
++++ break
++++ [[ Debian == Ubuntu ]]
++++ APT_MIRROR=mirrors.ustc.edu.cn/debian
++++ PACKAGE_LIST=' '
+++++ cleanup_list PACKAGE_LIST
+++++ local varname=PACKAGE_LIST
+++++ local 'list_to_clean= '
+++++ list_to_clean=
+++++ list_to_clean=
+++++ echo
++++ PACKAGE_MAIN_LIST=
++++ [[ '' == desktop ]]
+++++ cleanup_list PACKAGE_LIST
+++++ local varname=PACKAGE_LIST
+++++ local 'list_to_clean= '
+++++ list_to_clean=
+++++ list_to_clean=
+++++ echo
++++ PACKAGE_LIST=
++++ LOG_OUTPUT_FILE=/home/ub22ss/aw-image-build/build/debug/debootstrap-list.log
++++ echo -e '\nVariables after manual configuration'
++++ show_checklist_variables 'Debootstrap_Components Debootstrap_Packages PACKAGE_LIST PACKAGE_MAIN_LIST'
++++ local 'checklist=Debootstrap_Components Debootstrap_Packages PACKAGE_LIST PACKAGE_MAIN_LIST'
++++ local var pval
++++ local log_file=/home/ub22ss/aw-image-build/build/debug/debootstrap-list.log
++++ local _line=468
++++ local _function=source
+++++ basename /home/ub22ss/aw-image-build/scripts/configuration.sh
++++ local _file=configuration.sh
++++ echo -e 'Show variables in function: source' '[configuration.sh:468]\n'
++++ for var in $checklist
++++ eval 'pval=$Debootstrap_Components'
+++++ pval=
++++ echo -e '\nDebootstrap_Components =:'
+++++ echo ''
+++++ awk -F/ '{print NF}'
++++ '[' 0 -ge 4 ']'
++++ printf '%-30s %-30s %-30s %-30s\n'
++++ for var in $checklist
++++ eval 'pval=$Debootstrap_Packages'
+++++ pval=
++++ echo -e '\nDebootstrap_Packages =:'
+++++ echo ''
+++++ awk -F/ '{print NF}'
++++ '[' 0 -ge 4 ']'
++++ printf '%-30s %-30s %-30s %-30s\n'
++++ for var in $checklist
++++ eval 'pval=$PACKAGE_LIST'
+++++ pval=
++++ echo -e '\nPACKAGE_LIST =:'
+++++ echo ''
+++++ awk -F/ '{print NF}'
++++ '[' 0 -ge 4 ']'
++++ printf '%-30s %-30s %-30s %-30s\n'
++++ for var in $checklist
++++ eval 'pval=$PACKAGE_MAIN_LIST'
+++++ pval=
++++ echo -e '\nPACKAGE_MAIN_LIST =:'
+++++ echo ''
+++++ awk -F/ '{print NF}'
++++ '[' 0 -ge 4 ']'
++++ printf '%-30s %-30s %-30s %-30s\n'
++++ unset LOG_OUTPUT_FILE
+++ BSP_SERVER_DEB_NAME=kickpi-k2b-server-bsp
+++ BSP_SERVER_DEB_FULLNAME=kickpi-k2b-server-bsp_1.2512stable_arm64
+++ BSP_DESKTOP_DEB_NAME=kickpi-k2b-desktop-bsp
+++ BSP_DESKTOP_PACKAGE_FULLNAME=kickpi-k2b-desktop-bsp_1.2512stable_arm64
+++ UBOOT_DEB=kickpi-k2b-uboot-current
+++ KERNEL_DEB=linux-image-5.4.125
+++ CHOSEN_DESKTOP=-desktop-
+++ [[ -z '' ]]
+++ do_default
++++ date +%s
+++ start=1765917984
+++ prepare_host
+++ display_alert Preparing host info
+++ local tmp=
+++ [[ -n host ]]
+++ tmp='[\e[0;33m host \x1B[0m]'
+++ case $3 in
+++ echo -e '[\e[0;32m info \x1B[0m] \e[0;32mPreparing\x1B[0m [\e[0;33m host \x1B[0m]'
+[ info ] Preparing [ host ]
+++ '[' '' == yes ']'
+++ local offline=false
+++ wait_for_package_manager
+++ true
++++ fuser /var/lib/dpkg/lock
++++ echo 1
+++ [[ 1 != 1 ]]
+++ break
+++ grep -q '^en_US.UTF-8 UTF-8' /etc/locale.gen
+++ export LC_ALL=en_US.UTF-8
+++ LC_ALL=en_US.UTF-8
+++ local 'hostdeps=acl aptly aria2 bc binfmt-support bison btrfs-progs          build-essential  ca-certificates ccache cpio cryptsetup curl                      debian-archive-keyring debian-keyring debootstrap device-tree-compiler            dialog dirmngr dosfstools dwarves f2fs-tools fakeroot flex gawk           gcc-arm-linux-gnueabihf gdisk gpg imagemagick jq kmod libbison-dev      libc6-dev-armhf-cross libelf-dev libfdt-dev libfile-fcntllock-perl                libfl-dev liblz4-tool libncurses-dev libpython2.7-dev libssl-dev                  libusb-1.0-0-dev linux-base locales lzop ncurses-base ncurses-term              nfs-kernel-server ntpdate p7zip-full parted patchutils pigz pixz                  pkg-config pv python3-dev python3-distutils qemu-user-static rsync swig           systemd-container u-boot-tools udev unzip uuid-dev wget whiptail zip              zlib1g-dev'
++++ dpkg --print-architecture
+++ [[ amd64 == amd64 ]]
+++ hostdeps+=' distcc lib32ncurses-dev lib32stdc++6 libc6-i386'
++++ dpkg --print-foreign-architectures
+++ grep -q i386 /dev/fd/63
+++ [[ jammy =~ ^(focal|hirsute|jammy|ulyana|ulyssa|bullseye|bookworm|uma)$ ]]
+++ hostdeps+=' python2 python3'
+++ ln -fs /usr/bin/python2.7 /usr/bin/python2
+++ ln -fs /usr/bin/python2.7 /usr/bin/python
+++ display_alert 'Build host OS release' jammy info
+++ local tmp=
+++ [[ -n jammy ]]
+++ tmp='[\e[0;33m jammy \x1B[0m]'
+++ case $3 in
+++ echo -e '[\e[0;32m info \x1B[0m] \e[0;32mBuild host OS release\x1B[0m [\e[0;33m jammy \x1B[0m]'
+[ info ] Build host OS release [ jammy ]
+++ [[ -z jammy ]]
+++ [[ focal jammy != *\j\a\m\m\y* ]]
+++ systemd-detect-virt -q -c
+++ false
+++ display_alert 'Installing build dependencies'
+++ local tmp=
+++ [[ -n '' ]]
+++ case $3 in
+++ echo -e '[\e[0;32m .... \x1B[0m] Installing build dependencies '
+[ .... ] Installing build dependencies 
+++ sudo echo 'apt-cacher-ng    apt-cacher-ng/tunnelenable      boolean false'
+++ sudo debconf-set-selections
+++ install_pkg_deb 'autoupdate acl aptly aria2 bc binfmt-support bison btrfs-progs              build-essential  ca-certificates ccache cpio cryptsetup curl                      debian-archive-keyring debian-keyring debootstrap device-tree-compiler            dialog dirmngr dosfstools dwarves f2fs-tools fakeroot flex gawk                   gcc-arm-linux-gnueabihf gdisk gpg imagemagick jq kmod libbison-dev      libc6-dev-armhf-cross libelf-dev libfdt-dev libfile-fcntllock-perl                libfl-dev liblz4-tool libncurses-dev libpython2.7-dev libssl-dev                  libusb-1.0-0-dev linux-base locales lzop ncurses-base ncurses-term                nfs-kernel-server ntpdate p7zip-full parted patchutils pigz pixz                pkg-config pv python3-dev python3-distutils qemu-user-static rsync swig           systemd-container u-boot-tools udev unzip uuid-dev wget whiptail zip              zlib1g-dev distcc lib32ncurses-dev lib32stdc++6 libc6-i386 python2 python3'
+++ local list=
+++ local for_install
+++ local need_autoup=false
+++ local need_upgrade=false
+++ local need_clean=false
+++ local need_verbose=false
+++ local _line=774
+++ local _function=prepare_host
++++ basename /home/ub22ss/aw-image-build/scripts/general.sh
+++ local _file=general.sh
++++ mktemp /tmp/install_log_XXXXX
+++ local tmp_file=/tmp/install_log_AmRiV
+++ export DEBIAN_FRONTEND=noninteractive
+++ DEBIAN_FRONTEND=noninteractive
++++ for p in $*
++++ case $p in
++++ need_autoup=true
++++ continue
++++ for p in $*
++++ case $p in
++++ echo ' acl'
++++ for p in $*
++++ case $p in
++++ case $p in
++++ echo ' python2'
++++ for p in $*
++++ case $p in
++++ echo ' python3'
+++ list=' acl
+ aptly
+ aria2
+ bc
+ binfmt-support
+ bison
+ btrfs-progs
+ build-essential
+ ca-certificates
+ ccache
+ cpio
+ cryptsetup
+ curl
+ debian-archive-keyring
+ debian-keyring
+ debootstrap
+ device-tree-compiler
+ dialog
+ dirmngr
+ dosfstools
+ dwarves
+ f2fs-tools
+ fakeroot
+ flex
+ gawk
+ gcc-arm-linux-gnueabihf
+ gdisk
+ gpg
+ imagemagick
+ jq
+ kmod
+ libbison-dev
+ libc6-dev-armhf-cross
+ libelf-dev
+ libfdt-dev
+ libfile-fcntllock-perl
+ libfl-dev
+ liblz4-tool
+ libncurses-dev
+ libpython2.7-dev
+ libssl-dev
+ libusb-1.0-0-dev
+ linux-base
+ locales
+ lzop
+ ncurses-base
+ ncurses-term
+ nfs-kernel-server
+ ntpdate
+ p7zip-full
+ parted
+ patchutils
+ pigz
+ pixz
+ pkg-config
+ pv
+ python3-dev
+ python3-distutils
+ qemu-user-static
+ rsync
+ swig
+ systemd-container
+ u-boot-tools
+ udev
+ unzip
+ uuid-dev
+ wget
+ whiptail
+ zip
+ zlib1g-dev
+ distcc
+ lib32ncurses-dev
+ lib32stdc++6
+ libc6-i386
+ python2
+ python3'
+++ log_file=/home/ub22ss/aw-image-build/build/debug/install.log
+++ false
++++ for p in $list
+++++ dpkg-query -W -f '${db:Status-Abbrev}' acl
+++++ awk '/ii/{exit 1}'
++++ for p in $list
+++++ dpkg-query -W -f '${db:Status-Abbrev}' aptly
+++++ awk '/ii/{exit 1}'
++++ for p in $list
+++++ dpkg-query -W -f '${db:Status-Abbrev}' aria2
+++++ awk '/ii/{exit 1}'
++++ for p in $list
++++ for p in $list
+++++ awk '/ii/{exit 1}'
+++++ dpkg-query -W -f '${db:Status-Abbrev}' python3
+++ for_install=
+++ '[' -s /tmp/install_log_AmRiV ']'
+++ '[' -n '' ']'
+++ false
+++ false
+++ rm /tmp/install_log_AmRiV
+++ check_pkg_version
++++ dpkg -l debootstrap
++++ grep 1.0.134
+++ [[ -z '' ]]
+++ wget http://ftp.cn.debian.org/debian/pool/main/d/debootstrap/debootstrap_1.0.134_all.deb
+--2025-12-16 20:46:25--  http://ftp.cn.debian.org/debian/pool/main/d/debootstrap/debootstrap_1.0.134_all.deb
+Resolving ftp.cn.debian.org (ftp.cn.debian.org)... 198.18.0.56
+Connecting to ftp.cn.debian.org (ftp.cn.debian.org)|198.18.0.56|:80... connected.
+HTTP request sent, awaiting response... 404 Not Found
+2025-12-16 20:46:25 ERROR 404: Not Found.
+
+++ dpkg -i debootstrap_1.0.134_all.deb
+dpkg: error: cannot access archive 'debootstrap_1.0.134_all.deb': No such file or directory
++++ dpkg -l debian-archive-keyring
++++ grep 2023.4
+++ [[ -z '' ]]
+++ wget http://ftp.cn.debian.org/debian/pool/main/d/debian-archive-keyring/debian-archive-keyring_2023.4_all.deb
+--2025-12-16 20:46:25--  http://ftp.cn.debian.org/debian/pool/main/d/debian-archive-keyring/debian-archive-keyring_2023.4_all.deb
+Resolving ftp.cn.debian.org (ftp.cn.debian.org)... 198.18.0.56
+Connecting to ftp.cn.debian.org (ftp.cn.debian.org)|198.18.0.56|:80... connected.
+HTTP request sent, awaiting response... 404 Not Found
+2025-12-16 20:46:26 ERROR 404: Not Found.
+
+++ sudo dpkg -i debian-archive-keyring_2023.4_all.deb
+dpkg: error: cannot access archive 'debian-archive-keyring_2023.4_all.deb': No such file or directory
+++ update-ccache-symlinks
++++ dpkg --print-architecture
+++ [[ amd64 == amd64 ]]
+++ [[ -d '' ]]
+++ display_alert 'Checking for external GCC compilers' '' info
+++ local tmp=
+++ [[ -n '' ]]
+++ case $3 in
+++ echo -e '[\e[0;32m info \x1B[0m] \e[0;32mChecking for external GCC compilers\x1B[0m '
+[ info ] Checking for external GCC compilers 
+++ toolchains=('gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi.tar.xz' 'gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu.tar.xz' 'gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu.tar.xz')
+++ local toolchains
+++ for toolchain in ${toolchains[@]}
+++ download_and_verify _toolchain gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi.tar.xz
+++ local remotedir=_toolchain
+++ local filename=gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi.tar.xz
+++ local localdir=/home/ub22ss/aw-image-build/toolchains
+++ local dirname=gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi
+++ mkdir -p /home/ub22ss/aw-image-build/toolchains
+++ [[ china == china ]]
+++ local server=https://mirrors.tuna.tsinghua.edu.cn/armbian-releases/
+++ [[ -f /home/ub22ss/aw-image-build/toolchains/gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi/.download-complete ]]
+++ return
+++ for toolchain in ${toolchains[@]}
+++ download_and_verify _toolchain gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local remotedir=_toolchain
+++ local filename=gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local localdir=/home/ub22ss/aw-image-build/toolchains
+++ local dirname=gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu
+++ mkdir -p /home/ub22ss/aw-image-build/toolchains
+++ [[ china == china ]]
+++ local server=https://mirrors.tuna.tsinghua.edu.cn/armbian-releases/
+++ [[ -f /home/ub22ss/aw-image-build/toolchains/gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu/.download-complete ]]
+++ return
+++ for toolchain in ${toolchains[@]}
+++ download_and_verify _toolchain gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local remotedir=_toolchain
+++ local filename=gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local localdir=/home/ub22ss/aw-image-build/toolchains
+++ local dirname=gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu
+++ mkdir -p /home/ub22ss/aw-image-build/toolchains
+++ [[ china == china ]]
+++ local server=https://mirrors.tuna.tsinghua.edu.cn/armbian-releases/
+++ [[ -f /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/.download-complete ]]
+++ return
+++ rm -rf '/home/ub22ss/aw-image-build/toolchains/*.tar.xz*'
++++ ls -1 /home/ub22ss/aw-image-build/toolchains
+++ existing_dirs=('gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu' 'gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu' 'gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi')
+++ local existing_dirs
+++ for dir in ${existing_dirs[@]}
+++ local found=no
+++ for toolchain in ${toolchains[@]}
+++ local filename=gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi.tar.xz
+++ local dirname=gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi
+++ [[ gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu == gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi ]]
+++ for toolchain in ${toolchains[@]}
+++ local filename=gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local dirname=gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu
+++ [[ gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu == gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu ]]
+++ for toolchain in ${toolchains[@]}
+++ local filename=gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local dirname=gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu
+++ [[ gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu == gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu ]]
+++ found=yes
+++ [[ yes == no ]]
+++ for dir in ${existing_dirs[@]}
+++ local found=no
+++ for toolchain in ${toolchains[@]}
+++ local filename=gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi.tar.xz
+++ local dirname=gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi
+++ [[ gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu == gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi ]]
+++ for toolchain in ${toolchains[@]}
+++ local filename=gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local dirname=gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu
+++ [[ gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu == gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu ]]
+++ found=yes
+++ for toolchain in ${toolchains[@]}
+++ local filename=gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local dirname=gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu
+++ [[ gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu == gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu ]]
+++ [[ yes == no ]]
+++ for dir in ${existing_dirs[@]}
+++ local found=no
+++ for toolchain in ${toolchains[@]}
+++ local filename=gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi.tar.xz
+++ local dirname=gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi
+++ [[ gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi == gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi ]]
+++ found=yes
+++ for toolchain in ${toolchains[@]}
+++ local filename=gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local dirname=gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu
+++ [[ gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi == gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu ]]
+++ for toolchain in ${toolchains[@]}
+++ local filename=gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu.tar.xz
+++ local dirname=gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu
+++ [[ gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabi == gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu ]]
+++ [[ yes == no ]]
+++ [[ kernel == \i\m\a\g\e ]]
+++ [[ kernel == \r\o\o\t\f\s ]]
+++ [[ kernel == \a\l\l ]]
++++ findmnt --target /home/ub22ss/aw-image-build -n -o AVAIL -b
+++ local freespace=33020514304
+++ [[ -n 33020514304 ]]
+++ [[ 30 -lt 10 ]]
+++ [[ -n '' ]]
+++ [[ kernel == update ]]
+++ [[ kernel == kernel ]]
+++ compile_kernel
+++ cd /home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618
+++ rm -f localversion
+++ display_alert 'Compiler kernel info' 'Kernel 5.4.125' info
+++ local tmp=
+++ [[ -n Kernel 5.4.125 ]]
+++ tmp='[\e[0;33m Kernel 5.4.125 \x1B[0m]'
+++ case $3 in
+++ echo -e '[\e[0;32m info \x1B[0m] \e[0;32mCompiler kernel info\x1B[0m [\e[0;33m Kernel 5.4.125 \x1B[0m]'
+[ info ] Compiler kernel info [ Kernel 5.4.125 ]
+++ display_alert 'Compiler kernel path' /home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618 info
+++ local tmp=
+++ [[ -n /home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618 ]]
+++ tmp='[\e[0;33m /home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618 \x1B[0m]'
+++ case $3 in
+++ echo -e '[\e[0;32m info \x1B[0m] \e[0;32mCompiler kernel path\x1B[0m [\e[0;33m /home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618 \x1B[0m]'
+[ info ] Compiler kernel path [ /home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618 ]
+++ display_alert 'Copy kernel config' linux_h618_defconfig info
+++ local tmp=
+++ [[ -n linux_h618_defconfig ]]
+++ tmp='[\e[0;33m linux_h618_defconfig \x1B[0m]'
+++ case $3 in
+++ echo -e '[\e[0;32m info \x1B[0m] \e[0;32mCopy kernel config\x1B[0m [\e[0;33m linux_h618_defconfig \x1B[0m]'
+[ info ] Copy kernel config [ linux_h618_defconfig ]
+++ cp -v arch/arm64/configs/linux_h618_defconfig .config
+'arch/arm64/configs/linux_h618_defconfig' -> '.config'
++++ pwd
+++ eval CCACHE_BASEDIR=/home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618 'make ARCH=$ARCH CROSS_COMPILE="$CCACHE $LINUX_COMPILER" olddefconfig'
++++ CCACHE_BASEDIR=/home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618
++++ make ARCH=arm64 'CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-' olddefconfig
+scripts/kconfig/conf  --olddefconfig Kconfig
+#
+# configuration written to .config
+#
+++ display_alert 'Compiler kernel command' 'make -j15 ARCH=arm64 CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu- Image modules dtbs' info
+++ local tmp=
+++ [[ -n make -j15 ARCH=arm64 CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu- Image modules dtbs ]]
+++ tmp='[\e[0;33m make -j15 ARCH=arm64 CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu- Image modules dtbs \x1B[0m]'
+++ case $3 in
+++ echo -e '[\e[0;32m info \x1B[0m] \e[0;32mCompiler kernel command\x1B[0m [\e[0;33m make -j15 ARCH=arm64 CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu- Image modules dtbs \x1B[0m]'
+[ info ] Compiler kernel command [ make -j15 ARCH=arm64 CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu- Image modules dtbs ]
++++ pwd
+++ eval CCACHE_BASEDIR=/home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618 'make $CTHREADS ARCH=$ARCH CROSS_COMPILE="$CCACHE $LINUX_COMPILER" $KERNEL_IMAGE_TYPE ${KERNEL_EXTRA_TARGETS:-modules dtbs}'
++++ CCACHE_BASEDIR=/home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618
++++ make -j15 ARCH=arm64 'CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-' Image modules dtbs
+scripts/kconfig/conf  --syncconfig Kconfig
+Source directory: drivers/misc/seekwaveplatform_lite
+  CALL    scripts/atomic/check-atomics.sh
+  CALL    scripts/checksyscalls.sh
+  CHK     include/generated/compile.h
+  UPD     include/generated/compile.h
+  CC      init/version.o
+  AR      init/built-in.a
+  CHK     kernel/kheaders_data.tar.xz
+  GEN     kernel/kheaders_data.tar.xz
+Source directory: drivers/misc/seekwaveplatform_lite
+  LD [M]  drivers/net/wireless/aic8800/aic8800_bsp/aic8800_bsp.o
+  CC [M]  kernel/kheaders.o
+  GEN     .version
+  CHK     include/generated/compile.h
+  UPD     include/generated/compile.h
+  CC      init/version.o
+  AR      init/built-in.a
+  LD      vmlinux.o
+  MODPOST vmlinux.o
+WARNING: vmlinux.o(.text+0x9875f4): Section mismatch in reference from the function lzma_decode() to the function .init.text:unlzma()
+The function lzma_decode() references
+the function __init unlzma().
+This is often because lzma_decode lacks a __init 
+annotation or the annotation of unlzma is wrong.
+
+  MODINFO modules.builtin.modinfo
+  LD      .tmp_vmlinux.kallsyms1
+/home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-ld: warning: -z norelro ignored
+  KSYM    .tmp_vmlinux.kallsyms1.o
+  LD      .tmp_vmlinux.kallsyms2
+/home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-ld: warning: -z norelro ignored
+  KSYM    .tmp_vmlinux.kallsyms2.o
+  LD      vmlinux
+/home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-ld: warning: -z norelro ignored
+  SORTEX  vmlinux
+  SYSMAP  System.map
+  OBJCOPY arch/arm64/boot/Image
+  Building modules, stage 2.
+  MODPOST 176 modules
+  LD [M]  drivers/net/wireless/aic8800/aic8800_bsp/aic8800_bsp.ko
+  LD [M]  kernel/kheaders.ko
+++ display_alert 'Compiler kernel deb' 'make -j15 ARCH=arm64 bindeb-pkg LOCALVERSION='\'''\'' KDEB_PKGVERSION=1.2512stable CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-' info
+++ local tmp=
+++ [[ -n make -j15 ARCH=arm64 bindeb-pkg LOCALVERSION='' KDEB_PKGVERSION=1.2512stable CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu- ]]
+++ tmp='[\e[0;33m make -j15 ARCH=arm64 bindeb-pkg LOCALVERSION='\'''\'' KDEB_PKGVERSION=1.2512stable CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu- \x1B[0m]'
+++ case $3 in
+++ echo -e '[\e[0;32m info \x1B[0m] \e[0;32mCompiler kernel deb\x1B[0m [\e[0;33m make -j15 ARCH=arm64 bindeb-pkg LOCALVERSION='\'''\'' KDEB_PKGVERSION=1.2512stable CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu- \x1B[0m]'
+[ info ] Compiler kernel deb [ make -j15 ARCH=arm64 bindeb-pkg LOCALVERSION='' KDEB_PKGVERSION=1.2512stable CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu- ]
++++ pwd
+++ eval CCACHE_BASEDIR=/home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618 'make $CTHREADS ARCH=$ARCH bindeb-pkg \
+                LOCALVERSION="" KDEB_PKGVERSION=$REVISION CROSS_COMPILE="$CCACHE $LINUX_COMPILER" '
++++ CCACHE_BASEDIR=/home/ub22ss/aw-image-build/source/kernel/linux-5.4-h618
++++ make -j15 ARCH=arm64 bindeb-pkg LOCALVERSION= KDEB_PKGVERSION=1.2512stable 'CROSS_COMPILE=ccache /home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-'
+sh ./scripts/package/mkdebian
+dpkg-buildpackage -r"fakeroot -u" -a$(cat debian/arch)  -b -nc -uc
+dpkg-buildpackage: warning: using a gain-root-command while being root
+dpkg-buildpackage: info: source package linux-5.4.125
+dpkg-buildpackage: info: source version 1.2512stable
+dpkg-buildpackage: info: source distribution jammy
+dpkg-buildpackage: info: source changed by root <root@ub22server>
+dpkg-architecture: warning: specified GNU system type aarch64-linux-gnu does not match CC system type aarch64-none-linux-gnu, try setting a correct CC environment variable
+dpkg-buildpackage: info: host architecture arm64
+ dpkg-source --before-build .
+ debian/rules build
+make KERNELRELEASE=5.4.125 ARCH=arm64   KBUILD_BUILD_VERSION=1.2512stable -f ./Makefile
+  CALL    scripts/atomic/check-atomics.sh
+Source directory: drivers/misc/seekwaveplatform_lite
+  CALL    scripts/checksyscalls.sh
+  CHK     include/generated/compile.h
+  UPD     include/generated/compile.h
+  CC      init/version.o
+  AR      init/built-in.a
+  CHK     kernel/kheaders_data.tar.xz
+Source directory: drivers/misc/seekwaveplatform_lite
+  LD [M]  drivers/net/wireless/aic8800/aic8800_bsp/aic8800_bsp.o
+  GEN     .version
+  CHK     include/generated/compile.h
+  LD      vmlinux.o
+  MODPOST vmlinux.o
+WARNING: vmlinux.o(.text+0x9875f4): Section mismatch in reference from the function lzma_decode() to the function .init.text:unlzma()
+The function lzma_decode() references
+the function __init unlzma().
+This is often because lzma_decode lacks a __init 
+annotation or the annotation of unlzma is wrong.
+
+  MODINFO modules.builtin.modinfo
+  LD      .tmp_vmlinux.kallsyms1
+/home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-ld: warning: -z norelro ignored
+  KSYM    .tmp_vmlinux.kallsyms1.o
+  LD      .tmp_vmlinux.kallsyms2
+/home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-ld: warning: -z norelro ignored
+  KSYM    .tmp_vmlinux.kallsyms2.o
+  LD      vmlinux
+/home/ub22ss/aw-image-build/toolchains/gcc-arm-11.2-2022.02-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-ld: warning: -z norelro ignored
+  SORTEX  vmlinux
+  SYSMAP  System.map
+  OBJCOPY arch/arm64/boot/Image
+  Building modules, stage 2.
+  MODPOST 176 modules
+  GZIP    arch/arm64/boot/Image.gz
+  LD [M]  drivers/net/wireless/aic8800/aic8800_bsp/aic8800_bsp.ko
+ fakeroot -u debian/rules binary
+make KERNELRELEASE=5.4.125 ARCH=arm64   KBUILD_BUILD_VERSION=1.2512stable -f ./Makefile intdeb-pkg
+sh ./scripts/package/builddeb
+Image Name:   
+Created:      Tue Dec 16 20:46:55 2025
+Image Type:   ARM Linux Kernel Image (uncompressed)
+Data Size:    31232008 Bytes = 30500.01 KiB = 29.79 MiB
+Load Address: 41000000
+Entry Point:  41000000
+Image Name:   
+Created:      Tue Dec 16 20:46:55 2025
+Image Type:   ARM Linux Script (uncompressed)
+Data Size:    3357 Bytes = 3.28 KiB = 0.00 MiB
+Load Address: 00000000
+Entry Point:  00000000
+Contents:
+   Image 0: 3349 Bytes = 3.27 KiB = 0.00 MiB
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[8]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[8]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+make[7]: Nothing to be done for '__dtbs_install'.
+  INSTALL arch/arm64/boot/dts/sunxi/board.dtb
+  INSTALL arch/arm64/boot/dts/sunxi/sun50iw9-kickpi-k2b.dtb
+  INSTALL arch/arm64/boot/dts/sunxi/overlay/h618-lubancat-i2c2-overlay.dtbo
+  INSTALL arch/arm64/boot/dts/sunxi/overlay/h618-lubancat-i2c4-overlay.dtbo
+  INSTALL arch/arm64/boot/dts/sunxi/overlay/h618-lubancat-pwm1-overlay.dtbo
+  INSTALL arch/arm64/boot/dts/sunxi/overlay/h618-lubancat-spi1-overlay.dtbo
+  INSTALL arch/arm64/boot/dts/sunxi/overlay/h618-lubancat-uart2-overlay.dtbo
+  INSTALL arch/arm64/boot/dts/sunxi/overlay/h618-lubancat-uart5-overlay.dtbo
+  INSTALL arch/arm64/crypto/aes-ce-ccm.ko
+  INSTALL arch/arm64/crypto/aes-neon-bs.ko
+  INSTALL arch/arm64/crypto/aes-neon-blk.ko
+  INSTALL arch/arm64/crypto/chacha-neon.ko
+  INSTALL arch/arm64/crypto/crct10dif-ce.ko
+  INSTALL arch/arm64/crypto/ghash-ce.ko
+  INSTALL arch/arm64/crypto/nhpoly1305-neon.ko
+  INSTALL arch/arm64/crypto/poly1305-neon.ko
+  INSTALL arch/arm64/crypto/sha1-ce.ko
+  INSTALL arch/arm64/crypto/sha3-ce.ko
+  INSTALL arch/arm64/crypto/sha512-arm64.ko
+  INSTALL arch/arm64/crypto/sha512-ce.ko
+  INSTALL arch/arm64/crypto/sm3-ce.ko
+  INSTALL arch/arm64/crypto/sm4-ce.ko
+  INSTALL crypto/async_tx/async_memcpy.ko
+  INSTALL crypto/async_tx/async_pq.ko
+  INSTALL crypto/async_tx/async_raid6_recov.ko
+  INSTALL crypto/async_tx/async_tx.ko
+  INSTALL crypto/async_tx/async_xor.ko
+  INSTALL crypto/lz4.ko
+  INSTALL crypto/lz4hc.ko
+  INSTALL crypto/sha3_generic.ko
+  INSTALL crypto/sm3_generic.ko
+  INSTALL crypto/sm4_generic.ko
+  INSTALL crypto/nhpoly1305.ko
+  INSTALL drivers/bluetooth/skwbt/skwbt.ko
+  INSTALL drivers/counter/counter.ko
+  INSTALL drivers/gnss/gnss.ko
+  INSTALL drivers/hid/i2c-hid/i2c-hid.ko
+  INSTALL drivers/i2c/i2c-slave-eeprom.ko
+  INSTALL drivers/i2c/i2c-smbus.ko
+  INSTALL drivers/input/init-input.ko
+  INSTALL drivers/input/touchscreen/goodix.ko
+  INSTALL drivers/input/touchscreen/gslx680new/gslX680new.ko
+  INSTALL drivers/input/touchscreen/ili210x.ko
+  INSTALL drivers/md/bcache/bcache.ko
+  INSTALL drivers/md/dm-cache-smq.ko
+  INSTALL drivers/md/dm-cache.ko
+  INSTALL drivers/md/dm-clone.ko
+  INSTALL drivers/md/dm-default-key.ko
+  INSTALL drivers/md/dm-delay.ko
+  INSTALL drivers/md/dm-dust.ko
+  INSTALL drivers/md/dm-flakey.ko
+  INSTALL drivers/md/dm-era.ko
+  INSTALL drivers/md/dm-log.ko
+  INSTALL drivers/md/dm-mirror.ko
+  INSTALL drivers/md/dm-multipath.ko
+  INSTALL drivers/md/dm-raid.ko
+  INSTALL drivers/md/dm-region-hash.ko
+  INSTALL drivers/md/dm-round-robin.ko
+  INSTALL drivers/md/dm-zero.ko
+  INSTALL drivers/md/dm-writecache.ko
+  INSTALL drivers/md/faulty.ko
+  INSTALL drivers/md/linear.ko
+  INSTALL drivers/md/md-mod.ko
+  INSTALL drivers/md/multipath.ko
+  INSTALL drivers/md/raid0.ko
+  INSTALL drivers/md/raid1.ko
+  INSTALL drivers/md/raid10.ko
+  INSTALL drivers/md/raid456.ko
+  INSTALL drivers/media/usb/gspca/gspca_main.ko
+  INSTALL drivers/misc/seekwaveplatform_lite/skw_sdio_lite.ko
+  INSTALL drivers/misc/sunxi-rf/sunxi_rfkill.ko
+  INSTALL drivers/mtd/chips/cfi_probe.ko
+  INSTALL drivers/mtd/chips/cfi_util.ko
+  INSTALL drivers/mtd/chips/jedec_probe.ko
+  INSTALL drivers/mtd/chips/gen_probe.ko
+  INSTALL drivers/mtd/chips/map_ram.ko
+  INSTALL drivers/mtd/devices/block2mtd.ko
+  INSTALL drivers/mtd/devices/docg3.ko
+  INSTALL drivers/mtd/devices/mchp23k256.ko
+  INSTALL drivers/mtd/devices/mtd_dataflash.ko
+  INSTALL drivers/mtd/devices/phram.ko
+  INSTALL drivers/mtd/devices/mtdram.ko
+  INSTALL drivers/mtd/devices/slram.ko
+  INSTALL drivers/mtd/devices/sst25l.ko
+  INSTALL drivers/mtd/inftl.ko
+  INSTALL drivers/mtd/maps/physmap.ko
+  INSTALL drivers/mtd/maps/plat-ram.ko
+  INSTALL drivers/mtd/mtdswap.ko
+  INSTALL drivers/mtd/nand/raw/nand_ecc.ko
+  INSTALL drivers/mtd/parsers/cmdlinepart.ko
+  INSTALL drivers/mtd/rfd_ftl.ko
+  INSTALL drivers/mtd/sm_ftl.ko
+  INSTALL drivers/mtd/ssfdc.ko
+  INSTALL drivers/mtd/tests/mtd_nandbiterrs.ko
+  INSTALL drivers/mtd/tests/mtd_nandecctest.ko
+  INSTALL drivers/mtd/tests/mtd_oobtest.ko
+  INSTALL drivers/mtd/tests/mtd_pagetest.ko
+  INSTALL drivers/mtd/tests/mtd_readtest.ko
+  INSTALL drivers/mtd/tests/mtd_speedtest.ko
+  INSTALL drivers/mtd/tests/mtd_stresstest.ko
+  INSTALL drivers/mtd/tests/mtd_torturetest.ko
+  INSTALL drivers/net/bonding/bonding.ko
+  INSTALL drivers/mtd/tests/mtd_subpagetest.ko
+  INSTALL drivers/net/eql.ko
+  INSTALL drivers/net/ifb.ko
+  INSTALL drivers/net/wireguard/wireguard.ko
+  INSTALL drivers/net/wireless/aic8800/aic8800_bsp/aic8800_bsp.ko
+  INSTALL drivers/net/wireless/aic8800/aic8800_btlpm/aic8800_btlpm.ko
+  INSTALL drivers/net/wireless/aic8800/aic8800_fdrv/aic8800_fdrv.ko
+  INSTALL drivers/net/wireless/swt6621s_wifi/swt6621s_wifi.ko
+  INSTALL drivers/rtc/rtc-test.ko
+  INSTALL drivers/spi/spi-loopback-test.ko
+  INSTALL drivers/target/iscsi/iscsi_target_mod.ko
+  INSTALL drivers/target/loopback/tcm_loop.ko
+  INSTALL drivers/target/target_core_file.ko
+  INSTALL drivers/target/target_core_iblock.ko
+  INSTALL drivers/target/target_core_mod.ko
+  INSTALL drivers/target/target_core_pscsi.ko
+  INSTALL drivers/tty/n_gsm.ko
+  INSTALL drivers/tty/n_hdlc.ko
+  INSTALL drivers/tty/n_tracerouter.ko
+  INSTALL drivers/tty/n_tracesink.ko
+  INSTALL drivers/tty/ttynull.ko
+  INSTALL drivers/usb/c67x00/c67x00.ko
+  INSTALL drivers/usb/class/cdc-acm.ko
+  INSTALL drivers/usb/class/usblp.ko
+  INSTALL drivers/usb/class/usbtmc.ko
+  INSTALL drivers/usb/common/ulpi.ko
+  INSTALL drivers/usb/common/usb-conn-gpio.ko
+  INSTALL drivers/usb/core/ledtrig-usbport.ko
+  INSTALL drivers/usb/image/mdc800.ko
+  INSTALL drivers/usb/image/microtek.ko
+  INSTALL drivers/usb/mon/usbmon.ko
+  INSTALL drivers/usb/serial/ch9344.ko
+  INSTALL drivers/usb/usbip/usbip-core.ko
+  INSTALL drivers/usb/serial/usb_debug.ko
+  INSTALL drivers/usb/usbip/usbip-host.ko
+  INSTALL drivers/usb/usbip/usbip-vudc.ko
+  INSTALL drivers/usb/usbip/vhci-hcd.ko
+  INSTALL drivers/vhost/vhost.ko
+  INSTALL drivers/vhost/vhost_net.ko
+  INSTALL drivers/vhost/vhost_scsi.ko
+  INSTALL drivers/w1/masters/w1-gpio.ko
+  INSTALL fs/adfs/adfs.ko
+  INSTALL fs/affs/affs.ko
+  INSTALL fs/afs/kafs.ko
+  INSTALL fs/befs/befs.ko
+  INSTALL fs/bfs/bfs.ko
+  INSTALL fs/ceph/ceph.ko
+  INSTALL fs/coda/coda.ko
+  INSTALL fs/ecryptfs/ecryptfs.ko
+  INSTALL fs/cramfs/cramfs.ko
+  INSTALL fs/efs/efs.ko
+  INSTALL fs/erofs/erofs.ko
+  INSTALL fs/freevxfs/freevxfs.ko
+  INSTALL fs/hfs/hfs.ko
+  INSTALL fs/minix/minix.ko
+  INSTALL fs/omfs/omfs.ko
+  INSTALL fs/orangefs/orangefs.ko
+  INSTALL fs/pstore/pstore_blk.ko
+  INSTALL fs/pstore/pstore_zone.ko
+  INSTALL fs/qnx4/qnx4.ko
+  INSTALL fs/romfs/romfs.ko
+  INSTALL fs/qnx6/qnx6.ko
+  INSTALL fs/sysv/sysv.ko
+  INSTALL fs/ubifs/ubifs.ko
+  INSTALL fs/ufs/ufs.ko
+  INSTALL kernel/kheaders.ko
+  INSTALL lib/bch.ko
+  INSTALL lib/crc64.ko
+  INSTALL lib/crypto/libblake2s-generic.ko
+  INSTALL lib/crypto/libblake2s.ko
+  INSTALL lib/crypto/libchacha20poly1305.ko
+  INSTALL lib/crypto/libcurve25519-generic.ko
+  INSTALL lib/crypto/libcurve25519.ko
+  INSTALL net/bpfilter/bpfilter.ko
+  INSTALL net/ceph/libceph.ko
+  INSTALL net/dns_resolver/dns_resolver.ko
+  INSTALL net/ipv4/tcp_bic.ko
+  INSTALL net/ipv4/tcp_htcp.ko
+  INSTALL net/ipv4/tcp_westwood.ko
+  INSTALL net/rxrpc/rxrpc.ko
+  INSTALL net/tls/tls.ko
+  INSTALL net/xdp/xsk_diag.ko
+  DEPMOD  5.4.125
+  INSTALL ./debian/headertmp/usr/include

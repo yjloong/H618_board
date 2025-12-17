@@ -1403,7 +1403,8 @@ static int eprx_recv_op(void)
 				sunxi_ubuf.rx_req_length = USBC_ReadPacket(sunxi_udc_source.usbc_hd, fifo, this_len, sunxi_ubuf.rx_req_buffer);
 				sunxi_ubuf.rx_req_buffer += this_len;
 
-				sunxi_usb_dbg("special read ep bytes 0x%x\n", sunxi_ubuf.rx_req_length);
+				//sunxi_usb_dbg("special read ep bytes 0x%x\n", sunxi_ubuf.rx_req_length);
+				sunxi_usb_dbg(".\n");
 				__usb_readcomplete(sunxi_udc_source.usbc_hd, USBC_EP_TYPE_RX, 1);		//返回状态
 			}
 			else if(!sunxi_ubuf.rx_ready_for_data)

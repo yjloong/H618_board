@@ -633,6 +633,7 @@ static int sunxi_fast_burn_key(void)
 	pr_msg("try fast burn key\n");
 	if (!sunxi_burn_key_processed) {
 		sunxi_burn_key_processed = 1;
+		printf("%s: %d\n", __func__, __LINE__);
 		sunxi_keydata_burn_by_usb();
 	}
 	return 0;
@@ -642,15 +643,16 @@ static int sunxi_fast_burn_key(void)
 static int sunxi_burn_key(void)
 {
 #ifdef CONFIG_CMD_SUNXI_AUTO_FEL
-	sunxi_auto_fel_by_usb();
+	//sunxi_auto_fel_by_usb(); // the entry to auto fel
 #endif
 #ifdef CONFIG_SUNXI_BURN
 #  ifdef CONFIG_SUNXI_FAST_BURN_KEY
 	if (!sunxi_burn_key_processed)
 #  endif
 	{
+		printf("%s: %d\n", __func__, __LINE__);
 		pr_msg("try to burn key\n");
-		sunxi_keydata_burn_by_usb();
+		//sunxi_keydata_burn_by_usb(); // skip fel autoboot
 	}
 #endif
 	return 0;

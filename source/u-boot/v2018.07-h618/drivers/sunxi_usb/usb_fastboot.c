@@ -29,6 +29,7 @@
 #include <sunxi_avb.h>
 #include <asm/arch/efuse.h>
 #include <sunxi_image_verifier.h>
+#include <bootm.h>
 DECLARE_GLOBAL_DATA_PTR;
 
 /* int do_go(cmd_tbl_t *cmdtp, int flag, int argc, char *const argv[]); */
@@ -41,6 +42,8 @@ static fastboot_trans_set_t trans_data;
 static uint all_download_bytes;
 
 int fastboot_data_flag;
+
+static uchar *mydl_addr = 0;
 
 extern int sunxi_usb_exit(void);
 
@@ -804,7 +807,7 @@ toc0_error:
 #endif
 
 #ifdef CONFIG_SUNXI_FASTBOOT_UBOOT
-static void __flash_to_uboot(void)
+static __attribute__((unused)) void __flash_to_uboot(void)
 {
 	sbrom_toc1_head_info_t *temp_buf =
 		(sbrom_toc1_head_info_t *)trans_data.base_recv_buffer;
@@ -1556,7 +1559,7 @@ static int sunxi_fastboot_init(void)
 	all_download_bytes = 0;
 	fastboot_data_flag = 0;
 
-	trans_data.base_recv_buffer = (char *)FASTBOOT_TRANSFER_BUFFER;
+	trans_data.base_recv_buffer = (char *)FASTBOOT_TRANSFER_BUFFER; // 0x41000000 vmlinux position
 	if (trans_data.base_send_buffer) {
 		free(trans_data.base_send_buffer);
 		trans_data.base_send_buffer = NULL;
@@ -1881,7 +1884,7 @@ static int sunxi_fastboot_state_loop(void *buffer)
 {
 	int ret;
 	sunxi_ubuf_t *sunxi_ubuf = (sunxi_ubuf_t *)buffer;
-	char response[68];
+	char response[168];
 	if (sunxi_usb_fastboot_status != temp) {
 		printf("sunxi_usb_fastboot_status=%d\n",
 		       sunxi_usb_fastboot_status);
@@ -1949,6 +1952,7 @@ static int sunxi_fastboot_state_loop(void *buffer)
 			    !strncmp((char *)(sunxi_ubuf->rx_req_buffer + 6),
 				    "toc1", 4)) {
 				__flash_to_uboot();
+				sunxi_usb_dbg("flash to uboot skipped!\n");
 			} else
 #endif
 #ifdef CONFIG_SUNXI_FASTBOOT_BOOT0
@@ -1989,6 +1993,134 @@ static int sunxi_fastboot_state_loop(void *buffer)
 			}
 			__sunxi_fastboot_send_status(response,
 						     strlen(response));
+		} else if (strncmp((char *)sunxi_ubuf->rx_req_buffer, "ckatf", 5) ==
+			   0) {
+			printf("check_atf\n");
+			if (!sunxi_fastboot_status()) {
+				__limited_fastboot();
+				break;
+			}
+			sprintf(response, "ATF_STATUS:%d", sunxi_probe_secure_monitor());
+			__sunxi_fastboot_send_status(response,
+						     strlen(response));
+							 
+		
+		} else if (strncmp((char *)sunxi_ubuf->rx_req_buffer, "mydl_data_size:", 15) ==
+			   0) {
+			printf("mydl_data_size\n");
+			if (!sunxi_fastboot_status()) {
+				__limited_fastboot();
+				break;
+			}
+			ret = __try_to_download(
+				(char *)(sunxi_ubuf->rx_req_buffer + 15),
+				response);
+			__sunxi_fastboot_send_status(response,
+						     strlen(response));
+							 
+		} else if (strncmp((char *)sunxi_ubuf->rx_req_buffer, "mydl_addr:", 10) ==
+			   0) {
+			printf("mydl_addr\n");
+			if (!sunxi_fastboot_status()) {
+				__limited_fastboot();
+				break;
+			}
+				fastboot_data_flag = 1;
+				sunxi_ubuf->rx_req_buffer = (uchar *)simple_strtoul((char*)(sunxi_ubuf->rx_req_buffer + 10), NULL, 16);
+				sprintf(response, "DATA%p", sunxi_ubuf->rx_req_buffer);
+				mydl_addr = sunxi_ubuf->rx_req_buffer;
+				sunxi_usb_fastboot_status =
+					SUNXI_USB_FASTBOOT_RECEIVE_DATA_mydl;
+
+				__sunxi_fastboot_send_status(response,
+						     strlen(response));
+		} else if (strncmp((char *)sunxi_ubuf->rx_req_buffer, "myread:", 7) ==
+			   0) {
+			printf("my read\n");
+			if (!sunxi_fastboot_status()) {
+				__limited_fastboot();
+				break;
+			}
+				u32 *p32;
+				p32 = (u32 *)simple_strtoul((char*)(sunxi_ubuf->rx_req_buffer + 7), NULL, 16);
+				printf("%p: %08x\n", p32, *p32);
+				sprintf(response, "DATA: %08x", *p32);
+				__sunxi_fastboot_send_status(response,
+						     strlen(response));
+		} else if (strncmp((char *)sunxi_ubuf->rx_req_buffer, "getenv:", 7) ==
+			   0) {
+			printf("getenv\n");
+			if (!sunxi_fastboot_status()) {
+				__limited_fastboot();
+				break;
+			}
+				sprintf(response, "%s: %s", sunxi_ubuf->rx_req_buffer + 7, env_get((char *)(sunxi_ubuf->rx_req_buffer + 7)));
+				__sunxi_fastboot_send_status(response,
+						     strlen(response));
+		} else if (strncmp((char *)sunxi_ubuf->rx_req_buffer, "uboot-cli:", 10) ==
+			   0) {
+			printf("uboot cli\n");
+			if (!sunxi_fastboot_status()) {
+				__limited_fastboot();
+				break;
+			}
+				run_command_list((char *)(sunxi_ubuf->rx_req_buffer + 10), -1, 0);
+				sprintf(response, "OKAY");
+				__sunxi_fastboot_send_status(response,
+						     strlen(response));
+							 
+		} else if (strncmp((char *)sunxi_ubuf->rx_req_buffer, "myboot:", 7) ==
+			   0) {
+			printf("BOOT KERNEL\n");
+			if (!sunxi_fastboot_status()) {
+				__limited_fastboot();
+				break;
+			}
+			// here we will receive: myboot:41000000:43000000 which is kernel entry and r2
+			char *cmd = (char *)(sunxi_ubuf->rx_req_buffer);
+			char *entry_str = strchr(cmd, ':');
+			if (entry_str) {
+				entry_str++; // skip the first ':'
+				char *r2_str = strchr(entry_str, ':');
+				if (r2_str) {
+					*r2_str = '\0'; // terminate the string for entry_str
+					r2_str++; // skip ':'
+					u32 kernel_entry = simple_strtoul(entry_str, NULL, 16);
+					u32 r2 = simple_strtoul(r2_str, NULL, 16);
+					u32 ARM_SVC_RUNNSOS = 0x8000ff04;
+					
+					board_quiesce_devices();
+					bootstage_mark(BOOTSTAGE_ID_RUN_OS);
+					cleanup_before_linux();
+
+					printf("kernel entry: %x, r2: %x\n", kernel_entry, r2);
+
+					
+					sprintf(response, "BOOT");
+					__sunxi_fastboot_send_status(response,
+						     strlen(response));
+					
+					#if 0
+					void (*kernel_entry_f)(int zero, int arch, uint params);
+					kernel_entry_f = (void (*)(int, int, uint))(kernel_entry);
+					kernel_entry_f(r2, r2, r2);
+					printf("FAILED to boot kernel\n");
+					#endif
+
+					extern u32 __sunxi_smc_call(ulong arg0, ulong arg1, ulong arg2, ulong arg3);
+					__sunxi_smc_call(ARM_SVC_RUNNSOS,(ulong)kernel_entry, (ulong)r2,  1);
+					
+					printf("FAILED to boot kernel\n");
+					break; // shouldn't get here.
+				}
+			}
+			
+			
+			sprintf(response, "FAILED");
+			__sunxi_fastboot_send_status(response,
+						     strlen(response));
+							 
+							 
 		} else if (strncmp((char *)sunxi_ubuf->rx_req_buffer, "boot", 4) == 0) {
 			printf("boot\n");
 			if (!sunxi_fastboot_status()) {
@@ -2049,6 +2181,28 @@ static int sunxi_fastboot_state_loop(void *buffer)
 
 		break;
 
+	case SUNXI_USB_FASTBOOT_RECEIVE_DATA_mydl:
+
+		//printf("SUNXI_USB_FASTBOOT_RECEIVE_DATA\n");
+		if ((fastboot_data_flag == 1) &&
+		    ((char *)sunxi_ubuf->rx_req_buffer ==
+		     all_download_bytes +
+			     (char *)mydl_addr)) {
+			//传输完毕
+			printf("fastboot transfer finish\n");
+			fastboot_data_flag	= 0;
+			sunxi_usb_fastboot_status = SUNXI_USB_FASTBOOT_IDLE;
+
+			sunxi_ubuf->rx_req_buffer = sunxi_ubuf->rx_base_buffer;
+
+			sprintf(response, "OKAY");
+			__sunxi_fastboot_send_status(response,
+						     strlen(response));
+		}
+
+		break;
+
+	
 	default:
 		break;
 	}

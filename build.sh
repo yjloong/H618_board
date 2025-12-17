@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash -x
 #
 # Copyright (c) 2013-2021 Igor Pecovnik, igor.pecovnik@gma**.com
 #

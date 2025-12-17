@@ -47,6 +47,8 @@ char *sunxi_usb_fastboot_dev[SUNXI_USB_FASTBOOT_DEV_MAX] = {
 #define SUNXI_USB_FASTBOOT_SETUP (1)
 #define SUNXI_USB_FASTBOOT_SEND_DATA (2)
 #define SUNXI_USB_FASTBOOT_RECEIVE_DATA (3)
+#define SUNXI_USB_FASTBOOT_RECEIVE_DATA_mydl (4)
+
 
 typedef struct {
 	char *base_recv_buffer; //存放接收到的数据
